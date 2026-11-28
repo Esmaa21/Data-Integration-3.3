@@ -162,3 +162,10 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 - **Betroffene Dateien:** `labs/01/dataset.md` und `labs/01/dataset_2.md` in meinem Lab-Repo.
 - **Übernommen, geändert, verworfen:** Übernommen: Aufbau der Einträge nach dem Muster und kleinere Korrekturen (Listenstrich, einheitliche Gedankenstriche. Geändert: Quelle habe ich auf den Tabellenlink gekürzt. Verworfen: die Erklärung der value_q-Flags unter Einheiten; der Hinweis, dass Indexwerte nicht summiert werden dürfen (methodischer Hinweis, keine Falle in den Daten).
 - **Wie geprüft:** Alle Zahlen mit meinen Profilen abgeglichen und die CSV geöffnet
+
+### Muhammed Salih – Task 8
+- Tool: ChatGPT
+- Modell: GPT-6
+- Verwendung: Unterstützung bei der Formulierung des Abschnitts „Setup and commands“ und der optionalen HICP-Datenquelle in der AGENTS.md.
+- Übernahme: Unterstützung bei der Dokumentation der Python-Umgebung und der HICP-Quelle.
+- Prüfung: Die Änderungen wurden mit der tatsächlichen Projektdatei abgeglichen.
