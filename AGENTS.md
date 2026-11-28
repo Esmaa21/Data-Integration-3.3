@@ -8,7 +8,13 @@ Wir untersuchen, ob die Aufmerksamkeit für ausgewählte Künstler (Aufrufe deut
 
 ## Setup and commands
 
-<!-- TODO Muhammed -->
+- **Programmiersprache:** Python.
+- **Ausführungsumgebung:** Die Datenanalyse und Auswertung erfolgen mit Python-Skripten bzw. Jupyter Notebooks.
+- **Benötigte Pakete:** pandas, numpy, matplotlib und requests.
+- **Installation:** `python -m pip install pandas numpy matplotlib requests jupyter`
+- **Notebook starten:** `jupyter notebook`
+- **Rohdaten:** Werden im Projektverzeichnis unter `data/` abgelegt und nicht in Git eingecheckt.
+- **Ausführung:** Daten werden eingelesen, geprüft, bereinigt und anschließend ausgewertet. Die Ergebnisse werden nachvollziehbar dokumentiert.
 
 ## Data
 
@@ -50,7 +56,9 @@ Wir untersuchen, ob die Aufmerksamkeit für ausgewählte Künstler (Aufrufe deut
 
 ### Optional: HICP – Cinemas, theatres and concerts (Muhammed)
 
-<!-- TODO Muhammed -->
+- **Quelle:** [Eurostat – HICP](https://ec.europa.eu/eurostat/databrowser/)
+- **Lizenz:** Weiterverwendung gemäß den [Eurostat Copyright and Re-use Policy](https://ec.europa.eu/eurostat/about-us/policies/copyright), mit Quellenangabe.
+- **Verwendung:** Optionale Vergleichsquelle zur Untersuchung der Preisentwicklung von Kultur- und Freizeitdienstleistungen. Die passende Datenkategorie und die Verfügbarkeit deutscher Monatswerte müssen vor der Verwendung geprüft werden.
 
 ### Optional: List of highest-grossing concert tours (Esma)
 - Quelle: https://en.wikipedia.org/wiki/List_of_highest-grossing_concert_tours
