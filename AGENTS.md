@@ -32,7 +32,15 @@ Wir untersuchen, ob die Aufmerksamkeit für ausgewählte Künstler (Aufrufe deut
 
 ### Wikimedia Pageviews (Idman)
 
-<!-- TODO Idman -->
+- Quelle: Wikimedia Analytics API, https://doc.wikimedia.org/analytics-api; Abruf je Artikel: `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia/all-access/user/{Artikel}/monthly/{Start}/{Ende}`
+- Lizenz: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), „Data provided by the API is available under the CC0 1.0 license“ (https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html). Keine Bedingungen, Quelle trotzdem nennen
+- Zugriff: REST-API ohne Registrierung; jede Anfrage braucht einen User-Agent-Header, der uns erkennbar macht (sonst kann die API sperren); Anfragen nacheinander, nicht parallel
+- Ergebnis: `data/wikimedia_pageviews.csv` (Tabelle B, 01/2017–01/2026, 5 Künstler × 109 Monate = 545 Zeilen)
+- Nur deutschsprachige Wikipedia (`de.wikipedia`), `access=all-access`, `agent=user`, monatlich. Artikel: `Taylor_Swift`, `Ed_Sheeran`, `Elton_John`, `Bruce_Springsteen`, `Lady_Gaga`
+- Fallen: Ein falscher Artikeltitel gibt keinen Fehler, sondern Nullen (z. B. `Oasis_(Band)` statt `Oasis`), daher jeden Titel vorher prüfen; Titel mit Unterstrich statt Leerzeichen, Umlaute und Klammern in der URL kodieren; Zeitstempel als `YYYYMMDDHH` (z. B. `2024070100`), nicht ISO 8601, muss in `YYYY-MM` umgewandelt werden; ohne `agent=user` werden Bots mitgezählt; Aufrufe über Weiterleitungen und andere Sprachversionen werden nicht mitgezählt; de.wikipedia wird auch in Österreich und der Schweiz gelesen, nicht nur in Deutschland
+- Lücke: keine fehlenden Monate; Daten gibt es ab Juli 2015. Offen: Ausreißer Elton John 04/2021 (Tageswerte prüfen)
+- Einheiten: `pageviews` = Seitenaufrufe pro Monat und Artikel (ganze Zahl)
+- Personenbezogene Daten: keine. Nur aggregierte Aufrufzahlen, keine Angaben zu Leserinnen und Lesern
 
 ### Verbraucherpreisindex: Deutschland, Monate (Tabelle 61111-0002) (Tanja)
 - Quelle: https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0002
@@ -67,4 +75,13 @@ Wir untersuchen, ob die Aufmerksamkeit für ausgewählte Künstler (Aufrufe deut
 
 ## Rules
 
-<!-- TODO Idman -->
+- Rohdaten (Downloads aus GENESIS, API-Antworten, BigQuery-Exporte) sind schreibgeschützt: nie ändern, verschieben oder löschen. Ergebnisse immer in neue Dateien schreiben
+- Rohdaten nicht in Git committen. Committet werden nur unsere Tabellen A–D sowie Abfragen und Skripte
+- Keine personenbezogenen Daten in Prompts: keine Namen von Autorinnen, Autoren oder Privatpersonen, keine GDELT-Rohzeilen mit `V1PERSONS` oder `PAGE_AUTHORS`, keine Zugangsdaten (Passwörter, API-Schlüssel) in Prompts oder Code
+- Jede KI-Nutzung in `AI_USAGE.md` eintragen: Tool, Modell, Prompt, was übernommen, geändert oder verworfen wurde, und wie wir es geprüft haben
+- Keine neuen Pakete ohne Rückfrage, nur die Pakete aus „Setup and commands“
+- Tests nicht ändern oder löschen, damit sie bestehen
+- Nach jedem Filter und jedem Join die Zeilenzahl ausgeben
+- Fehlende Werte nicht stillschweigend auffüllen (kein `fillna(0)`, bei Summen `min_count=1`), sondern melden
+- Keine URLs, Zahlen oder Spaltennamen erfinden. Bei Unsicherheit fragen
+- Nicht selbst committen oder pushen. Wir committen selbst, nachdem wir den Diff gelesen haben
