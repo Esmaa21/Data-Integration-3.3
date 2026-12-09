@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw data: downloaded by our notebooks, not committed (rebuild it by running them)
+data/raw/
