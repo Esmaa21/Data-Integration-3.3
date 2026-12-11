@@ -1,0 +1,369 @@
+artist,tour,date,month,city,country,venue,opening_acts,status,cancel_reason,attendance,capacity,shows_in_figure,attendance_missing,revenue,currency,engagement_id
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-01,2023-02,Tampa,United States,Amalie Arena,,played,,17848,17848,1.0,False,4048983.0,USD,1
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-03,2023-02,Atlanta,United States,State Farm Arena,,played,,14326,14326,1.0,False,3953834.0,USD,2
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-05,2023-02,Orlando,United States,Amway Center,,played,,16117,16117,1.0,False,3325983.0,USD,3
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-07,2023-02,Hollywood,United States,Hard Rock Live,,played,,6750,6750,1.0,False,3103298.0,USD,4
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-10,2023-02,Dallas,United States,American Airlines Center,,played,,16324,16324,1.0,False,4750182.0,USD,5
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-14,2023-02,Houston,United States,Toyota Center,,played,,15087,15087,1.0,False,3649127.0,USD,6
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-16,2023-02,Austin,United States,Moody Center,,played,,13527,13527,1.0,False,3810405.0,USD,7
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-18,2023-02,Kansas City,United States,T-Mobile Center,,played,,16764,16764,1.0,False,3896347.0,USD,8
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-21,2023-02,Tulsa,United States,BOK Center,,played,,14971,14971,1.0,False,3716493.0,USD,9
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-25,2023-02,Portland,United States,Moda Center,,played,,16979,16979,1.0,False,4132851.0,USD,10
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-02-27,2023-02,Seattle,United States,Climate Pledge Arena,,played,,15774,15774,1.0,False,4411833.0,USD,11
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-02,2023-03,Denver,United States,Ball Arena,,played,,16520,16520,1.0,False,3830239.0,USD,12
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-05,2023-03,Saint Paul,United States,Xcel Energy Center,,played,,17643,17643,1.0,False,4719041.0,USD,13
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-07,2023-03,Milwaukee,United States,Fiserv Forum,,played,,15094,15094,1.0,False,4210482.0,USD,14
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-16,2023-03,Philadelphia,United States,Wells Fargo Center,,played,,18177,18177,1.0,False,4655381.0,USD,15
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-18,2023-03,University Park,United States,Bryce Jordan Center,,played,,14589,14589,1.0,False,3417865.0,USD,16
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-20,2023-03,Boston,United States,TD Garden,,played,,17033,17033,1.0,False,4978145.0,USD,17
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-23,2023-03,Buffalo,United States,KeyBank Center,,played,,17338,17338,1.0,False,4385012.0,USD,18
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-25,2023-03,Greensboro,United States,Greensboro Coliseum,,played,,19453,19453,1.0,False,4710944.0,USD,19
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-27,2023-03,"Washington, D.C.",United States,Capital One Arena,,played,,18173,18173,1.0,False,4893183.0,USD,20
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-29,2023-03,Detroit,United States,Little Caesars Arena,,played,,19307,19307,1.0,False,4927548.0,USD,21
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-01,2023-04,New York City,United States,Madison Square Garden,,played,,18718,18718,1.0,False,5233194.0,USD,22
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-03,2023-04,Brooklyn,United States,Barclays Center,,played,,16605,16605,1.0,False,4940042.0,USD,23
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-05,2023-04,Cleveland,United States,Rocket Mortgage FieldHouse,,played,,17804,17804,1.0,False,3917534.0,USD,24
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-07,2023-04,Baltimore,United States,CFG Bank Arena,,played,,12236,12236,1.0,False,3489147.0,USD,25
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-09,2023-04,Elmont,United States,UBS Arena,,played,,32704,32704,2.0,False,9618310.0,USD,26
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-11,2023-04,Elmont,United States,UBS Arena,,played,,,,,False,,,26
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-14,2023-04,Newark,United States,Prudential Center,,played,,16530,16530,1.0,False,4425991.0,USD,27
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-28,2023-04,Barcelona,Spain,Estadi Olímpic Lluís Companys,,played,,114046,114046,2.0,False,12105824.0,USD,28
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-04-30,2023-04,Barcelona,Spain,Estadi Olímpic Lluís Companys,,played,,,,,False,,,28
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-05,2023-05,Dublin,Ireland,RDS Arena,,played,,116432,116432,3.0,False,16945769.0,USD,29
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-07,2023-05,Dublin,Ireland,RDS Arena,,played,,,,,False,,,29
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-09,2023-05,Dublin,Ireland,RDS Arena,,played,,,,,False,,,29
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-13,2023-05,Nanterre,France,Paris La Défense Arena,,played,,76239,76239,2.0,False,8361044.0,USD,30
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-15,2023-05,Nanterre,France,Paris La Défense Arena,,played,,,,,False,,,30
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-18,2023-05,Ferrara,Italy,Parco Urbano G. Bassani,,played,,49188,49188,1.0,False,5585913.0,USD,31
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-21,2023-05,Rome,Italy,Circo Massimo,,played,,59003,59003,1.0,False,6552603.0,USD,32
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-25,2023-05,Amsterdam,Netherlands,Johan Cruyff Arena,,played,,108828,108828,2.0,False,11845874.0,USD,33
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-27,2023-05,Amsterdam,Netherlands,Johan Cruyff Arena,,played,,,,,False,,,33
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-05-30,2023-05,Edinburgh,Scotland,BT Murrayfield Stadium,,played,,63163,63163,1.0,False,8167379.0,USD,34
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-11,2023-06,Landgraaf,Netherlands,Megaland,,played,,65001,65001,1.0,False,6566054.0,USD,35
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-13,2023-06,Zürich,Switzerland,Letzigrund,,played,,48416,48416,1.0,False,7307379.0,USD,36
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-16,2023-06,Birmingham,England,Villa Park,,played,,43959,43959,1.0,False,6303877.0,USD,37
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-18,2023-06,Werchter,Belgium,Werchter Festival Ground,,played,,59356,59356,1.0,False,7328092.0,USD,38
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-21,2023-06,Düsseldorf,Germany,Merkur Spiel-Arena,,played,,44441,44441,1.0,False,5404488.0,USD,39
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-24,2023-06,Gothenburg,Sweden,Ullevi,,played,,192423,192423,3.0,False,15594120.0,USD,40
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-26,2023-06,Gothenburg,Sweden,Ullevi,,played,,,,,False,,,40
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-28,2023-06,Gothenburg,Sweden,Ullevi,,played,,,,,False,,,40
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-06-30,2023-06,Oslo,Norway,Voldsløkka,,played,,99951,99951,2.0,False,8772719.0,USD,41
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-02,2023-07,Oslo,Norway,Voldsløkka,,played,,,,,False,,,41
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-06,2023-07,London,England,Hyde Park,,played,,130794,130794,2.0,False,23283673.0,USD,42
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-08,2023-07,London,England,Hyde Park,,played,,,,,False,,,42
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-11,2023-07,Copenhagen,Denmark,Parken Stadium,,played,,101628,101628,2.0,False,11336642.0,USD,43
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-13,2023-07,Copenhagen,Denmark,Parken Stadium,,played,,,,,False,,,43
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-15,2023-07,Hamburg,Germany,Volksparkstadion,,played,,46939,46939,1.0,False,5395930.0,USD,44
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-18,2023-07,Vienna,Austria,Ernst-Happel-Stadion,,played,,57270,57270,1.0,False,6496350.0,USD,45
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-21,2023-07,Hockenheim,Germany,Hockenheimring,,played,,76279,76279,1.0,False,8586727.0,USD,46
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-23,2023-07,Munich,Germany,Olympiastadion,,played,,68109,68109,1.0,False,8110796.0,USD,47
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-07-25,2023-07,Monza,Italy,Autodromo Nazionale di Monza,,played,,70942,70942,1.0,False,7654642.0,USD,48
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-09,2023-08,Chicago,United States,Wrigley Field,,played,,81351,81351,2.0,False,13757764.0,USD,49
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-11,2023-08,Chicago,United States,Wrigley Field,,played,,,,,False,,,49
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-24,2023-08,Foxborough,United States,Gillette Stadium,,played,,82955,82955,2.0,False,13893960.0,USD,50
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-26,2023-08,Foxborough,United States,Gillette Stadium,,played,,,,,False,,,50
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-30,2023-08,East Rutherford,United States,MetLife Stadium,,played,,152540,152540,3.0,False,25809253.0,USD,51
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-01,2023-09,East Rutherford,United States,MetLife Stadium,,played,,,,,False,,,51
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-03,2023-09,East Rutherford,United States,MetLife Stadium,,played,,,,,False,,,51
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-03-19,2024-03,Phoenix,United States,Footprint Center,,played,,15258,15258,1.0,False,3859126.0,USD,52
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-03-22,2024-03,Las Vegas,United States,T-Mobile Arena,,played,,17319,17319,1.0,False,3946485.0,USD,53
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-03-25,2024-03,San Diego,United States,Pechanga Arena,,played,,13917,13917,1.0,False,3263991.0,USD,54
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-03-28,2024-03,San Francisco,United States,Chase Center,,played,,32711,32711,2.0,False,8992333.0,USD,55
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-03-31,2024-03,San Francisco,United States,Chase Center,,played,,,,,False,,,55
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-04-04,2024-04,Inglewood,United States,Kia Forum,,played,,33588,33588,2.0,False,7925926.0,USD,56
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-04-07,2024-04,Inglewood,United States,Kia Forum,,played,,,,,False,,,56
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-04-12,2024-04,Uncasville,United States,Mohegan Sun Arena,,played,,8650,8650,1.0,False,3582945.0,USD,57
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-04-15,2024-04,Albany,United States,MVP Arena,,played,,14349,14349,1.0,False,3263505.0,USD,58
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-04-18,2024-04,Syracuse,United States,JMA Wireless Dome,,played,,28695,28695,1.0,False,4400352.0,USD,59
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-04-21,2024-04,Columbus,United States,Nationwide Arena,,played,,18214,18214,1.0,False,3759160.0,USD,60
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-05,2024-05,Cardiff,Wales,Principality Stadium,,played,,57494,57494,1.0,False,9845370.0,USD,61
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-09,2024-05,Belfast,Northern Ireland,Boucher Road,,played,,41000,41000,1.0,False,6244701.0,USD,62
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-12,2024-05,Kilkenny,Ireland,Nowlan Park,,played,,30369,30369,1.0,False,4692146.0,USD,63
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-16,2024-05,Cork,Ireland,Páirc Uí Chaoimh,,played,,41784,41784,1.0,False,6447932.0,USD,64
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-19,2024-05,Dublin,Ireland,Croke Park,,played,,78109,78109,1.0,False,12647526.0,USD,65
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-22,2024-05,Sunderland,England,Stadium of Light,,played,,45775,45775,1.0,False,7915946.0,USD,66
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-12,2024-06,Madrid,Spain,Metropolitano Stadium,,played,,161379,161379,3.0,False,16961637.0,USD,67
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-14,2024-06,Madrid,Spain,Metropolitano Stadium,,played,,,,,False,,,67
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-17,2024-06,Madrid,Spain,Metropolitano Stadium,,played,,,,,False,,,67
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-20,2024-06,Barcelona,Spain,Estadi Olímpic Lluís Companys,,played,,115504,115504,2.0,False,12058843.0,USD,68
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-22,2024-06,Barcelona,Spain,Estadi Olímpic Lluís Companys,,played,,,,,False,,,68
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-27,2024-06,Nijmegen,Netherlands,Goffertpark,,played,,129962,129962,2.0,False,16235043.0,USD,69
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-29,2024-06,Nijmegen,Netherlands,Goffertpark,,played,,,,,False,,,69
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-02,2024-07,Werchter,Belgium,Werchter Park,,played,,54961,54961,1.0,False,8042569.0,USD,70
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-05,2024-07,Hannover,Germany,Heinz von Heiden Arena,,played,,43305,43305,1.0,False,6301145.0,USD,71
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-09,2024-07,Odense,Denmark,Dyrskuepladsen,,played,,53016,53016,1.0,False,6786669.0,USD,72
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-12,2024-07,Helsinki,Finland,Olympiastadion,,played,,41808,41808,1.0,False,4947095.0,USD,73
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-15,2024-07,Stockholm,Sweden,Friends Arena,,played,,108202,108202,2.0,False,9667925.0,USD,74
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-18,2024-07,Stockholm,Sweden,Friends Arena,,played,,,,,False,,,74
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-21,2024-07,Bergen,Norway,Dokken,,played,,45000,45000,1.0,False,4397638.0,USD,75
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-25,2024-07,London,England,Wembley Stadium,,played,,153904,153904,2.0,False,25259232.0,USD,76
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-07-27,2024-07,London,England,Wembley Stadium,,played,,,,,False,,,76
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-08-15,2024-08,Pittsburgh,United States,PPG Paints Arena,,played,,34406,34406,2.0,False,6795183.0,USD,77
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-08-18,2024-08,Pittsburgh,United States,PPG Paints Arena,,played,,,,,False,,,77
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-08-21,2024-08,Philadelphia,United States,Citizens Bank Park,,played,,81530,81530,2.0,False,13714665.0,USD,78
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-08-23,2024-08,Philadelphia,United States,Citizens Bank Park,,played,,,,,False,,,78
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-09-07,2024-09,"Washington, D.C.",United States,Nationals Park,,played,,39765,39765,1.0,False,7052608.0,USD,79
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-09-13,2024-09,Baltimore,United States,Oriole Park at Camden Yards,,played,,39646,39646,1.0,False,6556587.0,USD,80
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-09-15,2024-09,Asbury Park,United States,North Beach,,played,,,,1.0,True,,,81
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-10-31,2024-10,Montreal,Canada,Bell Centre,,played,,20002,20002,1.0,False,3433596.0,USD,82
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-11-03,2024-11,Toronto,Canada,Scotiabank Arena,,played,,35773,35773,2.0,False,6588684.0,USD,83
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-11-06,2024-11,Toronto,Canada,Scotiabank Arena,,played,,,,,False,,,83
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-11-09,2024-11,Ottawa,Canada,Canadian Tire Centre,,played,,17023,17023,1.0,False,2879481.0,USD,84
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-11-13,2024-11,Winnipeg,Canada,Canada Life Centre,,played,,15189,15189,1.0,False,2778662.0,USD,85
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-11-16,2024-11,Calgary,Canada,Scotiabank Saddledome,,played,,16531,16531,1.0,False,2603586.0,USD,86
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-11-19,2024-11,Edmonton,Canada,Rogers Place,,played,,17037,17037,1.0,False,2899168.0,USD,87
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-11-22,2024-11,Vancouver,Canada,Rogers Arena,,played,,17502,17502,1.0,False,3306975.0,USD,88
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-05-14,2025-05,Manchester,England,Co-op Live,,played,,52844,52844,3.0,False,9473322.0,USD,89
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-05-17,2025-05,Manchester,England,Co-op Live,,played,,,,,False,,,89
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-05-20,2025-05,Manchester,England,Co-op Live,,played,,,,,False,,,89
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-05-24,2025-05,Lille,France,Decathlon Arena,,played,,86067,86067,2.0,False,11432256.0,USD,90
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-05-27,2025-05,Lille,France,Decathlon Arena,,played,,,,,False,,,90
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-05-31,2025-05,Marseille,France,Orange Vélodrome,,played,,60846,60846,1.0,False,8356441.0,USD,91
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-04,2025-06,Liverpool,England,Anfield,,played,,91544,91544,2.0,False,16154139.0,USD,92
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-07,2025-06,Liverpool,England,Anfield,,played,,,,,False,,,92
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-11,2025-06,Berlin,Germany,Olympiastadion,,played,,67210,67210,1.0,False,9554677.0,USD,93
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-15,2025-06,Prague,Czech Republic,Letňany,,played,,62541,62541,1.0,False,7210131.0,USD,94
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-18,2025-06,Frankfurt,Germany,Deutsche Bank Park,,played,,44047,44047,1.0,False,6098769.0,USD,95
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-21,2025-06,San Sebastián,Spain,Anoeta Stadium,,played,,77865,77865,2.0,False,9711461.0,USD,96
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-24,2025-06,San Sebastián,Spain,Anoeta Stadium,,played,,,,,False,,,96
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-27,2025-06,Gelsenkirchen,Germany,Veltins-Arena,,played,,50448,50448,1.0,False,7383241.0,USD,97
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-06-30,2025-06,Milan,Italy,San Siro,,played,,114158,114158,2.0,False,13253810.0,USD,98
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2025-07-03,2025-07,Milan,Italy,San Siro,,played,,,,,False,,,98
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-09,2023-03,Columbus,United States,Nationwide Arena,,cancelled,Illness,,,,,,,99
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-12,2023-03,Uncasville,United States,Mohegan Sun Arena,,cancelled,Illness,,,,,,,100
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-03-14,2023-03,Albany,United States,MVP Arena,,cancelled,Illness,,,,,,,101
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-16,2023-08,Philadelphia,United States,Citizens Bank Park,,cancelled,Illness,,,,,,,102
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-18,2023-08,Philadelphia,United States,Citizens Bank Park,,cancelled,Illness,,,,,,,103
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-08-28,2023-08,"Washington, D.C.",United States,Nationals Park,,cancelled,Undisclosed,,,,,,,104
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-07,2023-09,Syracuse,United States,JMA Wireless Dome,,cancelled,Illness,,,,,,,105
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-09,2023-09,Baltimore,United States,Oriole Park at Camden Yards,,cancelled,Illness,,,,,,,106
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-12,2023-09,Pittsburgh,United States,PPG Paints Arena,,cancelled,Illness,,,,,,,107
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-14,2023-09,Pittsburgh,United States,PPG Paints Arena,,cancelled,Illness,,,,,,,108
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-16,2023-09,Uncasville,United States,Mohegan Sun Arena,,cancelled,Illness,,,,,,,109
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-19,2023-09,Albany,United States,MVP Arena,,cancelled,Illness,,,,,,,110
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-21,2023-09,Columbus,United States,Nationwide Arena,,cancelled,Illness,,,,,,,111
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-09-29,2023-09,"Washington, D.C.",United States,Nationals Park,,cancelled,Illness,,,,,,,112
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-03,2023-11,Vancouver,Canada,Rogers Arena,,cancelled,Illness,,,,,,,113
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-06,2023-11,Edmonton,Canada,Rogers Place,,cancelled,Illness,,,,,,,114
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-08,2023-11,Calgary,Canada,Scotiabank Saddledome,,cancelled,Illness,,,,,,,115
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-10,2023-11,Winnipeg,Canada,Canada Life Centre,,cancelled,Illness,,,,,,,116
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-14,2023-11,Toronto,Canada,Scotiabank Arena,,cancelled,Illness,,,,,,,117
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-16,2023-11,Toronto,Canada,Scotiabank Arena,,cancelled,Illness,,,,,,,118
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-18,2023-11,Ottawa,Canada,Canadian Tire Centre,,cancelled,Illness,,,,,,,119
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-20,2023-11,Montreal,Canada,Bell Centre,,cancelled,Illness,,,,,,,120
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-11-30,2023-11,Phoenix,United States,Footprint Center,,cancelled,Illness,,,,,,,121
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-12-02,2023-12,San Diego,United States,Pechanga Arena,,cancelled,Illness,,,,,,,122
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-12-04,2023-12,Inglewood,United States,Kia Forum,,cancelled,Illness,,,,,,,123
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-12-06,2023-12,Inglewood,United States,Kia Forum,,cancelled,Illness,,,,,,,124
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-12-08,2023-12,San Francisco,United States,Chase Center,,cancelled,Illness,,,,,,,125
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-12-10,2023-12,San Francisco,United States,Chase Center,,cancelled,Illness,,,,,,,126
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2023-12-12,2023-12,San Francisco,United States,Chase Center,,cancelled,Illness,,,,,,,127
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-25,2024-05,Marseille,France,Orange Vélodrome,,cancelled,Springsteen vocal issues,,,,,,,128
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-05-28,2024-05,Prague,Czech Republic,Letňany,,cancelled,Springsteen vocal issues,,,,,,,129
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-01,2024-06,Milan,Italy,San Siro,,cancelled,Springsteen vocal issues,,,,,,,130
+Bruce Springsteen,Springsteen and E Street Band 2023–2025 Tour,2024-06-03,2024-06,Milan,Italy,San Siro,,cancelled,Springsteen vocal issues,,,,,,,131
+Taylor Swift,Reputation Stadium Tour,2018-05-08,2018-05,Glendale,United States,University of Phoenix Stadium,Camila Cabello Charli XCX,played,,59157,59157,1.0,False,7214478.0,USD,132
+Taylor Swift,Reputation Stadium Tour,2018-05-11,2018-05,Santa Clara,United States,Levi's Stadium,Camila Cabello Charli XCX,played,,107550,107550,2.0,False,14006963.0,USD,133
+Taylor Swift,Reputation Stadium Tour,2018-05-12,2018-05,Santa Clara,United States,Levi's Stadium,Camila Cabello Charli XCX,played,,,,,False,,,133
+Taylor Swift,Reputation Stadium Tour,2018-05-18,2018-05,Pasadena,United States,Rose Bowl,Camila Cabello Charli XCX,played,,118084,118084,2.0,False,16251980.0,USD,134
+Taylor Swift,Reputation Stadium Tour,2018-05-19,2018-05,Pasadena,United States,Rose Bowl,Camila Cabello Charli XCX,played,,,,,False,,,134
+Taylor Swift,Reputation Stadium Tour,2018-05-22,2018-05,Seattle,United States,CenturyLink Field,Charli XCX,played,,56021,56021,1.0,False,8672219.0,USD,135
+Taylor Swift,Reputation Stadium Tour,2018-05-25,2018-05,Denver,United States,Sports Authority Field at Mile High,Camila Cabello Charli XCX,played,,57140,57140,1.0,False,7926366.0,USD,136
+Taylor Swift,Reputation Stadium Tour,2018-06-01,2018-06,Chicago,United States,Soldier Field,Camila Cabello Charli XCX,played,,105208,105208,2.0,False,14576697.0,USD,137
+Taylor Swift,Reputation Stadium Tour,2018-06-02,2018-06,Chicago,United States,Soldier Field,Camila Cabello Charli XCX,played,,,,,False,,,137
+Taylor Swift,Reputation Stadium Tour,2018-06-08,2018-06,Manchester,England,Etihad Stadium,Camila Cabello Charli XCX,played,,77258,77258,2.0,False,6169724.0,USD,138
+Taylor Swift,Reputation Stadium Tour,2018-06-09,2018-06,Manchester,England,Etihad Stadium,Camila Cabello Charli XCX,played,,,,,False,,,138
+Taylor Swift,Reputation Stadium Tour,2018-06-15,2018-06,Dublin,Ireland,Croke Park,Camila Cabello Charli XCX,played,,133034,133034,2.0,False,8567769.0,USD,139
+Taylor Swift,Reputation Stadium Tour,2018-06-16,2018-06,Dublin,Ireland,Croke Park,Camila Cabello Charli XCX,played,,,,,False,,,139
+Taylor Swift,Reputation Stadium Tour,2018-06-22,2018-06,London,England,Wembley Stadium,Camila Cabello Charli XCX,played,,143427,143427,2.0,False,12214933.0,USD,140
+Taylor Swift,Reputation Stadium Tour,2018-06-23,2018-06,London,England,Wembley Stadium,Camila Cabello Charli XCX,played,,,,,False,,,140
+Taylor Swift,Reputation Stadium Tour,2018-06-30,2018-06,Louisville,United States,Cardinal Stadium,Camila Cabello Charli XCX,played,,52138,52138,1.0,False,4928219.0,USD,141
+Taylor Swift,Reputation Stadium Tour,2018-07-07,2018-07,Columbus,United States,Ohio Stadium,Camila Cabello Charli XCX,played,,62897,62897,1.0,False,6606529.0,USD,142
+Taylor Swift,Reputation Stadium Tour,2018-07-10,2018-07,Landover,United States,FedExField,Camila Cabello Charli XCX,played,,95672,95672,2.0,False,11396004.0,USD,143
+Taylor Swift,Reputation Stadium Tour,2018-07-11,2018-07,Landover,United States,FedExField,Camila Cabello Charli XCX,played,,,,,False,,,143
+Taylor Swift,Reputation Stadium Tour,2018-07-13,2018-07,Philadelphia,United States,Lincoln Financial Field,Camila Cabello Charli XCX,played,,107378,107378,2.0,False,11951047.0,USD,144
+Taylor Swift,Reputation Stadium Tour,2018-07-14,2018-07,Philadelphia,United States,Lincoln Financial Field,Camila Cabello Charli XCX,played,,,,,False,,,144
+Taylor Swift,Reputation Stadium Tour,2018-07-17,2018-07,Cleveland,United States,FirstEnergy Stadium,Camila Cabello Charli XCX,played,,51323,51323,1.0,False,5148757.0,USD,145
+Taylor Swift,Reputation Stadium Tour,2018-07-20,2018-07,East Rutherford,United States,MetLife Stadium,Camila Cabello Charli XCX,played,,165654,165654,3.0,False,22031386.0,USD,146
+Taylor Swift,Reputation Stadium Tour,2018-07-21,2018-07,East Rutherford,United States,MetLife Stadium,Camila Cabello Charli XCX,played,,,,,False,,,146
+Taylor Swift,Reputation Stadium Tour,2018-07-22,2018-07,East Rutherford,United States,MetLife Stadium,Camila Cabello Charli XCX,played,,,,,False,,,146
+Taylor Swift,Reputation Stadium Tour,2018-07-26,2018-07,Foxborough,United States,Gillette Stadium,Camila Cabello Charli XCX,played,,174764,174764,3.0,False,21779846.0,USD,147
+Taylor Swift,Reputation Stadium Tour,2018-07-27,2018-07,Foxborough,United States,Gillette Stadium,Camila Cabello Charli XCX,played,,,,,False,,,147
+Taylor Swift,Reputation Stadium Tour,2018-07-28,2018-07,Foxborough,United States,Gillette Stadium,Camila Cabello Charli XCX,played,,,,,False,,,147
+Taylor Swift,Reputation Stadium Tour,2018-08-03,2018-08,Toronto,Canada,Rogers Centre,Camila Cabello Charli XCX,played,,100310,100310,2.0,False,11177000.0,USD,148
+Taylor Swift,Reputation Stadium Tour,2018-08-04,2018-08,Toronto,Canada,Rogers Centre,Camila Cabello Charli XCX,played,,,,,False,,,148
+Taylor Swift,Reputation Stadium Tour,2018-08-07,2018-08,Pittsburgh,United States,Heinz Field,Camila Cabello Charli XCX,played,,56445,56445,1.0,False,6230876.0,USD,149
+Taylor Swift,Reputation Stadium Tour,2018-08-10,2018-08,Atlanta,United States,Mercedes-Benz Stadium,Camila Cabello Charli XCX,played,,116746,116746,2.0,False,18089415.0,USD,150
+Taylor Swift,Reputation Stadium Tour,2018-08-11,2018-08,Atlanta,United States,Mercedes-Benz Stadium,Camila Cabello Charli XCX,played,,,,,False,,,150
+Taylor Swift,Reputation Stadium Tour,2018-08-14,2018-08,Tampa,United States,Raymond James Stadium,Camila Cabello Charli XCX,played,,55909,55909,1.0,False,7244264.0,USD,151
+Taylor Swift,Reputation Stadium Tour,2018-08-18,2018-08,Miami Gardens,United States,Hard Rock Stadium,Camila Cabello Charli XCX,played,,47818,47818,1.0,False,7072164.0,USD,152
+Taylor Swift,Reputation Stadium Tour,2018-08-25,2018-08,Nashville,United States,Nissan Stadium,Camila Cabello Charli XCX,played,,56112,56112,1.0,False,9007179.0,USD,153
+Taylor Swift,Reputation Stadium Tour,2018-08-28,2018-08,Detroit,United States,Ford Field,Camila Cabello Charli XCX,played,,49464,49464,1.0,False,6597852.0,USD,154
+Taylor Swift,Reputation Stadium Tour,2018-08-31,2018-08,Minneapolis,United States,U.S. Bank Stadium,Camila Cabello Charli XCX,played,,98774,98774,2.0,False,10242024.0,USD,155
+Taylor Swift,Reputation Stadium Tour,2018-09-01,2018-09,Minneapolis,United States,U.S. Bank Stadium,Camila Cabello Charli XCX,played,,,,,False,,,155
+Taylor Swift,Reputation Stadium Tour,2018-09-08,2018-09,Kansas City,United States,Arrowhead Stadium,Camila Cabello Charli XCX,played,,58611,58611,1.0,False,6730138.0,USD,156
+Taylor Swift,Reputation Stadium Tour,2018-09-15,2018-09,Indianapolis,United States,Lucas Oil Stadium,Camila Cabello Charli XCX,played,,55729,55729,1.0,False,6531245.0,USD,157
+Taylor Swift,Reputation Stadium Tour,2018-09-18,2018-09,St. Louis,United States,The Dome at America's Center,Camila Cabello Charli XCX,played,,47831,47831,1.0,False,4884054.0,USD,158
+Taylor Swift,Reputation Stadium Tour,2018-09-22,2018-09,New Orleans,United States,Mercedes-Benz Superdome,Camila Cabello Charli XCX,played,,53172,53172,1.0,False,6491546.0,USD,159
+Taylor Swift,Reputation Stadium Tour,2018-09-29,2018-09,Houston,United States,NRG Stadium,Camila Cabello Charli XCX,played,,53800,53800,1.0,False,9350275.0,USD,160
+Taylor Swift,Reputation Stadium Tour,2018-10-05,2018-10,Arlington,United States,AT&T Stadium,Camila Cabello Charli XCX,played,,105002,105002,2.0,False,15006157.0,USD,161
+Taylor Swift,Reputation Stadium Tour,2018-10-06,2018-10,Arlington,United States,AT&T Stadium,Camila Cabello Charli XCX,played,,,,,False,,,161
+Taylor Swift,Reputation Stadium Tour,2018-10-19,2018-10,Perth,Australia,Optus Stadium,Charli XCX Broods,played,,50891,50891,1.0,False,4153658.0,USD,162
+Taylor Swift,Reputation Stadium Tour,2018-10-26,2018-10,Melbourne,Australia,Marvel Stadium,Charli XCX Broods,played,,63027,63027,1.0,False,6755570.0,USD,163
+Taylor Swift,Reputation Stadium Tour,2018-11-02,2018-11,Sydney,Australia,ANZ Stadium,Charli XCX Broods,played,,72805,72805,1.0,False,7686564.0,USD,164
+Taylor Swift,Reputation Stadium Tour,2018-11-06,2018-11,Brisbane,Australia,The Gabba,Charli XCX Broods,played,,43907,43907,1.0,False,4338127.0,USD,165
+Taylor Swift,Reputation Stadium Tour,2018-11-09,2018-11,Auckland,New Zealand,Mount Smart Stadium,Charli XCX Broods,played,,35749,35749,1.0,False,3617593.0,USD,166
+Taylor Swift,Reputation Stadium Tour,2018-11-20,2018-11,Tokyo,Japan,Tokyo Dome,Charli XCX,played,,100109,100109,2.0,False,14859847.0,USD,167
+Taylor Swift,Reputation Stadium Tour,2018-11-21,2018-11,Tokyo,Japan,Tokyo Dome,Charli XCX,played,,,,,False,,,167
+Taylor Swift,The Eras Tour,2023-03-17,2023-03,Glendale,United States,State Farm Stadium,Paramore Gayle,played,,140000,140000,2.0,False,,,168
+Taylor Swift,The Eras Tour,2023-03-18,2023-03,Glendale,United States,State Farm Stadium,Paramore Gayle,played,,,,,False,,,168
+Taylor Swift,The Eras Tour,2023-03-24,2023-03,Paradise,United States,Allegiant Stadium,Beabadoobee Gayle,played,,,,2.0,True,,,169
+Taylor Swift,The Eras Tour,2023-03-25,2023-03,Paradise,United States,Allegiant Stadium,Beabadoobee Gayle,played,,,,,True,,,169
+Taylor Swift,The Eras Tour,2023-03-31,2023-03,Arlington,United States,AT&T Stadium,Muna Gayle,played,,210607,210607,3.0,False,,,170
+Taylor Swift,The Eras Tour,2023-04-01,2023-04,Arlington,United States,AT&T Stadium,Beabadoobee Gracie Abrams,played,,,,,False,,,170
+Taylor Swift,The Eras Tour,2023-04-02,2023-04,Arlington,United States,AT&T Stadium,Beabadoobee Gracie Abrams,played,,,,,False,,,170
+Taylor Swift,The Eras Tour,2023-04-13,2023-04,Tampa,United States,Raymond James Stadium,Beabadoobee Gayle,played,,206459,206459,3.0,False,,,171
+Taylor Swift,The Eras Tour,2023-04-14,2023-04,Tampa,United States,Raymond James Stadium,Beabadoobee Gracie Abrams,played,,,,,False,,,171
+Taylor Swift,The Eras Tour,2023-04-15,2023-04,Tampa,United States,Raymond James Stadium,Beabadoobee Gracie Abrams,played,,,,,False,,,171
+Taylor Swift,The Eras Tour,2023-04-21,2023-04,Houston,United States,NRG Stadium,Beabadoobee Gracie Abrams,played,,216660,216660,3.0,False,,,172
+Taylor Swift,The Eras Tour,2023-04-22,2023-04,Houston,United States,NRG Stadium,Beabadoobee Gracie Abrams,played,,,,,False,,,172
+Taylor Swift,The Eras Tour,2023-04-23,2023-04,Houston,United States,NRG Stadium,Beabadoobee Gracie Abrams,played,,,,,False,,,172
+Taylor Swift,The Eras Tour,2023-04-28,2023-04,Atlanta,United States,Mercedes-Benz Stadium,Beabadoobee Gracie Abrams,played,,210000,210000,3.0,False,,,173
+Taylor Swift,The Eras Tour,2023-04-29,2023-04,Atlanta,United States,Mercedes-Benz Stadium,Beabadoobee Gracie Abrams,played,,,,,False,,,173
+Taylor Swift,The Eras Tour,2023-04-30,2023-04,Atlanta,United States,Mercedes-Benz Stadium,Muna Gayle,played,,,,,False,,,173
+Taylor Swift,The Eras Tour,2023-05-05,2023-05,Nashville,United States,Nissan Stadium,Phoebe Bridgers Gracie Abrams,played,,213000,213000,3.0,False,,,174
+Taylor Swift,The Eras Tour,2023-05-06,2023-05,Nashville,United States,Nissan Stadium,Phoebe Bridgers Gayle,played,,,,,False,,,174
+Taylor Swift,The Eras Tour,2023-05-07,2023-05,Nashville,United States,Nissan Stadium,— N/a,played,,,,,False,,,174
+Taylor Swift,The Eras Tour,2023-05-12,2023-05,Philadelphia,United States,Lincoln Financial Field,Phoebe Bridgers Gayle,played,,202700,202700,3.0,False,,,175
+Taylor Swift,The Eras Tour,2023-05-13,2023-05,Philadelphia,United States,Lincoln Financial Field,Phoebe Bridgers Gayle,played,,,,,False,,,175
+Taylor Swift,The Eras Tour,2023-05-14,2023-05,Philadelphia,United States,Lincoln Financial Field,Phoebe Bridgers Gracie Abrams,played,,,,,False,,,175
+Taylor Swift,The Eras Tour,2023-05-19,2023-05,Foxborough,United States,Gillette Stadium,Phoebe Bridgers Gayle,played,,200000,200000,3.0,False,,,176
+Taylor Swift,The Eras Tour,2023-05-20,2023-05,Foxborough,United States,Gillette Stadium,Phoebe Bridgers Gayle,played,,,,,False,,,176
+Taylor Swift,The Eras Tour,2023-05-21,2023-05,Foxborough,United States,Gillette Stadium,Phoebe Bridgers Gracie Abrams,played,,,,,False,,,176
+Taylor Swift,The Eras Tour,2023-05-26,2023-05,East Rutherford,United States,MetLife Stadium,Phoebe Bridgers Gayle,played,,217635,217635,3.0,False,,,177
+Taylor Swift,The Eras Tour,2023-05-27,2023-05,East Rutherford,United States,MetLife Stadium,Phoebe Bridgers Gracie Abrams,played,,,,,False,,,177
+Taylor Swift,The Eras Tour,2023-05-28,2023-05,East Rutherford,United States,MetLife Stadium,Phoebe Bridgers Owenn,played,,,,,False,,,177
+Taylor Swift,The Eras Tour,2023-06-02,2023-06,Chicago,United States,Soldier Field,Girl in Red Owenn,played,,150000,150000,3.0,False,,,178
+Taylor Swift,The Eras Tour,2023-06-03,2023-06,Chicago,United States,Soldier Field,Girl in Red Owenn,played,,,,,False,,,178
+Taylor Swift,The Eras Tour,2023-06-04,2023-06,Chicago,United States,Soldier Field,Muna Gracie Abrams,played,,,,,False,,,178
+Taylor Swift,The Eras Tour,2023-06-09,2023-06,Detroit,United States,Ford Field,Girl in Red Gracie Abrams,played,,118661,118661,2.0,False,,,179
+Taylor Swift,The Eras Tour,2023-06-10,2023-06,Detroit,United States,Ford Field,Girl in Red Owenn,played,,,,,False,,,179
+Taylor Swift,The Eras Tour,2023-06-16,2023-06,Pittsburgh,United States,Acrisure Stadium,Girl in Red Gracie Abrams,played,,146234,146234,2.0,False,,,180
+Taylor Swift,The Eras Tour,2023-06-17,2023-06,Pittsburgh,United States,Acrisure Stadium,Girl in Red Owenn,played,,,,,False,,,180
+Taylor Swift,The Eras Tour,2023-06-23,2023-06,Minneapolis,United States,U.S. Bank Stadium,Girl in Red Gracie Abrams,played,,128906,128906,2.0,False,,,181
+Taylor Swift,The Eras Tour,2023-06-24,2023-06,Minneapolis,United States,U.S. Bank Stadium,Girl in Red Owenn,played,,,,,False,,,181
+Taylor Swift,The Eras Tour,2023-06-30,2023-06,Cincinnati,United States,Paycor Stadium,Muna Gracie Abrams,played,,130000,130000,2.0,False,,,182
+Taylor Swift,The Eras Tour,2023-07-01,2023-07,Cincinnati,United States,Paycor Stadium,Muna,played,,,,,False,,,182
+Taylor Swift,The Eras Tour,2023-07-07,2023-07,Kansas City,United States,GEHA Field at Arrowhead Stadium,Muna Gracie Abrams,played,,110000,110000,2.0,False,,,183
+Taylor Swift,The Eras Tour,2023-07-08,2023-07,Kansas City,United States,GEHA Field at Arrowhead Stadium,Muna Gracie Abrams,played,,,,,False,,,183
+Taylor Swift,The Eras Tour,2023-07-14,2023-07,Denver,United States,Empower Field at Mile High,Muna Gracie Abrams,played,,150000,150000,2.0,False,,,184
+Taylor Swift,The Eras Tour,2023-07-15,2023-07,Denver,United States,Empower Field at Mile High,Muna Gracie Abrams,played,,,,,False,,,184
+Taylor Swift,The Eras Tour,2023-07-22,2023-07,Seattle,United States,Lumen Field,Haim Gracie Abrams,played,,144342,144342,2.0,False,,,185
+Taylor Swift,The Eras Tour,2023-07-23,2023-07,Seattle,United States,Lumen Field,Haim Gracie Abrams,played,,,,,False,,,185
+Taylor Swift,The Eras Tour,2023-07-28,2023-07,Santa Clara,United States,Levi's Stadium,Haim Gracie Abrams,played,,140000,140000,2.0,False,,,186
+Taylor Swift,The Eras Tour,2023-07-29,2023-07,Santa Clara,United States,Levi's Stadium,Haim Gracie Abrams,played,,,,,False,,,186
+Taylor Swift,The Eras Tour,2023-08-03,2023-08,Inglewood,United States,SoFi Stadium,Haim Gracie Abrams,played,,420000,420000,6.0,False,,,187
+Taylor Swift,The Eras Tour,2023-08-04,2023-08,Inglewood,United States,SoFi Stadium,Haim Owenn,played,,,,,False,,,187
+Taylor Swift,The Eras Tour,2023-08-05,2023-08,Inglewood,United States,SoFi Stadium,Haim Gayle,played,,,,,False,,,187
+Taylor Swift,The Eras Tour,2023-08-07,2023-08,Inglewood,United States,SoFi Stadium,Haim Gracie Abrams,played,,,,,False,,,187
+Taylor Swift,The Eras Tour,2023-08-08,2023-08,Inglewood,United States,SoFi Stadium,Haim Gracie Abrams,played,,,,,False,,,187
+Taylor Swift,The Eras Tour,2023-08-09,2023-08,Inglewood,United States,SoFi Stadium,Haim Gayle,played,,,,,False,,,187
+Taylor Swift,The Eras Tour,2023-08-24,2023-08,Mexico City,Mexico,Foro Sol,Sabrina Carpenter,played,,180000,180000,4.0,False,,,188
+Taylor Swift,The Eras Tour,2023-08-25,2023-08,Mexico City,Mexico,Foro Sol,Sabrina Carpenter,played,,,,,False,,,188
+Taylor Swift,The Eras Tour,2023-08-26,2023-08,Mexico City,Mexico,Foro Sol,Sabrina Carpenter,played,,,,,False,,,188
+Taylor Swift,The Eras Tour,2023-08-27,2023-08,Mexico City,Mexico,Foro Sol,Sabrina Carpenter,played,,,,,False,,,188
+Taylor Swift,The Eras Tour,2023-11-09,2023-11,Buenos Aires,Argentina,Estadio River Plate,Sabrina Carpenter Louta,played,,220000,220000,3.0,False,,,189
+Taylor Swift,The Eras Tour,2023-11-11,2023-11,Buenos Aires,Argentina,Estadio River Plate,Sabrina Carpenter Louta,played,,,,,False,,,189
+Taylor Swift,The Eras Tour,2023-11-12,2023-11,Buenos Aires,Argentina,Estadio River Plate,Sabrina Carpenter Louta,played,,,,,False,,,189
+Taylor Swift,The Eras Tour,2023-11-17,2023-11,Rio de Janeiro,Brazil,Estádio Olímpico Nilton Santos,Sabrina Carpenter,played,,180000,180000,3.0,False,,,190
+Taylor Swift,The Eras Tour,2023-11-19,2023-11,Rio de Janeiro,Brazil,Estádio Olímpico Nilton Santos,Sabrina Carpenter,played,,,,,False,,,190
+Taylor Swift,The Eras Tour,2023-11-20,2023-11,Rio de Janeiro,Brazil,Estádio Olímpico Nilton Santos,Sabrina Carpenter,played,,,,,False,,,190
+Taylor Swift,The Eras Tour,2023-11-24,2023-11,São Paulo,Brazil,Allianz Parque,Sabrina Carpenter,played,,150000,150000,3.0,False,,,191
+Taylor Swift,The Eras Tour,2023-11-25,2023-11,São Paulo,Brazil,Allianz Parque,Sabrina Carpenter,played,,,,,False,,,191
+Taylor Swift,The Eras Tour,2023-11-26,2023-11,São Paulo,Brazil,Allianz Parque,Sabrina Carpenter,played,,,,,False,,,191
+Taylor Swift,The Eras Tour,2024-02-07,2024-02,Tokyo,Japan,Tokyo Dome,— N/a,played,,220000,220000,4.0,False,,,192
+Taylor Swift,The Eras Tour,2024-02-08,2024-02,Tokyo,Japan,Tokyo Dome,— N/a,played,,,,,False,,,192
+Taylor Swift,The Eras Tour,2024-02-09,2024-02,Tokyo,Japan,Tokyo Dome,— N/a,played,,,,,False,,,192
+Taylor Swift,The Eras Tour,2024-02-10,2024-02,Tokyo,Japan,Tokyo Dome,— N/a,played,,,,,False,,,192
+Taylor Swift,The Eras Tour,2024-02-16,2024-02,Melbourne,Australia,Melbourne Cricket Ground,Sabrina Carpenter,played,,288000,288000,3.0,False,,,193
+Taylor Swift,The Eras Tour,2024-02-17,2024-02,Melbourne,Australia,Melbourne Cricket Ground,Sabrina Carpenter,played,,,,,False,,,193
+Taylor Swift,The Eras Tour,2024-02-18,2024-02,Melbourne,Australia,Melbourne Cricket Ground,Sabrina Carpenter,played,,,,,False,,,193
+Taylor Swift,The Eras Tour,2024-02-23,2024-02,Sydney,Australia,Accor Stadium,— N/a,played,,320000,320000,4.0,False,,,194
+Taylor Swift,The Eras Tour,2024-02-24,2024-02,Sydney,Australia,Accor Stadium,Sabrina Carpenter,played,,,,,False,,,194
+Taylor Swift,The Eras Tour,2024-02-25,2024-02,Sydney,Australia,Accor Stadium,Sabrina Carpenter,played,,,,,False,,,194
+Taylor Swift,The Eras Tour,2024-02-26,2024-02,Sydney,Australia,Accor Stadium,Sabrina Carpenter,played,,,,,False,,,194
+Taylor Swift,The Eras Tour,2024-03-02,2024-03,Singapore,Singapore,Singapore National Stadium,Sabrina Carpenter,played,,378000,378000,6.0,False,,,195
+Taylor Swift,The Eras Tour,2024-03-03,2024-03,Singapore,Singapore,Singapore National Stadium,Sabrina Carpenter,played,,,,,False,,,195
+Taylor Swift,The Eras Tour,2024-03-04,2024-03,Singapore,Singapore,Singapore National Stadium,Sabrina Carpenter,played,,,,,False,,,195
+Taylor Swift,The Eras Tour,2024-03-07,2024-03,Singapore,Singapore,Singapore National Stadium,Sabrina Carpenter,played,,,,,False,,,195
+Taylor Swift,The Eras Tour,2024-03-08,2024-03,Singapore,Singapore,Singapore National Stadium,Sabrina Carpenter,played,,,,,False,,,195
+Taylor Swift,The Eras Tour,2024-03-09,2024-03,Singapore,Singapore,Singapore National Stadium,Sabrina Carpenter,played,,,,,False,,,195
+Taylor Swift,The Eras Tour,2024-05-09,2024-05,Nanterre,France,Paris La Défense Arena,Paramore,played,,180000,180000,4.0,False,,,196
+Taylor Swift,The Eras Tour,2024-05-10,2024-05,Nanterre,France,Paris La Défense Arena,Paramore,played,,,,,False,,,196
+Taylor Swift,The Eras Tour,2024-05-11,2024-05,Nanterre,France,Paris La Défense Arena,Paramore,played,,,,,False,,,196
+Taylor Swift,The Eras Tour,2024-05-12,2024-05,Nanterre,France,Paris La Défense Arena,Paramore,played,,,,,False,,,196
+Taylor Swift,The Eras Tour,2024-05-17,2024-05,Stockholm,Sweden,Friends Arena,Paramore,played,,178679,178679,3.0,False,,,197
+Taylor Swift,The Eras Tour,2024-05-18,2024-05,Stockholm,Sweden,Friends Arena,Paramore,played,,,,,False,,,197
+Taylor Swift,The Eras Tour,2024-05-19,2024-05,Stockholm,Sweden,Friends Arena,Paramore,played,,,,,False,,,197
+Taylor Swift,The Eras Tour,2024-05-24,2024-05,Lisbon,Portugal,Estádio da Luz,Paramore,played,,120000,120000,2.0,False,,,198
+Taylor Swift,The Eras Tour,2024-05-25,2024-05,Lisbon,Portugal,Estádio da Luz,Paramore,played,,,,,False,,,198
+Taylor Swift,The Eras Tour,2024-05-29,2024-05,Madrid,Spain,Estadio Santiago Bernabéu,Paramore,played,,130000,130000,2.0,False,,,199
+Taylor Swift,The Eras Tour,2024-05-30,2024-05,Madrid,Spain,Estadio Santiago Bernabéu,Paramore,played,,,,,False,,,199
+Taylor Swift,The Eras Tour,2024-06-02,2024-06,Décines-Charpieu,France,Groupama Stadium,Paramore,played,,122000,122000,2.0,False,,,200
+Taylor Swift,The Eras Tour,2024-06-03,2024-06,Décines-Charpieu,France,Groupama Stadium,Paramore,played,,,,,False,,,200
+Taylor Swift,The Eras Tour,2024-06-07,2024-06,Edinburgh,Scotland,Murrayfield Stadium,Paramore,played,,219000,219000,3.0,False,,,201
+Taylor Swift,The Eras Tour,2024-06-08,2024-06,Edinburgh,Scotland,Murrayfield Stadium,Paramore,played,,,,,False,,,201
+Taylor Swift,The Eras Tour,2024-06-09,2024-06,Edinburgh,Scotland,Murrayfield Stadium,Paramore,played,,,,,False,,,201
+Taylor Swift,The Eras Tour,2024-06-13,2024-06,Liverpool,England,Anfield,Paramore,played,,186000,186000,3.0,False,,,202
+Taylor Swift,The Eras Tour,2024-06-14,2024-06,Liverpool,England,Anfield,Paramore,played,,,,,False,,,202
+Taylor Swift,The Eras Tour,2024-06-15,2024-06,Liverpool,England,Anfield,Paramore,played,,,,,False,,,202
+Taylor Swift,The Eras Tour,2024-06-18,2024-06,Cardiff,Wales,Principality Stadium,Paramore,played,,70000,70000,1.0,False,,,203
+Taylor Swift,The Eras Tour,2024-06-21,2024-06,London,England,Wembley Stadium,Paramore Mette,played,,753112,753112,8.0,False,,,204
+Taylor Swift,The Eras Tour,2024-06-22,2024-06,London,England,Wembley Stadium,Paramore Griff,played,,,,,False,,,204
+Taylor Swift,The Eras Tour,2024-06-23,2024-06,London,England,Wembley Stadium,Paramore Benson Boone,played,,,,,False,,,204
+Taylor Swift,The Eras Tour,2024-06-28,2024-06,Dublin,Ireland,Aviva Stadium,Paramore,played,,150000,150000,3.0,False,,,205
+Taylor Swift,The Eras Tour,2024-06-29,2024-06,Dublin,Ireland,Aviva Stadium,Paramore,played,,,,,False,,,205
+Taylor Swift,The Eras Tour,2024-06-30,2024-06,Dublin,Ireland,Aviva Stadium,Paramore,played,,,,,False,,,205
+Taylor Swift,The Eras Tour,2024-07-04,2024-07,Amsterdam,Netherlands,Johan Cruyff Arena,Paramore,played,,165000,165000,3.0,False,,,206
+Taylor Swift,The Eras Tour,2024-07-05,2024-07,Amsterdam,Netherlands,Johan Cruyff Arena,Paramore,played,,,,,False,,,206
+Taylor Swift,The Eras Tour,2024-07-06,2024-07,Amsterdam,Netherlands,Johan Cruyff Arena,Paramore,played,,,,,False,,,206
+Taylor Swift,The Eras Tour,2024-07-09,2024-07,Zurich,Switzerland,Letzigrund,Paramore,played,,95000,95000,2.0,False,,,207
+Taylor Swift,The Eras Tour,2024-07-10,2024-07,Zurich,Switzerland,Letzigrund,Paramore,played,,,,,False,,,207
+Taylor Swift,The Eras Tour,2024-07-13,2024-07,Milan,Italy,San Siro,Paramore,played,,160000,160000,2.0,False,,,208
+Taylor Swift,The Eras Tour,2024-07-14,2024-07,Milan,Italy,San Siro,Paramore,played,,,,,False,,,208
+Taylor Swift,The Eras Tour,2024-07-17,2024-07,Gelsenkirchen,Germany,Veltins-Arena,Paramore,played,,180000,180000,3.0,False,,,209
+Taylor Swift,The Eras Tour,2024-07-18,2024-07,Gelsenkirchen,Germany,Veltins-Arena,Paramore,played,,,,,False,,,209
+Taylor Swift,The Eras Tour,2024-07-19,2024-07,Gelsenkirchen,Germany,Veltins-Arena,Paramore,played,,,,,False,,,209
+Taylor Swift,The Eras Tour,2024-07-23,2024-07,Hamburg,Germany,Volksparkstadion,Paramore,played,,100000,100000,2.0,False,,,210
+Taylor Swift,The Eras Tour,2024-07-24,2024-07,Hamburg,Germany,Volksparkstadion,Paramore,played,,,,,False,,,210
+Taylor Swift,The Eras Tour,2024-07-27,2024-07,Munich,Germany,Olympiastadion,Paramore,played,,148000,148000,2.0,False,,,211
+Taylor Swift,The Eras Tour,2024-07-28,2024-07,Munich,Germany,Olympiastadion,Paramore,played,,,,,False,,,211
+Taylor Swift,The Eras Tour,2024-08-01,2024-08,Warsaw,Poland,PGE Narodowy,Paramore,played,,195000,195000,3.0,False,,,212
+Taylor Swift,The Eras Tour,2024-08-02,2024-08,Warsaw,Poland,PGE Narodowy,Paramore,played,,,,,False,,,212
+Taylor Swift,The Eras Tour,2024-08-03,2024-08,Warsaw,Poland,PGE Narodowy,Paramore,played,,,,,False,,,212
+Taylor Swift,The Eras Tour,2024-08-15,2024-08,London,England,Wembley Stadium,Paramore Sofia Isella,played,,,,,False,,,204
+Taylor Swift,The Eras Tour,2024-08-16,2024-08,London,England,Wembley Stadium,Paramore Holly Humberstone,played,,,,,False,,,204
+Taylor Swift,The Eras Tour,2024-08-17,2024-08,London,England,Wembley Stadium,Paramore Suki Waterhouse,played,,,,,False,,,204
+Taylor Swift,The Eras Tour,2024-08-19,2024-08,London,England,Wembley Stadium,Paramore Maisie Peters,played,,,,,False,,,204
+Taylor Swift,The Eras Tour,2024-08-20,2024-08,London,England,Wembley Stadium,Paramore Raye,played,,,,,False,,,204
+Taylor Swift,The Eras Tour,2024-10-18,2024-10,Miami Gardens,United States,Hard Rock Stadium,Gracie Abrams,played,,183000,183000,3.0,False,,,214
+Taylor Swift,The Eras Tour,2024-10-19,2024-10,Miami Gardens,United States,Hard Rock Stadium,Gracie Abrams,played,,,,,False,,,214
+Taylor Swift,The Eras Tour,2024-10-20,2024-10,Miami Gardens,United States,Hard Rock Stadium,Gracie Abrams,played,,,,,False,,,214
+Taylor Swift,The Eras Tour,2024-10-25,2024-10,New Orleans,United States,Caesars Superdome,Gracie Abrams,played,,195000,195000,3.0,False,,,215
+Taylor Swift,The Eras Tour,2024-10-26,2024-10,New Orleans,United States,Caesars Superdome,Gracie Abrams,played,,,,,False,,,215
+Taylor Swift,The Eras Tour,2024-10-27,2024-10,New Orleans,United States,Caesars Superdome,Gracie Abrams,played,,,,,False,,,215
+Taylor Swift,The Eras Tour,2024-11-01,2024-11,Indianapolis,United States,Lucas Oil Stadium,Gracie Abrams,played,,207000,207000,3.0,False,,,216
+Taylor Swift,The Eras Tour,2024-11-02,2024-11,Indianapolis,United States,Lucas Oil Stadium,Gracie Abrams,played,,,,,False,,,216
+Taylor Swift,The Eras Tour,2024-11-03,2024-11,Indianapolis,United States,Lucas Oil Stadium,Gracie Abrams,played,,,,,False,,,216
+Taylor Swift,The Eras Tour,2024-11-14,2024-11,Toronto,Canada,Rogers Centre,Gracie Abrams,played,,,,6.0,True,,,217
+Taylor Swift,The Eras Tour,2024-11-15,2024-11,Toronto,Canada,Rogers Centre,Gracie Abrams,played,,,,,True,,,217
+Taylor Swift,The Eras Tour,2024-11-16,2024-11,Toronto,Canada,Rogers Centre,Gracie Abrams,played,,,,,True,,,217
+Taylor Swift,The Eras Tour,2024-11-21,2024-11,Toronto,Canada,Rogers Centre,Gracie Abrams,played,,,,,True,,,217
+Taylor Swift,The Eras Tour,2024-11-22,2024-11,Toronto,Canada,Rogers Centre,Gracie Abrams,played,,,,,True,,,217
+Taylor Swift,The Eras Tour,2024-11-23,2024-11,Toronto,Canada,Rogers Centre,Gracie Abrams,played,,,,,True,,,217
+Taylor Swift,The Eras Tour,2024-12-06,2024-12,Vancouver,Canada,BC Place,Gracie Abrams,played,,160000,160000,3.0,False,,,218
+Taylor Swift,The Eras Tour,2024-12-07,2024-12,Vancouver,Canada,BC Place,Gracie Abrams,played,,,,,False,,,218
+Taylor Swift,The Eras Tour,2024-12-08,2024-12,Vancouver,Canada,BC Place,Gracie Abrams,played,,,,,False,,,218
+Taylor Swift,The Eras Tour,2024-08-08,2024-08,Vienna,Austria,Ernst-Happel-Stadion,,cancelled,Terrorism plot,,,,,,,219
+Taylor Swift,The Eras Tour,2024-08-09,2024-08,Vienna,Austria,Ernst-Happel-Stadion,,cancelled,Terrorism plot,,,,,,,220
+Taylor Swift,The Eras Tour,2024-08-10,2024-08,Vienna,Austria,Ernst-Happel-Stadion,,cancelled,Terrorism plot,,,,,,,221
