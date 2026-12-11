@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Rohdaten nicht in Git (Raw stays raw)
+data/raw/
