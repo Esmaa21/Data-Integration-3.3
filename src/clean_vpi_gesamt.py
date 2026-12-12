@@ -48,9 +48,9 @@ def check_vpi(vpi: pd.DataFrame, raw: pd.DataFrame) -> pd.DataFrame:
     assert round(mean_2020, 1) == 100.0, f"Regel 5: Mittelwert 2020 ist {mean_2020:.2f}, nicht 100"
     
     # Regel 6 - Spaltenvergleich: Veränderung zum Vorjahresmonat, aus dem Index berechnet, stimmt bis auf 0,1
-    # mit einer der beiden %-Angaben von Destatis überein. Toleranz 0,1, weil Destatis den Index auf eine
-    # Nachkommastelle gerundet veröffentlicht, die Veränderung aber aus ungerundeten Werten berechnet
-    # (Regel schlug ohne Toleranz bei 2022-04 an: 6,2 berechnet, 6,3 bei Destatis). "-" = 0 (Zeichenerklärung -> "nichts vorhanden")
+    # mit einer der beiden %-Angaben von Destatis überein. Toleranz 0,1 wegen Rundungsdifferenzen: Der Index
+    # ist nur mit einer Nachkommastelle veröffentlicht (ohne Toleranz: 2022-04 berechnet 6,2, Destatis 6,3).
+    # "-" in den %-Zeilen bedeutet "nichts vorhanden" (Destatis-Zeichenerklärung), also 0% Veränderung
     pct = raw[raw["value_unit"] == "%"]
     pct = pct.assign(month=pct["time"].astype(str) + "-" + pct["1_variable_attribute_code"].str[-2:],
                      p=pd.to_numeric(pct["value"].replace("-", "0").str.replace(",", ".")))
