@@ -105,6 +105,52 @@ Die Tabellenstrukturen für die drei Datensätze haben wir gemeinsam festgelegt.
 
 Rohdaten liegen nach dem Abruf in `data/raw/` (nicht in Git), bereinigte Tabellen in `data/processed/`.
 
+#### Quelle A · Destatis VPI gesamt (Tanja)
+
+**Herkunft:** Statistisches Bundesamt (Destatis), GENESIS-Online, Tabelle [61111-0002](https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0002) "Verbraucherpreisindex: Deutschland, Monate", 2017–2025, Basis 2020 = 100. Abgerufen am 12.12.2026 über die GENESIS-REST-API (Methode `tablefile`, Format Flat-CSV, [Dokumentation](https://genesis.destatis.de/datenbank/online/docs/GENESIS-Webservices_Einfuehrung.pdf)) mit `src/get_destatis_vpi_gesamt.sh`. Die API liefert eine ZIP-Datei mit einer CSV; sie liegt unverändert in `data/raw/` (nicht in Git). Lizenz: [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0).
+
+**Neu erzeugen:**
+```bash
+# einmalig: kostenlos auf genesis.destatis.de registrieren und den API-Token im Profil kopieren
+read -s -p "GENESIS token: " GENESIS_TOKEN; echo; export GENESIS_TOKEN
+bash src/get_destatis_vpi_gesamt.sh   # lädt data/raw/61111-0002_de_flat.zip (nur, wenn noch nicht vorhanden)
+python src/clean_vpi_gesamt.py        # schreibt data/processed/vpi_gesamt.csv
+```
+
+**Bereinigungslog** (Ausgabe von `clean_vpi_gesamt.py`):
+
+| Schritt | Zeilen |
+|---|---|
+| Rohdaten gelesen (108 Monate × 3 Werte) | 324 |
+| nur Indexzeilen (`2020=100`), 216 `%`-Zeilen entfernt | 108 |
+| Spalten `month`, `vpi_gesamt`; chronologisch sortiert (Jahr, Monat) | 108 |
+
+**Regeln (in `check_vpi()` als `assert`, vor dem Schreiben):** 
+- Schlüssel `month` eindeutig, Format `JJJJ-MM` 
+- Genau 108 Monate 2017-01 bis 2025-12 
+- `vpi_gesamt` ohne fehlende Werte, `-` nur in `%`-Zeilen
+- `vpi_gesamt` zwischen 90 und 130 
+- Mittelwert 2020 = 100,0 
+- Aus dem Index berechnete Veränderung zum Vorjahresmonat stimmt bis auf 0,1 mit einer der `%`-Angaben von Destatis überein (vergleicht Spalten) 
+- Alle Indexzeilen der Rohdaten übernommen
+
+**Eine Regel hat angeschlagen:** Ohne Toleranz scheiterte die Regel zur Vorjahresveränderung bei 2022-04: aus dem Index berechnet (108,8 / 102,4 x 100) − 100 = 6,25%, gerundet 6,2%; bei Destatis 6,3%. In allen anderen Monaten stimmen die Werte genau überein. Wir werten das als Rundungsdifferenz: Der Index ist nur mit einer Nachkommastelle veröffentlicht, und Destatis weist beim Rechnen mit Indexreihen selbst auf "geringfügige Rundungsdifferenzen" hin ([Erläuterungen, Statistischer Bericht Verbraucherpreisindex](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00051294/2170700191104.pdf)). Wir haben die Regel korrigiert (Toleranz 0,1), nicht die Daten.
+
+**Fehlende Werte:** keine. `vpi_gesamt` hat in allen 108 Monaten einen Wert. Das Zeichen `-` kommt 13-mal vor, aber nur in den `%`-Zeilen, die wir nicht verwenden; nach der Destatis-Zeichenerklärung bedeutet es "nichts vorhanden" (0% Veränderung), nicht "unbekannt".
+
+**Bekannte Probleme:**
+- Die Flat-Datei enthält pro Monat drei Werte: den Index und zwei Veränderungsraten in `%`. Beide `%`-Zeilen sind gleich beschriftet (`in`) und nicht zu unterscheiden; wir verwenden nur den Index.
+- Die Zeilen der Rohdatei sind nicht sortiert.
+- Aus dem gerundeten Index berechnete Veränderungsraten können um bis zu 0,1 Prozentpunkte von Destatis abweichen.
+- Für einen neuen Abruf braucht jede Person einen eigenen GENESIS-Token (nie in Git speichern).
+
+**Data Dictionary – `data/processed/vpi_gesamt.csv`** (eine Zeile = ein Monat)
+
+| Spalte | Typ | Einheit | Beschreibung |
+|---|---|---|---|
+| `month` | Text `JJJJ-MM` | – | Kalendermonat (Schlüssel) |
+| `vpi_gesamt` | Kommazahl, 1 Nachkommastelle | Index, 2020 = 100 | Verbraucherpreisindex für Deutschland, insgesamt |
+
 #### Quelle B · Wikimedia Pageviews (Idman)
 
 **Herkunft:** [Wikimedia Analytics API](https://doc.wikimedia.org/analytics-api), Endpunkt `per-article`, Projekt `de.wikipedia`, `all-access`, monatlich, 01/2017–01/2026. Wir laden `agent=user` (Menschen) und zum Abgleich `agent=all-agents` (Menschen + Bots). Lizenz: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
