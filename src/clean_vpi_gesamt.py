@@ -23,7 +23,7 @@ def clean_vpi(raw: pd.DataFrame):
     # Schlüssel month im Format JJJJ-MM: Jahr + Monatsnummer aus "MONAT04"
     t = t.assign(month=t["time"].astype(str) + "-" + t["1_variable_attribute_code"].str[-2:])
     t = keep(t[["month", "vpi_gesamt"]].sort_values("month").reset_index(drop=True),
-             "Spalten month, vpi_gesamt; sortiert")
+             "Spalten month, vpi_gesamt; chronologisch sortiert (Jahr, Monat)")
     return t, log
 
 def check_vpi(vpi: pd.DataFrame, raw: pd.DataFrame) -> pd.DataFrame:
