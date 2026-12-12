@@ -1,0 +1,7 @@
+step,rows,note
+read raw JSON,1090,"5 articles, agents ['all-agents', 'user']"
+"month from timestamp, artist from article",1090,0 unknown articles
+one row per month and artist,545,
+reindex to all months x artists,545,0 months without data (kept as NaN)
+flag spikes (> 3x artist median),545,41 spike months
+write wikimedia_pageviews.csv,545,

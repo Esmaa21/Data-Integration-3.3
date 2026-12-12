@@ -101,6 +101,100 @@ Die Tabellenstrukturen für die drei Datensätze haben wir gemeinsam festgelegt.
 - GDELT: Vom 14.06. bis 01.07.2025 fehlen Daten (Ausfall bei GDELT). Juni 2025 ist deshalb zu niedrig.
 - Destatis: 11 Monate in der Corona-Zeit (2020/21) haben nur eingeschränkte Aussagekraft.
 
+### Bereinigung (Lab 7)
+
+Rohdaten liegen nach dem Abruf in `data/raw/` (nicht in Git), bereinigte Tabellen in `data/processed/`.
+
+#### Quelle B · Wikimedia Pageviews (Idman)
+
+**Herkunft:** [Wikimedia Analytics API](https://doc.wikimedia.org/analytics-api), Endpunkt `per-article`, Projekt `de.wikipedia`, `all-access`, monatlich, 01/2017–01/2026. Wir laden `agent=user` (Menschen) und zum Abgleich `agent=all-agents` (Menschen + Bots). Lizenz: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+**Neu erzeugen:**
+
+```bash
+pip install -r requirements.txt
+python src/get_pageviews.py      # lädt 10 JSON-Dateien einmal nach data/raw/pageviews/
+python src/clean_pageviews.py    # schreibt data/processed/wikimedia_pageviews.csv
+```
+
+**Bereinigungslog** (`data/processed/pageviews_cleaning_log.csv`):
+
+| Schritt | Zeilen |
+|---|---|
+| Roh-JSON gelesen (5 Artikel × 2 Agenten × 109 Monate) | 1.090 |
+| eine Zeile pro Monat und Künstler | 545 |
+| auf alle Monate × Künstler erweitert (fehlende bleiben NaN) | 545, 0 fehlende Monate |
+| Ausreißer markiert (> 3 × Median des Künstlers), nicht entfernt | 545, 41 markiert |
+
+**Regeln (am Ende von `clean_pageviews.py` als `assert`):** Schlüssel `month` + `artist` eindeutig · `month` im Format `JJJJ-MM` · genau unsere fünf Künstler · 109 Monate pro Künstler · Aufrufe > 0, fehlende bleiben NaN · `pageviews` ≤ `pageviews_all_agents` (vergleicht zwei Spalten) · kein Monat über 5 Mio. Aufrufe · keine fehlenden Monate.
+
+**Bekannte Probleme:** Gezählt wird nur der deutschsprachige Artikel; er wird auch in Österreich und der Schweiz gelesen. Spitzen wie Elton John 04/2021 (623.833 Aufrufe) sind echte Ereignisse oder Bot-Verkehr, der als `user` durchgerutscht ist: bei Analysen markieren (`spike`), nicht löschen. Ein falscher Artikeltitel liefert keinen Fehler, sondern 404: das Skript bricht dann ab.
+
+**Data Dictionary – `wikimedia_pageviews.csv`**
+
+| Spalte | Typ | Beschreibung |
+|---|---|---|
+| `month` | Text `JJJJ-MM` | Kalendermonat (Schlüssel) |
+| `artist` | Text | Künstler, wie in Tabelle E (Schlüssel) |
+| `pageviews` | Ganzzahl | Aufrufe des deutschsprachigen Artikels im Monat, nur Menschen (`agent=user`) |
+| `pageviews_all_agents` | Ganzzahl | dasselbe inkl. Bots, nur zur Kontrolle |
+| `missing` | bool | `True`, wenn die API für diesen Monat nichts geliefert hat |
+| `spike` | bool | `True`, wenn der Monat über dem 3-Fachen des Medians des Künstlers liegt |
+
+#### Quelle F · Wikipedia-Tourtabellen (Scraping)
+
+**Herkunft:** englischsprachige Wikipedia-Artikel der Tourneen unserer fünf Künstler (9 Seiten, Liste in `src/scrape_tours.py`), Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Abgerufen werden die Artikelseiten unter `/wiki/` (robots.txt erlaubt sie, `/w/api.php` nicht), 2 Sekunden Pause, jede Seite einmal. Quellencheck: [SOURCE_CHECK (Lab 5)](https://github.com/idmanhadafo1-cell/data-integration-labs/blob/main/labs/05/SOURCE_CHECK.md).
+
+**Neu erzeugen:**
+
+```bash
+python src/scrape_tours.py        # alle 9 Seiten, oder nur eigene: python src/scrape_tours.py "Taylor Swift"
+python src/clean_tours.py         # schreibt data/processed/shows.csv, engagements.csv, shows_monthly.csv
+```
+
+**Bereinigungslog** (`data/processed/cleaning_log.csv`, Taylor Swift + Springsteen, Stand 11.12.2026):
+
+| Schritt | Zeilen |
+|---|---|
+| Rohtabellen gelesen (8 Tabellen, 3 Seiten) | 371 |
+| „Total“-Zeilen entfernt (für die Prüfung aufbewahrt) | 368 |
+| Datum, Besucher, Umsatz geparst (0 Daten nicht erkannt) | 368 |
+| Besucherzahl nur am ersten Abend eines Ortes (147 kopierte Werte geleert) | 368 |
+| gleiche Zahl zweimal am selben Ort (Wembley 2024) nur einmal gezählt | 368 |
+| Zeitraum 01/2017–01/2026, Duplikate (0) | 368 |
+
+Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33 abgesagte; in Deutschland 7 bzw. 8 Konzerte.
+
+**Regeln (als `assert`):** jedes Konzert hat ein Datum · Schlüssel `artist` + `date` + `venue` eindeutig · alle Daten im Zeitraum · jedes gespielte Konzert hat Land und Ort · Besucherzahl nie 0 (fehlend bleibt NaN) · Besucher ≤ Kapazität (vergleicht zwei Spalten) · höchstens 200.000 Besucher pro Konzert · abgesagte Konzerte ohne Besucherzahl · Summe der Besucher pro Tour ≤ „Total“-Zeile der Seite (vergleicht Zeilen mit der Seite) · Anzahl Konzerte pro Tour wie auf der Seite gezählt.
+
+**Bekannte Probleme:**
+- Eine Regel hat angeschlagen („höchstens 200.000 Besucher pro Konzert“): Die Eras-Tour-Seite nennt für Wembley im Juni **und** im August 2024 dieselbe Zahl (753.112), die für alle 8 Abende gilt. Wir zählen sie einmal. Die Summe der Eras Tour erreicht damit 91,3 % der „Total“-Zeile, weil für einige Orte keine Zahl angegeben ist.
+- Wikipedia nennt **eine Besucherzahl für mehrere Abende** am selben Ort (verbundene Zellen). Wir behalten sie nur am ersten Abend; `shows_in_figure` sagt, für wie viele Abende sie gilt. Wer pro Abend summiert, zählt sonst doppelt.
+- Einige Seiten haben keine Umsatzspalte (z. B. Eras Tour); Umsätze stehen in verschiedenen Währungen (`currency`), nicht umgerechnet.
+- Seiten ändern sich: die erwarteten Konzertzahlen in `clean_tours.py` gelten für den Stand vom 11.12.2026 (Revisions-IDs in `data/raw/provenance.csv`).
+- Die Mayhem Ball-Seite leitet auf „The Art of Personal Chaos“ weiter.
+
+**Data Dictionary – `shows.csv`** (eine Zeile = ein Konzerttermin)
+
+| Spalte | Typ | Beschreibung |
+|---|---|---|
+| `artist` | Text | Künstler |
+| `tour` | Text | Titel der Wikipedia-Seite |
+| `date` | Datum | Konzerttag |
+| `month` | Text `JJJJ-MM` | Monat (Schlüssel zu A–C) |
+| `city`, `country`, `venue` | Text | Ort |
+| `opening_acts` | Text | Vorgruppen, fehlt wenn keine |
+| `status` | Text | `played` oder `cancelled` |
+| `cancel_reason` | Text | nur bei abgesagten Konzerten |
+| `attendance` | Ganzzahl | Besucher (verkaufte Tickets), nur am ersten Abend eines Ortes |
+| `capacity` | Ganzzahl | verfügbare Tickets, wenn angegeben |
+| `shows_in_figure` | Ganzzahl | für wie viele Abende `attendance` gilt |
+| `attendance_missing` | bool | keine Besucherzahl für diesen Ort |
+| `revenue`, `currency` | Zahl, Text | Umsatz und Währung, wenn angegeben |
+| `engagement_id` | Ganzzahl | Nummer des Ortes/Zeitraums (Abende mit gemeinsamer Besucherzahl) |
+
+**`shows_monthly.csv`:** `artist`, `month`, `shows` (gespielte Konzerte), `countries`, `attendance` (Summe), `shows_germany` (Konzerte in Deutschland).
+
 ## Forschungsfragen
 
 **F1:** Gehen Veränderungen der Online-Aufmerksamkeit (Aufrufe deutschsprachiger Wikipedia-Artikel ausgewählter Künstler) und der Medienberichterstattung (Anzahl GDELT-Nachrichtenartikel zu diesen Künstlern) mit Veränderungen des relativen Preisindex für den Besuch von Kino, Theater, Konzert und Zirkus (Destatis CC13-09421 geteilt durch den VPI-Gesamtindex) in Deutschland von 2017 bis 2025 einher?
