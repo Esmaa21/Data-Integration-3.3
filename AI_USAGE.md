@@ -197,3 +197,12 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Übernommen, geändert, verworfen:** Die vorgeschlagenen Formulierungen für die Punkte 1 und 2 wurden als Grundlage übernommen. Die Dateistruktur und der Speicherort wurden anhand der Aufgabenstellung ausgerichtet.
 * **Wie geprüft:** Die neun Wikipedia-Quellen und die benötigten Datenfelder wurden mit dem Projektvorhaben abgeglichen. Die technische Extraktion der Tabellen wurde noch nicht durchgeführt. Die API-Einordnung muss vor der endgültigen Abgabe gegebenenfalls praktisch überprüft werden.
 
+
+### 12.12.2026 · Lab 8, Task 8 · Forschungsfrage Medienberichte und Wikipedia-Aufrufe · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Eine eigene Forschungsfrage zu meiner Quelle GDELT vorschlagen, die nicht mit Idmans Frage überlappt, mit `groupby()` beantworten und ein erklärendes Diagramm nach der Checkliste aus Task 7 erstellen.
+* **Output:** `notebooks/frage_medien_aufrufe.ipynb` (Spearman-Korrelation pro Künstler im selben Monat und mit einem Monat Verzögerung, Antwortsatz mit Zahl, `assert`), Diagramm `figures/medien_aufrufe_korrelation.png` (300 dpi) und `.svg`.
+* **Betroffene Dateien:** `notebooks/frage_medien_aufrufe.ipynb`, `figures/medien_aufrufe_korrelation.png`, `figures/medien_aufrufe_korrelation.svg`.
+* **Übernommen, geändert, verworfen:** Frage, Auswertung und Diagramm übernommen. Die Frage ist ein Teil von F2 aus unserer Roadmap.
+* **Wie geprüft:** Notebook auf meinem Mac mit frischem Kernel ausgeführt, Werte in Tabelle und Antwortsatz verglichen (Median 0,41 bzw. 0,26, n = 108 Monate pro Künstler), Diagramm in der Vorschau geprüft.
