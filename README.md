@@ -141,6 +141,52 @@ python src/clean_pageviews.py    # schreibt data/processed/wikimedia_pageviews.c
 | `missing` | bool | `True`, wenn die API für diesen Monat nichts geliefert hat |
 | `spike` | bool | `True`, wenn der Monat über dem 3-Fachen des Medians des Künstlers liegt |
 
+#### Quelle C · GDELT (Melissa)
+
+**Herkunft:** [GDELT 2.0 Global Knowledge Graph](https://www.gdeltproject.org/data.html), Tabelle `gdelt-bq.gdeltv2.gkg_partitioned` in Google BigQuery, abgefragt am 09.11.2026 mit [`data/gdelt_articles.sql`](data/gdelt_articles.sql) (282,47 GB). Gezählt werden deutschsprachige Artikel deutscher Medien, deren URL den Namen des Künstlers enthält (z. B. `taylor-swift`), pro Monat und Künstler, dazu der mittlere Ton (`V2Tone`). Nutzung gemäß den [GDELT Terms of Use](https://www.gdeltproject.org/about.html#termsofuse): Zitat des GDELT Project mit Link.
+
+**Ausgangsdatei:** [`data/gdelt_articles.csv`](data/gdelt_articles.csv), 545 Zeilen. BigQuery lieferte 527 Zeilen; die 18 Monate ohne Treffer fehlten und wurden damals per Python als 0 ergänzt. Der unbearbeitete Export liegt nicht mehr vor, ein neuer Abruf kostet 282 GB des Kontingents. Die Datei bleibt deshalb als einzige Kopie in Git und wird vom Skript nur gelesen, nie verändert.
+
+**Neu erzeugen:**
+
+```bash
+python src/clean_gdelt.py    # schreibt data/processed/gdelt_articles.csv und gdelt_cleaning_log.csv
+```
+
+Die Abfrage selbst läuft in der BigQuery-Konsole: Inhalt von `data/gdelt_articles.sql` einfügen, vorher die Schätzung der Datenmenge prüfen (Dry Run).
+
+**Bereinigungslog** (`data/processed/gdelt_cleaning_log.csv`):
+
+| Schritt | Zeilen |
+|---|---|
+| Ausgangsdatei gelesen | 545 |
+| Leerzeichen entfernt, Typen gesetzt (`article_count` Int64, `avg_tone` Float64) | 545 |
+| Zeitraum 2017-01 bis 2026-01 (0 entfernt) | 545 |
+| Duplikate auf `month` + `artist` entfernt (0) | 545 |
+| Raster 5 Künstler × 109 Monate, fehlende Monate bleiben leer (0 ergänzt) | 545 |
+| markiert: 18 Monate ohne Artikel (`no_articles`), 5 Zeilen im Ausfallmonat (`gdelt_outage`) | 545 |
+
+**Regeln (am Ende von `clean_gdelt.py` als `assert`):** Schlüssel `month` + `artist` eindeutig · `month` im Format `JJJJ-MM` und im Zeitraum · genau unsere fünf Künstler, jeder mit allen Monaten · `article_count` ganze Zahl ≥ 0, nie leer · `avg_tone` zwischen −100 und +100 · `avg_tone` fehlt genau dann, wenn `article_count` = 0 (vergleicht zwei Spalten) · Zeilen mit Treffern = 527 Zeilen aus BigQuery (Abgleich mit der Quelle) · nur Juni 2025 als Ausfall markiert. Das Skript zeigt bei jedem Lauf, dass Regel 1 bei einem doppelten Schlüssel anschlägt.
+
+**Fehlende Werte:** `avg_tone` fehlt in 18 Zeilen (3,3 %), immer in Monaten mit 0 Artikeln: Ohne Artikel gibt es keinen Ton. Die Werte bleiben leer und werden nicht mit 0 gefüllt; `no_articles` kennzeichnet sie.
+
+**Bekannte Probleme:**
+- GDELT-Ausfall vom 14.06. bis 01.07.2025: Juni 2025 ist für alle Künstler zu niedrig (`gdelt_outage`), z. B. Elton John 1 Artikel.
+- Artikel, die den Namen nur im Text oder in der Überschrift nennen, fehlen; Themen- oder Übersichtsseiten mit dem Namen in der URL können mitzählen.
+- Die Spitze bei Taylor Swift im Juli 2024 (3.117 Artikel) fällt mit ihren Konzerten in Gelsenkirchen, Hamburg und München zusammen und ist echt.
+- Ob der Zeitraum mit 01/2026 oder 12/2025 endet, entscheidet die Gruppe noch; das Skript passt sich über `START, END` an.
+
+**Data Dictionary – `data/processed/gdelt_articles.csv`** (eine Zeile = ein Monat eines Künstlers)
+
+| Spalte | Typ | Beschreibung |
+|---|---|---|
+| `month` | Text `JJJJ-MM` | Kalendermonat (Schlüssel) |
+| `artist` | Text | Künstler, wie in Tabelle E (Schlüssel) |
+| `article_count` | Ganzzahl | Anzahl verschiedener Artikel-URLs deutscher Medien mit dem Namen in der URL |
+| `avg_tone` | Kommazahl | mittlerer GDELT-Ton der Artikel, −100 (negativ) bis +100 (positiv); leer, wenn es keinen Artikel gibt |
+| `no_articles` | bool | `True`, wenn der Monat 0 Artikel hat |
+| `gdelt_outage` | bool | `True` im Monat des GDELT-Ausfalls (Juni 2025) |
+
 #### Quelle F · Wikipedia-Tourtabellen (Scraping)
 
 **Herkunft:** englischsprachige Wikipedia-Artikel der Tourneen unserer fünf Künstler (9 Seiten, Liste in `src/scrape_tours.py`), Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Abgerufen werden die Artikelseiten unter `/wiki/` (robots.txt erlaubt sie, `/w/api.php` nicht), 2 Sekunden Pause, jede Seite einmal. Quellencheck: [SOURCE_CHECK (Lab 5)](https://github.com/idmanhadafo1-cell/data-integration-labs/blob/main/labs/05/SOURCE_CHECK.md).

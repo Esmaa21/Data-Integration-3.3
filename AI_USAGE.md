@@ -197,3 +197,12 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Übernommen, geändert, verworfen:** Die vorgeschlagenen Formulierungen für die Punkte 1 und 2 wurden als Grundlage übernommen. Die Dateistruktur und der Speicherort wurden anhand der Aufgabenstellung ausgerichtet.
 * **Wie geprüft:** Die neun Wikipedia-Quellen und die benötigten Datenfelder wurden mit dem Projektvorhaben abgeglichen. Die technische Extraktion der Tabellen wurde noch nicht durchgeführt. Die API-Einordnung muss vor der endgültigen Abgabe gegebenenfalls praktisch überprüft werden.
 
+
+### 12.12.2026 · Lab 7, Task 8 · Bereinigung von Quelle C (GDELT) · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Anforderungen von Lab 7 Task 8 für meine Quelle GDELT prüfen, die Ausgangsdatei untersuchen und ein Bereinigungsskript mit Log und mindestens sechs Regeln als `assert` sowie den README-Abschnitt erstellen.
+* **Output:** `src/clean_gdelt.py` (6 Schritte mit Zeilenzahlen, 8 Regeln, Test, dass Regel 1 scheitern kann), README-Abschnitt „Quelle C · GDELT“, Umstellung von `notebooks/pipeline.ipynb` auf `data/processed/gdelt_articles.csv`.
+* **Betroffene Dateien:** `src/clean_gdelt.py`, `data/processed/gdelt_articles.csv`, `data/processed/gdelt_cleaning_log.csv`, `README.md`, `notebooks/pipeline.ipynb`.
+* **Übernommen, geändert, verworfen:** Skript und README-Abschnitt übernommen. Die Wahl zwischen einem neuen BigQuery-Abruf (282 GB) und der vorhandenen Datei habe ich getroffen: Wir nutzen die vorhandene Datei und dokumentieren, dass der Original-Export mit 527 Zeilen nicht mehr vorliegt.
+* **Wie geprüft:** Skript auf meinem Mac ausgeführt: alle 8 Regeln bestanden, Regel 1 schlägt beim Test an, die Ausgangsdatei bleibt unverändert. Werte in der bereinigten Tabelle stimmen mit der Ausgangsdatei überein; die Pipeline läuft durch und `dataset.csv` bleibt gleich.
