@@ -28,6 +28,13 @@ EXPECTED_SHOWS = {
     ("The Eras Tour", "cancelled"): 3,
     ("Springsteen and E Street Band 2023–2025 Tour", "played"): 130,
     ("Springsteen and E Street Band 2023–2025 Tour", "cancelled"): 33,
+    
+    # Ed Sheeran: rows of the concert tables on the Wikipedia pages (11.12.2026),
+    # without the 'Total' rows, ÷ Tour: 113+94+54-1=260; +−=÷× Tour: 52+40+41+50-1=182
+    ("÷ Tour", "played"): 260,
+    ("÷ Tour", "cancelled"): 7,
+    ("+−=÷× Tour", "played"): 182,
+    ("+−=÷× Tour", "cancelled"): 2,
 }
 
 LOG = []
