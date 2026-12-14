@@ -164,6 +164,9 @@ def parse(df):
     df["currency"] = [r[1] for r in rev]
     df["status"] = df["_kind"].map({"shows": "played", "cancelled": "cancelled"})
     for c in ["city", "country", "venue", "opening_acts"]:
+        # Wikipedia adds a link to another language version (e.g. "Eichenring [ de ]")
+        # when there is no English article. Remove it, it is not part of the name.
+        df[c] = df[c].str.replace(r"\s*\[\s*[a-z]{2,3}\s*\]", "", regex=True)
         df[c] = df[c].str.strip().replace({"": pd.NA, "—": pd.NA, "—N/a": pd.NA, "N/a": pd.NA})
     df = df.rename(columns={"_artist": "artist", "_page": "tour"})
     log("parse date, attendance, revenue", df, f"{df['date'].isna().sum()} dates not parsed")
