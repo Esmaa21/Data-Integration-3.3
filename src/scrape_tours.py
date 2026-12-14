@@ -29,7 +29,7 @@ from bs4 import BeautifulSoup
 PAGES = {
     "Taylor Swift": ["Reputation Stadium Tour", "The Eras Tour"],
     "Bruce Springsteen": ["Springsteen and E Street Band 2023–2025 Tour"],
-    "Ed Sheeran": ["÷ Tour", "+–=÷× Tour"],
+    "Ed Sheeran": ["÷ Tour", "+−=÷× Tour"],   # − = minus sign, as in the article title
     "Elton John": ["Farewell Yellow Brick Road"],
     "Lady Gaga": ["Joanne World Tour", "The Chromatica Ball", "The Mayhem Ball"],
 }
@@ -47,6 +47,10 @@ TABLE_DIR = RAW / "tables"
 
 
 def slug(text):
+    # Names with non-Latin characters (e.g. "÷ Tour", "+−=÷× Tour") would all
+    # become "Tour". Percent-encode them first so every page gets its own file.
+    if not text.isascii():
+        text = quote(text, safe="")
     return re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")
 
 

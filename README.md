@@ -21,7 +21,7 @@ Gruppenrepository für das Semesterprojekt im Modul **DIS 3.3 Data Integration**
 | Idman | Datensatz Wikimedia Pageviews (Online-Aufmerksamkeit) |
 | Tanja | Destatis VPI Datensätze: Gesamtindex und Teilindex Kulturveranstaltungen |
 | Esma | Einrichtung des Gruppenrepositorys. Datensatz Wikipedia-Tourtabellen, nur bei Bedarf |
-| Muhammed | Datensatz EZB (ECB) HICP , nur bei Bedarf |
+| Muhammed | Datensatz HICP – Cinemas, theatres and concerts, nur bei Bedarf |
 
 ## Thema
 
@@ -104,6 +104,52 @@ Die Tabellenstrukturen für die drei Datensätze haben wir gemeinsam festgelegt.
 ### Bereinigung (Lab 7)
 
 Rohdaten liegen nach dem Abruf in `data/raw/` (nicht in Git), bereinigte Tabellen in `data/processed/`.
+
+#### Quelle A · Destatis VPI gesamt (Tanja)
+
+**Herkunft:** Statistisches Bundesamt (Destatis), GENESIS-Online, Tabelle [61111-0002](https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0002) "Verbraucherpreisindex: Deutschland, Monate", 2017–2025, Basis 2020 = 100. Abgerufen am 12.12.2026 über die GENESIS-REST-API (Methode `tablefile`, Format Flat-CSV, [Dokumentation](https://genesis.destatis.de/datenbank/online/docs/GENESIS-Webservices_Einfuehrung.pdf)) mit `src/get_destatis_vpi_gesamt.sh`. Die API liefert eine ZIP-Datei mit einer CSV; sie liegt unverändert in `data/raw/` (nicht in Git). Lizenz: [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0).
+
+**Neu erzeugen:**
+```bash
+# einmalig: kostenlos auf genesis.destatis.de registrieren und den API-Token im Profil kopieren
+read -s -p "GENESIS token: " GENESIS_TOKEN; echo; export GENESIS_TOKEN
+bash src/get_destatis_vpi_gesamt.sh   # lädt data/raw/61111-0002_de_flat.zip (nur, wenn noch nicht vorhanden)
+python src/clean_vpi_gesamt.py        # schreibt data/processed/vpi_gesamt.csv
+```
+
+**Bereinigungslog** (Ausgabe von `clean_vpi_gesamt.py`):
+
+| Schritt | Zeilen |
+|---|---|
+| Rohdaten gelesen (108 Monate × 3 Werte) | 324 |
+| nur Indexzeilen (`2020=100`), 216 `%`-Zeilen entfernt | 108 |
+| Spalten `month`, `vpi_gesamt`; chronologisch sortiert (Jahr, Monat) | 108 |
+
+**Regeln (in `check_vpi()` als `assert`, vor dem Schreiben):** 
+- Schlüssel `month` eindeutig, Format `JJJJ-MM` 
+- Genau 108 Monate 2017-01 bis 2025-12 
+- `vpi_gesamt` ohne fehlende Werte, `-` nur in `%`-Zeilen
+- `vpi_gesamt` zwischen 90 und 130 
+- Mittelwert 2020 = 100,0 
+- Aus dem Index berechnete Veränderung zum Vorjahresmonat stimmt bis auf 0,1 mit einer der `%`-Angaben von Destatis überein (vergleicht Spalten) 
+- Alle Indexzeilen der Rohdaten übernommen
+
+**Eine Regel hat angeschlagen:** Ohne Toleranz scheiterte die Regel zur Vorjahresveränderung bei 2022-04: aus dem Index berechnet (108,8 / 102,4 x 100) − 100 = 6,25%, gerundet 6,2%; bei Destatis 6,3%. In allen anderen Monaten stimmen die Werte genau überein. Wir werten das als Rundungsdifferenz: Der Index ist nur mit einer Nachkommastelle veröffentlicht, und Destatis weist beim Rechnen mit Indexreihen selbst auf "geringfügige Rundungsdifferenzen" hin ([Erläuterungen, Statistischer Bericht Verbraucherpreisindex](https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00051294/2170700191104.pdf)). Wir haben die Regel korrigiert (Toleranz 0,1), nicht die Daten.
+
+**Fehlende Werte:** keine. `vpi_gesamt` hat in allen 108 Monaten einen Wert. Das Zeichen `-` kommt 13-mal vor, aber nur in den `%`-Zeilen, die wir nicht verwenden; nach der Destatis-Zeichenerklärung bedeutet es "nichts vorhanden" (0% Veränderung), nicht "unbekannt".
+
+**Bekannte Probleme:**
+- Die Flat-Datei enthält pro Monat drei Werte: den Index und zwei Veränderungsraten in `%`. Beide `%`-Zeilen sind gleich beschriftet (`in`) und nicht zu unterscheiden; wir verwenden nur den Index.
+- Die Zeilen der Rohdatei sind nicht sortiert.
+- Aus dem gerundeten Index berechnete Veränderungsraten können um bis zu 0,1 Prozentpunkte von Destatis abweichen.
+- Für einen neuen Abruf braucht jede Person einen eigenen GENESIS-Token (nie in Git speichern).
+
+**Data Dictionary – `data/processed/vpi_gesamt.csv`** (eine Zeile = ein Monat)
+
+| Spalte | Typ | Einheit | Beschreibung |
+|---|---|---|---|
+| `month` | Text `JJJJ-MM` | – | Kalendermonat (Schlüssel) |
+| `vpi_gesamt` | Kommazahl, 1 Nachkommastelle | Index, 2020 = 100 | Verbraucherpreisindex für Deutschland, insgesamt |
 
 #### Quelle B · Wikimedia Pageviews (Idman)
 
@@ -240,6 +286,39 @@ Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33 abgesagt
 | `engagement_id` | Ganzzahl | Nummer des Ortes/Zeitraums (Abende mit gemeinsamer Besucherzahl) |
 
 **`shows_monthly.csv`:** `artist`, `month`, `shows` (gespielte Konzerte), `countries`, `attendance` (Summe), `shows_germany` (Konzerte in Deutschland).
+
+### Data Dictionary – `data/processed/dataset.csv`
+
+Eine Zeile = ein Monat eines Künstlers. Schlüssel: `month` + `artist`. Erzeugt von `notebooks/pipeline.ipynb`. Leere Zellen bedeuten „kein Wert“, nie 0.
+
+| Spalte | Typ | Einheit | Quelle | Beschreibung |
+|---|---|---|---|---|
+| `month` | Text `JJJJ-MM` | – | Schlüssel | Kalendermonat |
+| `artist` | Text | – | Schlüssel | Künstler (Taylor Swift, Ed Sheeran, Elton John, Bruce Springsteen, Lady Gaga) |
+| `pageviews` | Ganzzahl | Aufrufe | B · Wikimedia | Aufrufe des deutschsprachigen Wikipedia-Artikels des Künstlers im Monat, nur Menschen (`agent=user`, ohne Bots) |
+| `article_count` | Ganzzahl | Artikel | C · GDELT | Zahl der Artikel deutscher Medien in deutscher Originalsprache mit dem Künstlernamen in der URL |
+| `avg_tone` | Kommazahl | −100 bis +100 | C · GDELT | Mittlerer Ton dieser Artikel (GDELT `V2Tone`, erster Wert); unter 0 = eher negativ. Leer, wenn es im Monat keine Artikel gab |
+| `shows` | Zahl | Konzerte | Wikipedia-Tourtabellen | Gespielte Konzerte des Künstlers im Monat, weltweit. 0 = kein Konzert. Leer, wenn für den Künstler keine Tourseiten gescrapt sind (`tour_data = False`) |
+| `shows_germany` | Zahl | Konzerte | Wikipedia-Tourtabellen | Davon Konzerte in Deutschland; sonst wie `shows` |
+| `attendance` | Zahl | Besucher | Wikipedia-Tourtabellen | Summe der Besucherzahlen der gespielten Konzerte im Monat. Gilt eine Zahl für mehrere Abende an einem Ort, zählt sie im Monat des ersten Abends. Leer in Monaten ohne Konzert |
+| `kultur_index` | Kommazahl | Index, 2020 = 100 | A · Destatis | Verbraucherpreisindex für Kino, Theater, Konzert, Zirkus u. Ä. (Tabelle 61111-0004, CC13-09421) |
+| `vpi_gesamt` | Kommazahl | Index, 2020 = 100 | A · Destatis | Verbraucherpreisindex insgesamt (alle Waren und Dienstleistungen) |
+| `hicp_kultur` | Kommazahl | Index, 2015 = 100 | Eurostat HICP | Harmonisierter Verbraucherpreisindex Deutschland, Kino, Theater, Konzerte (CP09421, `prc_hicp_midx`). Gegenprobe zu `kultur_index` |
+| `hicp_low_reliability` | bool | – | Eurostat HICP | `True`, wenn Eurostat den Wert als wenig zuverlässig markiert (Flag `u`, Corona-Monate 2020/21) |
+| `hicp_gesamt` | Kommazahl | Index, 2015 = 100 | Eurostat HICP | HICP Deutschland insgesamt (CP00) |
+| `tour_data` | bool | – | berechnet | `True`, wenn die Tourseiten des Künstlers gescrapt sind; nur dann sind `shows` und `shows_germany` aussagekräftig |
+| `realer_index` | Kommazahl | Index | berechnet | `kultur_index` / `vpi_gesamt` × 100: Kulturpreise relativ zu allen Preisen. Über 100 = Kultur teurer als der Durchschnitt (bezogen auf 2020) |
+| `hicp_real` | Kommazahl | Index | berechnet | `hicp_kultur` / `hicp_gesamt` × 100, dasselbe mit dem HICP |
+| `kultur_index_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `kultur_index` geteilt durch seinen Mittelwert 2017, × 100 |
+| `vpi_gesamt_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `vpi_gesamt`, ebenso umgerechnet |
+| `realer_index_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `realer_index`, ebenso umgerechnet |
+| `hicp_kultur_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `hicp_kultur`, ebenso umgerechnet |
+| `hicp_gesamt_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `hicp_gesamt`, ebenso umgerechnet |
+| `hicp_real_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `hicp_real`, ebenso umgerechnet |
+| `pageviews_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `pageviews` geteilt durch den Mittelwert 2017 **desselben Künstlers**, × 100. So sind Künstler mit sehr unterschiedlich vielen Aufrufen vergleichbar |
+| `article_count_2017` | Kommazahl | Index, 2017 = 100 | berechnet | `article_count`, ebenso je Künstler umgerechnet |
+
+Zahlen sind auf 3 Nachkommastellen gerundet. Die Umrechnung auf 2017 = 100 macht Reihen mit verschiedenen Basisjahren (Destatis 2020, Eurostat 2015) vergleichbar.
 
 ## Forschungsfragen
 
