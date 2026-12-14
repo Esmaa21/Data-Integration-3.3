@@ -1,5 +1,5 @@
 step,rows,note
-read Destatis CSV,1,category CC13-09421
-extract target category and monthly values,108,
-convert index values to numeric,108,0 missing index values
+read Destatis ffcsv,108,series CC13-09421
+index rows only (2020=100),108,0 other rows dropped
+"month + kultur_index, sorted by month",108,
 write destatis_kulturpreise.csv,108,
