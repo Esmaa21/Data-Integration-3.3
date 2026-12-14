@@ -1,3 +1,4 @@
+
 """Clean the scraped Wikipedia tour tables (Lab 7, Task 8).
 
 Run from the project folder:   python src/clean_tours.py
@@ -28,13 +29,18 @@ EXPECTED_SHOWS = {
     ("The Eras Tour", "cancelled"): 3,
     ("Springsteen and E Street Band 2023–2025 Tour", "played"): 130,
     ("Springsteen and E Street Band 2023–2025 Tour", "cancelled"): 33,
-    
-    # Ed Sheeran: rows of the concert tables on the Wikipedia pages (11.12.2026),
-    # without the 'Total' rows, ÷ Tour: 113+94+54-1=260; +−=÷× Tour: 52+40+41+50-1=182
+
+    # Ed Sheeran
     ("÷ Tour", "played"): 260,
     ("÷ Tour", "cancelled"): 7,
     ("+−=÷× Tour", "played"): 182,
     ("+−=÷× Tour", "cancelled"): 2,
+
+    # Lady Gaga
+    ("Joanne World Tour", "played"): 50,
+    ("Joanne World Tour", "cancelled"): 11,
+    ("The Chromatica Ball", "played"): 21,
+    ("The Art of Personal Chaos", "played"): 96,
 }
 
 LOG = []
@@ -120,7 +126,7 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 def parse_date(text, header_year):
     """'March 17', '4 July', 'March 17, 2023' -> Timestamp. Year from the cell or the header."""
     t = re.sub(r"\[.*?\]", "", str(text)).strip()
-    y = re.search(r"(?<!\d)(?:19|20)\d{2}(?!\d)", t)  # '2017o': footnote letters can stick to the year
+    y = re.search(r"(?<!\d)(?:19|20)\d{2}(?!\d)", t)
     year = y.group(0) if y else header_year
     md = re.search(rf"({MONTHS})\s+(\d{{1,2}})|(\d{{1,2}})\s+({MONTHS})", t)
     if not md or not year:
@@ -200,7 +206,7 @@ def engagements(df):
     cancelled = df["status"] == "cancelled"
     df.loc[cancelled, "shows_in_figure"] = pd.NA
     df["attendance_missing"] = df["attendance_missing"].astype("boolean")
-    df.loc[cancelled, "attendance_missing"] = pd.NA  # not applicable, not unknown
+    df.loc[cancelled, "attendance_missing"] = pd.NA
     log("attendance once per venue run", df, f"{df['_att_copied'].sum()} copied figures blanked")
     return df
 
@@ -230,7 +236,18 @@ def check(shows, totals):
     assert (played["attendance"].dropna() > 0).all(), "attendance is never 0: missing stays NaN"
     both = played.dropna(subset=["attendance", "capacity"])
     assert (both["attendance"] <= both["capacity"]).all(), "attendance <= capacity (compares two columns)"
+
     per_show = played["attendance"] / played["shows_in_figure"]
+
+    # Diagnostic: show records that exceed 200,000 attendees per show
+    bad = played.loc[
+        per_show > 200_000,
+        ["tour", "date", "city", "venue", "attendance", "shows_in_figure"]
+    ].copy()
+    bad["attendance_per_show"] = per_show[bad.index]
+    print("Datensätze über 200.000 Besucher pro Show:")
+    print(bad.to_string(index=False))
+
     assert (per_show.dropna() <= 200_000).all(), "at most 200,000 people per show"
     assert shows.loc[shows["status"] == "cancelled", "attendance"].isna().all(), "cancelled shows have no attendance"
     assert (shows["engagement_id"].groupby(shows["engagement_id"]).size() <= 10).all(), "a venue run has at most 10 nights"
