@@ -1,0 +1,5 @@
+step,rows,note
+read Destatis CSV,1,category CC13-09421
+extract target category and monthly values,108,
+convert index values to numeric,108,0 missing index values
+write destatis_kulturpreise.csv,108,
