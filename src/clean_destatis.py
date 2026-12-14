@@ -1,9 +1,8 @@
+"""Clean Destatis consumer price index data for cultural services.
 
-"""Clean Destatis table 61111-0004.
-
-Reads the original Destatis CSV without modifying it.
-Extracts CC13-09421 (cinemas, theatres, concerts, circus).
-Writes one row per month to data/processed/.
+Reads  data/destatis_kulturpreise.csv
+Writes data/processed/destatis_kulturpreise.csv
+       data/processed/destatis_cleaning_log.csv
 """
 
 import csv
@@ -15,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "destatis_kulturpreise.csv"
 OUT = ROOT / "data" / "processed"
 
+TARGET = "CC13-09421"
 
 MONTHS = {
     "Januar": "01",
@@ -31,75 +31,85 @@ MONTHS = {
     "Dezember": "12",
 }
 
+LOG = []
+
+
+def log(step, df, note=""):
+    LOG.append({"step": step, "rows": len(df), "note": note})
+    print(f"{step:<42} {len(df):>5} rows  {note}")
+
 
 def read_raw():
-    """Read the original CSV with its multi-row header."""
-    with open(RAW, encoding="utf-8-sig", newline="") as file:
-        rows = list(csv.reader(file, delimiter=";"))
+    with open(RAW, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.reader(f, delimiter=";"))
 
-    return rows
+    matches = [row for row in rows if row and row[0].strip() == TARGET]
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one row for {TARGET}, found {len(matches)}")
+
+    log("read Destatis CSV", pd.DataFrame(matches), f"category {TARGET}")
+    return rows, matches[0]
 
 
-def clean(rows):
-    """Extract the requested Destatis category."""
-    years = rows[7]
-    months = rows[8]
+def clean(rows, target):
+    years = rows[7][2:]
+    months = rows[8][2:]
+    values = target[2:]
 
-    target = next(
-        row for row in rows
-        if row and row[0].strip() == "CC13-09421"
-    )
+    if len(years) != len(months) or len(years) != len(values):
+        raise ValueError("Year, month and value columns do not have matching lengths")
 
-    result = []
+    records = []
+    for i in range(0, len(values), 2):
+        year = years[i].strip()
+        month = months[i].strip()
+        index_value = values[i].strip()
+        quality = values[i + 1].strip() if i + 1 < len(values) else ""
 
-    for col in range(2, len(years), 2):
-        year = years[col].strip()
-        month_name = months[col].strip()
+        if month not in MONTHS:
+            raise ValueError(f"Unknown month: {month}")
 
-        if not year or not month_name:
-            continue
-
-        month = f"{year}-{MONTHS[month_name]}"
-        value = target[col].strip()
-        status = target[col + 1].strip()
-
-        result.append({
-            "month": month,
-            "destatis_kulturpreise": (
-                float(value.replace(",", "."))
-                if value else None
-            ),
-            "destatis_status": status or None,
+        records.append({
+            "month": f"{year}-{MONTHS[month]}",
+            "index": index_value,
+            "quality_flag": quality or pd.NA,
         })
 
-    df = pd.DataFrame(result)
-    df = df.sort_values("month").reset_index(drop=True)
+    df = pd.DataFrame(records)
+    log("extract target category and monthly values", df)
+
+    df["index"] = pd.to_numeric(
+        df["index"].str.replace(",", ".", regex=False),
+        errors="coerce",
+    )
+    df["quality_flag"] = df["quality_flag"].replace("", pd.NA)
+    log("convert index values to numeric", df,
+        f"{df['index'].isna().sum()} missing index values")
 
     return df
 
 
 def check(df):
-    """Check the processed data."""
-    assert df["month"].is_unique, "Duplicate months found"
-    assert df["month"].is_monotonic_increasing
-    assert len(df) == 108, f"Expected 108 months, got {len(df)}"
-    assert df["destatis_kulturpreise"].notna().all()
-    assert df["month"].iloc[0] == "2017-01"
-    assert df["month"].iloc[-1] == "2025-12"
+    assert not df.duplicated(["month"]).any(), "month must be unique"
+    assert df["month"].str.fullmatch(r"20\d{2}-(0[1-9]|1[0-2])").all(), "month must be YYYY-MM"
+    assert df["index"].notna().all(), "index values must not be missing"
+    assert (df["index"] > 0).all(), "index values must be positive"
+    assert len(df) == 108, f"expected 108 months, found {len(df)}"
+    assert df["month"].min() == "2017-01", "unexpected start month"
+    assert df["month"].max() == "2025-12", "unexpected end month"
+    print("all rules passed")
 
 
 def main():
-    rows = read_raw()
-    df = clean(rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows, target = read_raw()
+    df = clean(rows, target)
     check(df)
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    output = OUT / "destatis_kulturpreise.csv"
-    df.to_csv(output, index=False)
+    df.to_csv(OUT / "destatis_kulturpreise.csv", index=False)
+    log("write destatis_kulturpreise.csv", df)
 
-    print(f"Saved {output}")
-    print(f"Rows: {len(df)}")
-    print(df.head())
+    pd.DataFrame(LOG).to_csv(OUT / "destatis_cleaning_log.csv", index=False)
 
 
 if __name__ == "__main__":
