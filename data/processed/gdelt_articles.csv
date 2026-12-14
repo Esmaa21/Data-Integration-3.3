@@ -107,7 +107,6 @@ month,artist,article_count,avg_tone,no_articles,gdelt_outage
 2025-10,Bruce Springsteen,28,-0.51,False,False
 2025-11,Bruce Springsteen,1,-0.17,False,False
 2025-12,Bruce Springsteen,0,,True,False
-2026-01,Bruce Springsteen,141,-3.52,False,False
 2017-01,Ed Sheeran,145,0.22,False,False
 2017-02,Ed Sheeran,83,2.72,False,False
 2017-03,Ed Sheeran,454,1.18,False,False
@@ -216,7 +215,6 @@ month,artist,article_count,avg_tone,no_articles,gdelt_outage
 2025-10,Ed Sheeran,10,3.97,False,False
 2025-11,Ed Sheeran,53,1.51,False,False
 2025-12,Ed Sheeran,65,2.07,False,False
-2026-01,Ed Sheeran,2,-0.34,False,False
 2017-01,Elton John,55,-1.05,False,False
 2017-02,Elton John,4,2.49,False,False
 2017-03,Elton John,186,3.93,False,False
@@ -325,7 +323,6 @@ month,artist,article_count,avg_tone,no_articles,gdelt_outage
 2025-10,Elton John,3,2.15,False,False
 2025-11,Elton John,32,1.88,False,False
 2025-12,Elton John,24,2.44,False,False
-2026-01,Elton John,12,3.69,False,False
 2017-01,Lady Gaga,55,1.68,False,False
 2017-02,Lady Gaga,339,3.31,False,False
 2017-03,Lady Gaga,50,1.23,False,False
@@ -434,7 +431,6 @@ month,artist,article_count,avg_tone,no_articles,gdelt_outage
 2025-10,Lady Gaga,11,2.82,False,False
 2025-11,Lady Gaga,37,1.57,False,False
 2025-12,Lady Gaga,24,0.92,False,False
-2026-01,Lady Gaga,4,1.44,False,False
 2017-01,Taylor Swift,6,0.43,False,False
 2017-02,Taylor Swift,14,2.33,False,False
 2017-03,Taylor Swift,23,-0.31,False,False
@@ -543,4 +539,3 @@ month,artist,article_count,avg_tone,no_articles,gdelt_outage
 2025-10,Taylor Swift,641,1.01,False,False
 2025-11,Taylor Swift,139,-0.32,False,False
 2025-12,Taylor Swift,255,0.53,False,False
-2026-01,Taylor Swift,63,2.47,False,False

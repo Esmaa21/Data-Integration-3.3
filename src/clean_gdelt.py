@@ -23,7 +23,7 @@ PROC = ROOT / "data" / "processed"
 OUT = PROC / "gdelt_articles.csv"
 LOG = PROC / "gdelt_cleaning_log.csv"
 
-START, END = "2017-01", "2026-01"  # Zeitraum der Abfrage; Gruppenentscheidung zu 12/2025 offen
+START, END = "2017-01", "2025-12"  # Gruppenentscheidung 14.12.2026: Zeitraum 01/2017 bis 12/2025
 ARTISTS = ["Bruce Springsteen", "Ed Sheeran", "Elton John", "Lady Gaga", "Taylor Swift"]
 OUTAGE_MONTHS = ["2025-06"]  # GDELT-Ausfall ca. 14.06.-01.07.2025 (siehe gdelt_articles.sql)
 ROWS_FROM_BIGQUERY = 527  # laut gdelt_articles.sql: Zeilen mit mindestens einem Treffer

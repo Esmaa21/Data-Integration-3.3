@@ -1,7 +1,7 @@
 step,description,rows,note
 1,Ausgangsdatei gelesen,545,
 2,"Leerzeichen entfernt, Typen gesetzt (article_count Int64, avg_tone Float64)",545,
-3,Zeitraum 2017-01 bis 2026-01,545,(0 entfernt)
-4,Duplikate auf month + artist entfernt,545,(0 entfernt)
-5,"Raster 5 Künstler x alle Monate (fehlende Monate bleiben leer, nicht 0)",545,(0 ergänzt)
-6,"Markiert: no_articles (0 Artikel, avg_tone leer), gdelt_outage (Ausfall Juni 2025)",545,(18 bzw. 5 Zeilen)
+3,Zeitraum 2017-01 bis 2025-12,540,(5 entfernt)
+4,Duplikate auf month + artist entfernt,540,(0 entfernt)
+5,"Raster 5 Künstler x alle Monate (fehlende Monate bleiben leer, nicht 0)",540,(0 ergänzt)
+6,"Markiert: no_articles (0 Artikel, avg_tone leer), gdelt_outage (Ausfall Juni 2025)",540,(18 bzw. 5 Zeilen)
