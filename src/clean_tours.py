@@ -28,6 +28,13 @@ EXPECTED_SHOWS = {
     ("The Eras Tour", "cancelled"): 3,
     ("Springsteen and E Street Band 2023–2025 Tour", "played"): 130,
     ("Springsteen and E Street Band 2023–2025 Tour", "cancelled"): 33,
+    
+    # Ed Sheeran: rows of the concert tables on the Wikipedia pages (11.12.2026),
+    # without the 'Total' rows, ÷ Tour: 113+94+54-1=260; +−=÷× Tour: 52+40+41+50-1=182
+    ("÷ Tour", "played"): 260,
+    ("÷ Tour", "cancelled"): 7,
+    ("+−=÷× Tour", "played"): 182,
+    ("+−=÷× Tour", "cancelled"): 2,
 }
 
 LOG = []
@@ -157,6 +164,9 @@ def parse(df):
     df["currency"] = [r[1] for r in rev]
     df["status"] = df["_kind"].map({"shows": "played", "cancelled": "cancelled"})
     for c in ["city", "country", "venue", "opening_acts"]:
+        # Wikipedia adds a link to another language version (e.g. "Eichenring [ de ]")
+        # when there is no English article. Remove it, it is not part of the name.
+        df[c] = df[c].str.replace(r"\s*\[\s*[a-z]{2,3}\s*\]", "", regex=True)
         df[c] = df[c].str.strip().replace({"": pd.NA, "—": pd.NA, "—N/a": pd.NA, "N/a": pd.NA})
     df = df.rename(columns={"_artist": "artist", "_page": "tour"})
     log("parse date, attendance, revenue", df, f"{df['date'].isna().sum()} dates not parsed")
