@@ -187,16 +187,22 @@ python src/clean_pageviews.py    # schreibt data/processed/wikimedia_pageviews.c
 | `missing` | bool | `True`, wenn die API für diesen Monat nichts geliefert hat |
 | `spike` | bool | `True`, wenn der Monat über dem 3-Fachen des Medians des Künstlers liegt |
 
-#### Quelle F · Wikipedia-Tourtabellen (Scraping)
+#### Quelle F · Wikipedia-Tourtabellen (Web Scraping)
 
-**Herkunft:** englischsprachige Wikipedia-Artikel der Tourneen unserer fünf Künstler (9 Seiten, Liste in `src/scrape_tours.py`), Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Abgerufen werden die Artikelseiten unter `/wiki/` (robots.txt erlaubt sie, `/w/api.php` nicht), 2 Sekunden Pause, jede Seite einmal. Quellencheck: [SOURCE_CHECK (Lab 5)](https://github.com/idmanhadafo1-cell/data-integration-labs/blob/main/labs/05/SOURCE_CHECK.md).
+**Herkunft:** englischsprachige Wikipedia-Artikel der Tourneen unserer fünf Künstler (9 Seiten, Liste in `src/scrape_tours.py`), Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Abgerufen werden die Artikelseiten unter `/wiki/`; robots.txt wird vor jedem Download im Code geprüft (`RobotFileParser`). User-Agent mit Kontakt-E-Mail, Timeout, 2 Sekunden Pause, bei 429/503 warten und neu versuchen, andere Fehler brechen ab. Jede Seite wird nur einmal geladen (Cache in `data/raw/html/`).
+
+Quellencheck: [SOURCE_CHECK (Lab 5)](https://github.com/idmanhadafo1-cell/data-integration-labs/blob/main/labs/05/SOURCE_CHECK.md).
 
 **Neu erzeugen:**
 
 ```bash
-python src/scrape_tours.py        # alle 9 Seiten, oder nur eigene: python src/scrape_tours.py "Taylor Swift"
+SCRAPER_CONTACT="you@example.org" python src/scrape_tours.py                  # alle 9 Seiten (eigene E-Mail eintragen)
+SCRAPER_CONTACT="you@example.org" python src/scrape_tours.py "Taylor Swift"   # nur ein Künstler
 python src/clean_tours.py         # schreibt data/processed/shows.csv, engagements.csv, shows_monthly.csv
 ```
+`clean_tours.py` liest **alle** CSV in `data/raw/tables/`, nicht nur die des letzten Scraper-Laufs, und überschreibt `data/processed/` komplett. Vor dem Bereinigen also prüfen, welche Künstler dort liegen.
 
 **Bereinigungslog** (`data/processed/cleaning_log.csv`, Taylor Swift + Springsteen, Stand 11.12.2026):
 
