@@ -1,10 +1,10 @@
 step,rows,note
-read raw tables,1003,23 files
-drop 'Total' rows,995,8 total rows kept aside for a check
-drop section rows (leg headings),995,0 rows
-"parse date, attendance, revenue",995,0 dates not parsed
-same figure repeated at one venue: count once,995,1 repeated figures blanked
-attendance once per venue run,995,377 copied figures blanked
-keep period 01/2017-01/2026,970,
-drop duplicate shows,970,0 duplicates
-write shows.csv,970,
+read raw tables,1346,29 files
+drop 'Total' rows,1337,9 total rows kept aside for a check
+drop section rows (leg headings),1337,0 rows
+"parse date, attendance, revenue",1337,0 dates not parsed
+same figure repeated at one venue: count once,1337,1 repeated figures blanked
+attendance once per venue run,1337,474 copied figures blanked
+keep period 01/2017-01/2026,1312,
+drop duplicate shows,1312,0 duplicates
+write shows.csv,1312,
