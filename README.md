@@ -99,7 +99,7 @@ Die Tabellenstrukturen für die drei Datensätze haben wir gemeinsam festgelegt.
 
 - GDELT: Artikel, die den Namen nur im Text oder in der Überschrift nennen, fehlen. Die Überschrift zu prüfen hätte das freie BigQuery-Kontingent überschritten.
 - GDELT: Vom 14.06. bis 01.07.2025 fehlen Daten (Ausfall bei GDELT). Juni 2025 ist deshalb zu niedrig.
-- Destatis: 11 Monate in der Corona-Zeit (2020/21) haben nur eingeschränkte Aussagekraft.
+- Destatis: 11 Monate in der Corona-Zeit (2020-04 bis 2020-06 und 2020-11 bis 2021-06) haben nur eingeschränkte Aussagekraft (Zeichen `()` in GENESIS-Online), weil Kinos, Theater und Konzerte damals geschlossen waren. Die Flat-CSV der API (`src/get_destatis_kultur.sh`) hat dafür keine Spalte, deshalb fehlt dieses Kennzeichen in `data/processed/destatis_kulturpreise.csv`.
 
 ### Bereinigung (Lab 7)
 
