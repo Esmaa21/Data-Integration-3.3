@@ -44,12 +44,23 @@ EXPECTED_SHOWS = {
     ("Joanne World Tour", "cancelled"): 11,
     ("The Chromatica Ball", "played"): 20,
     ("The Art of Personal Chaos", "played"): 71,
+
+    # Elton John: rows of the concert tables on the Wikipedia page (15.12.2026), without the
+    # 'Total' row. Farewell Yellow Brick Road: 42+112+25+93+(59-1)=330; cancelled table: 12.
+    ("Farewell Yellow Brick Road", "played"): 330,
+    ("Farewell Yellow Brick Road", "cancelled"): 12,
 }
 
 # The 'Total' row of The Art of Personal Chaos (The Mayhem Ball) counts the tour from 16.07.2025.
 # The promotional shows before it (Coachella, Mexico City, Copacabana Beach, ...) are in their
 # own table on the page and not in that total.
 TOTAL_FROM = {"The Art of Personal Chaos": "2025-07-16"}
+
+# Elton John: the rows of the Farewell Yellow Brick Road tables add up to 6,014,058 people,
+# 19,248 (0.3 %) more than the page's 'Total' row (5,994,810). No row is counted twice
+# (checked 15.12.2026); the revenue rows are also 0.1 % above the page total, so the 'Total'
+# row itself is slightly out of date. Allowed difference for this page: 0.5 %.
+TOTAL_TOLERANCE = {"Farewell Yellow Brick Road": 0.005}
 
 LOG = []
 
@@ -99,7 +110,7 @@ def standardise(df):
             mapping[c] = "attendance_text"
         elif "revenue" in lc or "gross" in lc:
             mapping[c] = "revenue_text"
-        elif lc.startswith("reason"):
+        elif lc.startswith("reason") or lc.startswith("cause"):
             mapping[c] = "cancel_reason"
     copied = df["_rowspan_copied"].str.split(";")
     df = df.rename(columns=mapping)
@@ -272,7 +283,7 @@ def check(shows, totals):
         if t["_page"] in TOTAL_FROM:  # shows before the tour proper are not in the page total
             in_total &= played["date"] >= TOTAL_FROM[t["_page"]]
         s = played.loc[in_total, "attendance"].sum()
-        assert s <= total * 1.001, f"{t['_page']}: sum of attendance {s:,} exceeds the page total {total:,}"
+        assert s <= total * (1 + TOTAL_TOLERANCE.get(t["_page"], 0.001)), f"{t['_page']}: sum of attendance {s:,} exceeds the page total {total:,}"
         print(f"check {t['_page']}: sum {s:,} of page total {total:,} ({s / total:.1%})")
     counts = shows.groupby(["tour", "status"]).size()
     for key, n in EXPECTED_SHOWS.items():

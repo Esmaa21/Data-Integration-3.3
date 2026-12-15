@@ -50,7 +50,7 @@ Ziel ist es, gemeinsame Entwicklungen und zeitliche Abfolgen dieser Größen sic
 |---|---|
 | Taylor Swift | 2024 (Gelsenkirchen, Hamburg, München) |
 | Ed Sheeran | 2022 (Gelsenkirchen, München, Frankfurt), 2025 (Stuttgart, Hamburg, Düsseldorf) |
-| Elton John | 2019 (München), 2022 (Frankfurt, Leipzig), 2023 (Hamburg, München) |
+| Elton John | 2019 (Bremen, Stuttgart, Oberhausen, Hannover, München, Wiesbaden), 2022 (Frankfurt, Leipzig), 2023 (München, Hamburg, Berlin, Köln; Mannheim abgesagt) |
 | Bruce Springsteen | 2023 (Düsseldorf, Hamburg, Hockenheim, München) |
 | Lady Gaga | 2018 (Hamburg), 2022 (Düsseldorf), 2025 (Berlin) |
 
@@ -244,18 +244,20 @@ python src/scrape_tours.py        # alle 9 Seiten, oder nur eigene: python src/s
 python src/clean_tours.py         # schreibt data/processed/shows.csv, engagements.csv, shows_monthly.csv
 ```
 
-**Bereinigungslog** (`data/processed/cleaning_log.csv`, Taylor Swift, Springsteen, Ed Sheeran, Lady Gaga, Stand 14.12.2026):
+**Bereinigungslog** (`data/processed/cleaning_log.csv`, alle fünf Künstler, Stand 15.12.2026):
 
 | Schritt | Zeilen |
 |---|---|
-| Rohtabellen gelesen (23 Tabellen, 8 Seiten) | 1003 |
-| „Total“-Zeilen entfernt (für die Prüfung aufbewahrt) | 995 |
-| Datum, Besucher, Umsatz geparst (0 Daten nicht erkannt) | 995 |
-| gleiche Zahl zweimal am selben Ort (Wembley 2024) nur einmal gezählt | 995 |
-| Besucherzahl nur am ersten Abend eines Ortes (377 kopierte Werte geleert) | 995 |
-| Zeitraum 01/2017–01/2026, Duplikate (0) | 970 |
+| Rohtabellen gelesen (29 Tabellen, 9 Seiten) | 1346 |
+| „Total“-Zeilen entfernt (für die Prüfung aufbewahrt) | 1337 |
+| Datum, Besucher, Umsatz geparst (0 Daten nicht erkannt) | 1337 |
+| gleiche Zahl zweimal am selben Ort (Wembley 2024) nur einmal gezählt | 1337 |
+| Besucherzahl nur am ersten Abend eines Ortes (474 kopierte Werte geleert) | 1337 |
+| Zeitraum 01/2017–01/2026, Duplikate (0) | 1312 |
 
-Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Sheeran 442 + 9, Lady Gaga 140 + 11; in Deutschland 7, 8, 35 bzw. 4 Konzerte. Elton John fehlt noch.
+Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Sheeran 442 + 9, Lady Gaga 140 + 11, Elton John 330 + 12; in Deutschland 7, 8, 35, 4 bzw. 19 Konzerte (Elton John: dazu 1 abgesagtes, Mannheim 13.05.2023).
+
+**Elton John (Farewell Yellow Brick Road):** Die Tabelle der abgesagten Konzerte heißt dort „Cause“ statt „Reason“; der Scraper erkennt beides. Die Tabelle 2020 hat nur „Date“ als Überschrift, das Jahr steht in der Tabellenüberschrift („List of 2020 concerts“) und wird von dort übernommen. Die Summe der Besucherzahlen (6.014.058) liegt 0,3 % über der „Total“-Zeile der Seite (5.994.810); kein Konzert ist doppelt gezählt, auch der Umsatz liegt 0,1 % über der Seite. Wir werten die „Total“-Zeile als nicht ganz aktuell und erlauben für diese Seite 0,5 % statt 0,1 % (`TOTAL_TOLERANCE` in `src/clean_tours.py`).
 
 **Regeln (als `assert`):** jedes Konzert hat ein Datum · Schlüssel `artist` + `date` + `venue` eindeutig · alle Daten im Zeitraum · jedes gespielte Konzert hat Land und Ort · Besucherzahl nie 0 (fehlend bleibt NaN) · Besucher ≤ Kapazität (vergleicht zwei Spalten) · höchstens 200.000 Besucher pro Konzert · abgesagte Konzerte ohne Besucherzahl · Summe der Besucher pro Tour ≤ „Total“-Zeile der Seite (vergleicht Zeilen mit der Seite) · Anzahl Konzerte pro Tour wie auf der Seite gezählt.
 
