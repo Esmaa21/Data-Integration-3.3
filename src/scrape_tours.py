@@ -29,7 +29,7 @@ from bs4 import BeautifulSoup
 PAGES = {
     "Taylor Swift": ["Reputation Stadium Tour", "The Eras Tour"],
     "Bruce Springsteen": ["Springsteen and E Street Band 2023–2025 Tour"],
-    "Ed Sheeran": ["÷ Tour", "+–=÷× Tour"],
+    "Ed Sheeran": ["÷ Tour", "+−=÷× Tour"],   # − = minus sign, as in the article title
     "Elton John": ["Farewell Yellow Brick Road"],
     "Lady Gaga": ["Joanne World Tour", "The Chromatica Ball", "The Mayhem Ball"],
 }
@@ -47,6 +47,10 @@ TABLE_DIR = RAW / "tables"
 
 
 def slug(text):
+    # Names with non-Latin characters (e.g. "÷ Tour", "+−=÷× Tour") would all
+    # become "Tour". Percent-encode them first so every page gets its own file.
+    if not text.isascii():
+        text = quote(text, safe="")
     return re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")
 
 
@@ -142,7 +146,8 @@ def table_kind(header):
     h = " ".join(header).lower()
     if "date" not in h or "venue" not in h or "description" in h:
         return None
-    return "cancelled" if "reason" in h else "shows"
+    # Elton John's page heads the column "Cause" instead of "Reason"
+    return "cancelled" if ("reason" in h or "cause" in h) else "shows"
 
 
 def main(artists=None):
@@ -166,6 +171,12 @@ def main(artists=None):
                 kind = table_kind(header) if header else None
                 if kind is None:
                     continue
+                # Elton John's 2020 table has only "Date" as header; the year is in the
+                # caption ("List of 2020 concerts"). Add it, like the other headers "Date (2018)".
+                cap = table.find("caption")
+                year = re.search(r"\b(?:19|20)\d{2}\b", cap.get_text(" ")) if cap else None
+                if year and header[0].lower() == "date":
+                    header = [f"Date ({year.group(0)})"] + header[1:]
                 width = len(header)
                 rows = [(r + [""] * width)[:width] for r in rows]
                 df = pd.DataFrame(rows, columns=header, dtype="str")
