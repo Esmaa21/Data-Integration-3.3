@@ -18,7 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "tables"
 OUT = ROOT / "data" / "processed"
-PERIOD = ("2017-01-01", "2026-01-31")  # our project period, 01/2017-01/2026
+PERIOD = ("2017-01-01", "2025-12-31")  # our project period, 01/2017-12/2025
 
 # Shows per tour, counted by hand on the Wikipedia pages on 11.12.2026
 # (rows of the concert tables without 'Total' rows). If a page changes, update these.
@@ -39,11 +39,12 @@ EXPECTED_SHOWS = {
     # Lady Gaga: rows of the concert tables on the Wikipedia pages (14.12.2026), without the
     # 'Total' rows. Joanne: 50-1=49 (+11 cancelled); Chromatica Ball: 21-1=20. "The Mayhem Ball"
     # now redirects to "The Art of Personal Chaos": 9 promotional shows + 86 tour shows, of which
-    # 62 lie in our period up to 01/2026 -> 71; its one cancelled show (April 2026) lies after it.
+    # 56 lie in our period up to 12/2025 -> 65 (6 more follow in 01/2026); its one cancelled
+    # show (April 2026) lies after it.
     ("Joanne World Tour", "played"): 49,
     ("Joanne World Tour", "cancelled"): 11,
     ("The Chromatica Ball", "played"): 20,
-    ("The Art of Personal Chaos", "played"): 71,
+    ("The Art of Personal Chaos", "played"): 65,
 
     # Elton John: rows of the concert tables on the Wikipedia page (15.12.2026), without the
     # 'Total' row. Farewell Yellow Brick Road: 42+112+25+93+(59-1)=330; cancelled table: 12.
@@ -233,7 +234,7 @@ def engagements(df):
 # ---------------------------------------------------------------- 5 period + duplicates
 def finish(df):
     df = df[df["date"].between(*PERIOD)]
-    log("keep period 01/2017-01/2026", df)
+    log("keep period 01/2017-12/2025", df)
     before = len(df)
     df = df.drop_duplicates(["artist", "date", "venue", "status"])
     log("drop duplicate shows", df, f"{before - len(df)} duplicates")
@@ -249,7 +250,7 @@ def check(shows, totals):
     played = shows[shows["status"] == "played"]
     assert shows["date"].notna().all(), "every show has a parsed date"
     assert not played.duplicated(["artist", "date", "venue"]).any(), "key: artist + date + venue is unique"
-    assert shows["date"].between(*PERIOD).all(), "all shows lie in 01/2017-01/2026"
+    assert shows["date"].between(*PERIOD).all(), "all shows lie in 01/2017-12/2025"
     assert played["country"].notna().all(), "every played show has a country"
     assert played["venue"].notna().all(), "every played show has a venue"
     assert (played["attendance"].dropna() > 0).all(), "attendance is never 0: missing stays NaN"

@@ -5,6 +5,6 @@ drop section rows (leg headings),1337,0 rows
 "parse date, attendance, revenue",1337,0 dates not parsed
 same figure repeated at one venue: count once,1337,1 repeated figures blanked
 attendance once per venue run,1337,474 copied figures blanked
-keep period 01/2017-01/2026,1312,
-drop duplicate shows,1312,0 duplicates
-write shows.csv,1312,
+keep period 01/2017-12/2025,1306,
+drop duplicate shows,1306,0 duplicates
+write shows.csv,1306,
