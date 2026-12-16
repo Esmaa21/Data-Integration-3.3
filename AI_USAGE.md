@@ -215,3 +215,12 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Betroffene Dateien:** `src/clean_gdelt.py`, `data/processed/gdelt_articles.csv`, `data/processed/gdelt_cleaning_log.csv`, `README.md`, `notebooks/pipeline.ipynb`.
 * **Übernommen, geändert, verworfen:** Skript und README-Abschnitt übernommen. Die Wahl zwischen einem neuen BigQuery-Abruf (282 GB) und der vorhandenen Datei habe ich getroffen: Wir nutzen die vorhandene Datei und dokumentieren, dass der Original-Export mit 527 Zeilen nicht mehr vorliegt.
 * **Wie geprüft:** Skript auf meinem Mac ausgeführt: alle 8 Regeln bestanden, Regel 1 schlägt beim Test an, die Ausgangsdatei bleibt unverändert. Werte in der bereinigten Tabelle stimmen mit der Ausgangsdatei überein; die Pipeline läuft durch und `dataset.csv` bleibt gleich.
+
+### 12.12.2026 · Lab 8, Task 8 · Forschungsfrage Medienberichte und Wikipedia-Aufrufe · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Eine eigene Forschungsfrage zu meiner Quelle GDELT vorschlagen, die nicht mit Idmans Frage überlappt, mit `groupby()` beantworten und ein erklärendes Diagramm nach der Checkliste aus Task 7 erstellen.
+* **Output:** `notebooks/frage_medien_aufrufe.ipynb` (Spearman-Korrelation pro Künstler im selben Monat und mit einem Monat Verzögerung, Antwortsatz mit Zahl, `assert`), Diagramm `figures/medien_aufrufe_korrelation.png` (300 dpi) und `.svg`.
+* **Betroffene Dateien:** `notebooks/frage_medien_aufrufe.ipynb`, `figures/medien_aufrufe_korrelation.png`, `figures/medien_aufrufe_korrelation.svg`.
+* **Übernommen, geändert, verworfen:** Frage, Auswertung und Diagramm übernommen. Die Frage ist ein Teil von F2 aus unserer Roadmap.
+* **Wie geprüft:** Notebook auf meinem Mac mit frischem Kernel ausgeführt, Werte in Tabelle und Antwortsatz verglichen (Median 0,41 bzw. 0,26, n = 108 Monate pro Künstler), Diagramm in der Vorschau geprüft.
