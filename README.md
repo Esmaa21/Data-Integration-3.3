@@ -250,7 +250,7 @@ python src/clean_tours.py         # schreibt data/processed/shows.csv, engagemen
 ```
 `clean_tours.py` liest **alle** CSV in `data/raw/tables/`, nicht nur die des letzten Scraper-Laufs, und überschreibt `data/processed/` komplett. Vor dem Bereinigen also prüfen, welche Künstler dort liegen.
 
-**Bereinigungslog** (`data/processed/cleaning_log.csv`, alle fünf Künstler, Stand 15.12.2026):
+**Bereinigungslog** (`data/processed/cleaning_log.csv`, alle fünf Künstler, Stand 16.12.2026):
 
 | Schritt | Zeilen |
 |---|---|
@@ -259,9 +259,9 @@ python src/clean_tours.py         # schreibt data/processed/shows.csv, engagemen
 | Datum, Besucher, Umsatz geparst (0 Daten nicht erkannt) | 1337 |
 | gleiche Zahl zweimal am selben Ort (Wembley 2024) nur einmal gezählt | 1337 |
 | Besucherzahl nur am ersten Abend eines Ortes (474 kopierte Werte geleert) | 1337 |
-| Zeitraum 01/2017–01/2026, Duplikate (0) | 1312 |
+| Zeitraum 01/2017–12/2025, Duplikate (0) | 1306 |
 
-Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Sheeran 442 + 9, Lady Gaga 140 + 11, Elton John 330 + 12; in Deutschland 7, 8, 35, 4 bzw. 19 Konzerte (Elton John: dazu 1 abgesagtes, Mannheim 13.05.2023).
+Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Sheeran 442 + 9, Lady Gaga 134 + 11, Elton John 330 + 12; in Deutschland 7, 8, 35, 4 bzw. 19 Konzerte (Elton John: dazu 1 abgesagtes, Mannheim 13.05.2023).
 
 **Elton John (Farewell Yellow Brick Road):** Die Tabelle der abgesagten Konzerte heißt dort „Cause“ statt „Reason“; der Scraper erkennt beides. Die Tabelle 2020 hat nur „Date“ als Überschrift, das Jahr steht in der Tabellenüberschrift („List of 2020 concerts“) und wird von dort übernommen. Die Summe der Besucherzahlen (6.014.058) liegt 0,3 % über der „Total“-Zeile der Seite (5.994.810); kein Konzert ist doppelt gezählt, auch der Umsatz liegt 0,1 % über der Seite. Wir werten die „Total“-Zeile als nicht ganz aktuell und erlauben für diese Seite 0,5 % statt 0,1 % (`TOTAL_TOLERANCE` in `src/clean_tours.py`).
 
@@ -272,7 +272,7 @@ Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Shee
 - Wikipedia nennt **eine Besucherzahl für mehrere Abende** am selben Ort (verbundene Zellen). Wir behalten sie nur am ersten Abend; `shows_in_figure` sagt, für wie viele Abende sie gilt. Wer pro Abend summiert, zählt sonst doppelt.
 - Einige Seiten haben keine Umsatzspalte (z. B. Eras Tour); Umsätze stehen in verschiedenen Währungen (`currency`), nicht umgerechnet.
 - Seiten ändern sich: die erwarteten Konzertzahlen in `clean_tours.py` gelten für den Stand vom 11.12.2026 (Revisions-IDs in `data/raw/provenance.csv`).
-- Die Mayhem Ball-Seite leitet auf „The Art of Personal Chaos“ weiter. Ihre „Total“-Zeile zählt erst ab dem Tourstart am 16.07.2025; die Werbekonzerte davor (Coachella, Mexiko-Stadt, Copacabana) stehen in einer eigenen Tabelle und werden für diese Prüfung ausgelassen (`TOTAL_FROM` in `clean_tours.py`). 24 Konzerte ab Februar 2026 liegen außerhalb des Zeitraums.
+- Die Mayhem Ball-Seite leitet auf „The Art of Personal Chaos“ weiter. Ihre „Total“-Zeile zählt erst ab dem Tourstart am 16.07.2025; die Werbekonzerte davor (Coachella, Mexiko-Stadt, Copacabana) stehen in einer eigenen Tabelle und werden für diese Prüfung ausgelassen (`TOTAL_FROM` in `clean_tours.py`). 30 Konzerte ab Januar 2026 liegen außerhalb des Zeitraums.
 - Das Gratiskonzert von Lady Gaga an der Copacabana (03.05.2025) hatte rund 2,5 Millionen Besucher. Die Zahl ist echt; sie bleibt erhalten und ist als einzige Ausnahme von der Regel „höchstens 200.000 Besucher pro Konzert“ ausgenommen.
 
 **Data Dictionary – `shows.csv`** (eine Zeile = ein Konzerttermin)
