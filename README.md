@@ -151,6 +151,45 @@ python src/clean_vpi_gesamt.py        # schreibt data/processed/vpi_gesamt.csv
 | `month` | Text `JJJJ-MM` | – | Kalendermonat (Schlüssel) |
 | `vpi_gesamt` | Kommazahl, 1 Nachkommastelle | Index, 2020 = 100 | Verbraucherpreisindex für Deutschland, insgesamt |
 
+#### Quelle A · Destatis Kulturveranstaltungen (Muhammed)
+
+**Herkunft:** Statistisches Bundesamt (Destatis), GENESIS-Online, Tabelle [61111-0004](https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0004) "Verbraucherpreisindex: Deutschland, Monate", Reihe CC13-09421 (Kino, Theater, Konzert, Zirkus u. Ä.), 2017–2025, Basis 2020 = 100. Abgerufen am 14.12.2026 über die GENESIS-REST-API (Methode `tablefile`, Format Flat-CSV) mit `src/get_destatis_kultur.sh`. Die ZIP-Datei liegt unverändert in `data/raw/` (nicht in Git). Lizenz: [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0).
+
+**Neu erzeugen:**
+```bash
+read -s -p "GENESIS token: " GENESIS_TOKEN; echo; export GENESIS_TOKEN
+bash src/get_destatis_kultur.sh   # lädt data/raw/61111-0004_de_flat.zip (nur, wenn noch nicht vorhanden)
+python src/clean_destatis.py      # schreibt data/processed/destatis_kulturpreise.csv und destatis_cleaning_log.csv
+```
+
+**Bereinigungslog** (`data/processed/destatis_cleaning_log.csv`):
+
+| Schritt | Zeilen |
+|---|---|
+| Rohdaten gelesen (Reihe CC13-09421) | 108 |
+| nur Indexzeilen (`2020=100`), 0 andere Zeilen entfernt | 108 |
+| Spalten `month`, `kultur_index`; nach Monat sortiert | 108 |
+| `destatis_kulturpreise.csv` geschrieben | 108 |
+
+**Regeln (in `check()` als `assert`, vor dem Schreiben):**
+- Schlüssel `month` eindeutig, Format `JJJJ-MM`
+- Genau 108 Monate 2017-01 bis 2025-12
+- `kultur_index` ohne fehlende Werte und größer als 0
+- Zahlen mit Dezimalkomma werden mit `errors="raise"` umgewandelt: ein Zeichen wie `-` oder `...` bricht das Skript ab, statt still zu `NaN` zu werden
+
+**Fehlende Werte:** keine. `kultur_index` hat in allen 108 Monaten einen Wert (95,6 im Februar 2017 bis 119,0 im Dezember 2025; Mittelwert 2020 = 100,0).
+
+**Bekannte Probleme:**
+- 11 Monate in der Corona-Zeit (2020-04 bis 2020-06 und 2020-11 bis 2021-06) haben nur eingeschränkte Aussagekraft (in GENESIS-Online mit `()` markiert). Die Flat-CSV der API hat dafür keine Spalte, deshalb fehlt das Kennzeichen in `destatis_kulturpreise.csv` (siehe oben unter „Daten im Repository“).
+- Für einen neuen Abruf braucht jede Person einen eigenen GENESIS-Token (nie in Git speichern).
+
+**Data Dictionary – `data/processed/destatis_kulturpreise.csv`** (eine Zeile = ein Monat)
+
+| Spalte | Typ | Einheit | Beschreibung |
+|---|---|---|---|
+| `month` | Text `JJJJ-MM` | – | Kalendermonat (Schlüssel) |
+| `kultur_index` | Kommazahl, 1 Nachkommastelle | Index, 2020 = 100 | Verbraucherpreisindex für Kino, Theater, Konzert, Zirkus u. Ä. (CC13-09421) |
+
 #### Quelle B · Wikimedia Pageviews (Idman)
 
 **Herkunft:** [Wikimedia Analytics API](https://doc.wikimedia.org/analytics-api), Endpunkt `per-article`, Projekt `de.wikipedia`, `all-access`, monatlich, 01/2017–01/2026. Wir laden `agent=user` (Menschen) und zum Abgleich `agent=all-agents` (Menschen + Bots). Lizenz: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
