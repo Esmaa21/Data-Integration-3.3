@@ -28,7 +28,39 @@ EXPECTED_SHOWS = {
     ("The Eras Tour", "cancelled"): 3,
     ("Springsteen and E Street Band 2023–2025 Tour", "played"): 130,
     ("Springsteen and E Street Band 2023–2025 Tour", "cancelled"): 33,
+
+    # Ed Sheeran: rows of the concert tables on the Wikipedia pages (11.12.2026),
+    # without the 'Total' rows, ÷ Tour: 113+94+54-1=260; +−=÷× Tour: 52+40+41+50-1=182
+    ("÷ Tour", "played"): 260,
+    ("÷ Tour", "cancelled"): 7,
+    ("+−=÷× Tour", "played"): 182,
+    ("+−=÷× Tour", "cancelled"): 2,
+
+    # Lady Gaga: rows of the concert tables on the Wikipedia pages (14.12.2026), without the
+    # 'Total' rows. Joanne: 50-1=49 (+11 cancelled); Chromatica Ball: 21-1=20. "The Mayhem Ball"
+    # now redirects to "The Art of Personal Chaos": 9 promotional shows + 86 tour shows, of which
+    # 62 lie in our period up to 01/2026 -> 71; its one cancelled show (April 2026) lies after it.
+    ("Joanne World Tour", "played"): 49,
+    ("Joanne World Tour", "cancelled"): 11,
+    ("The Chromatica Ball", "played"): 20,
+    ("The Art of Personal Chaos", "played"): 71,
+
+    # Elton John: rows of the concert tables on the Wikipedia page (15.12.2026), without the
+    # 'Total' row. Farewell Yellow Brick Road: 42+112+25+93+(59-1)=330; cancelled table: 12.
+    ("Farewell Yellow Brick Road", "played"): 330,
+    ("Farewell Yellow Brick Road", "cancelled"): 12,
 }
+
+# The 'Total' row of The Art of Personal Chaos (The Mayhem Ball) counts the tour from 16.07.2025.
+# The promotional shows before it (Coachella, Mexico City, Copacabana Beach, ...) are in their
+# own table on the page and not in that total.
+TOTAL_FROM = {"The Art of Personal Chaos": "2025-07-16"}
+
+# Elton John: the rows of the Farewell Yellow Brick Road tables add up to 6,014,058 people,
+# 19,248 (0.3 %) more than the page's 'Total' row (5,994,810). No row is counted twice
+# (checked 15.12.2026); the revenue rows are also 0.1 % above the page total, so the 'Total'
+# row itself is slightly out of date. Allowed difference for this page: 0.5 %.
+TOTAL_TOLERANCE = {"Farewell Yellow Brick Road": 0.005}
 
 LOG = []
 
@@ -78,7 +110,7 @@ def standardise(df):
             mapping[c] = "attendance_text"
         elif "revenue" in lc or "gross" in lc:
             mapping[c] = "revenue_text"
-        elif lc.startswith("reason"):
+        elif lc.startswith("reason") or lc.startswith("cause"):
             mapping[c] = "cancel_reason"
     copied = df["_rowspan_copied"].str.split(";")
     df = df.rename(columns=mapping)
@@ -157,6 +189,9 @@ def parse(df):
     df["currency"] = [r[1] for r in rev]
     df["status"] = df["_kind"].map({"shows": "played", "cancelled": "cancelled"})
     for c in ["city", "country", "venue", "opening_acts"]:
+        # Wikipedia adds a link to another language version (e.g. "Eichenring [ de ]")
+        # when there is no English article. Remove it, it is not part of the name.
+        df[c] = df[c].str.replace(r"\s*\[\s*[a-z]{2,3}\s*\]", "", regex=True)
         df[c] = df[c].str.strip().replace({"": pd.NA, "—": pd.NA, "—N/a": pd.NA, "N/a": pd.NA})
     df = df.rename(columns={"_artist": "artist", "_page": "tour"})
     log("parse date, attendance, revenue", df, f"{df['date'].isna().sum()} dates not parsed")
@@ -220,8 +255,23 @@ def check(shows, totals):
     assert (played["attendance"].dropna() > 0).all(), "attendance is never 0: missing stays NaN"
     both = played.dropna(subset=["attendance", "capacity"])
     assert (both["attendance"] <= both["capacity"]).all(), "attendance <= capacity (compares two columns)"
+
     per_show = played["attendance"] / played["shows_in_figure"]
-    assert (per_show.dropna() <= 200_000).all(), "at most 200,000 people per show"
+    # Known exception: Lady Gaga's free concert on Copacabana Beach (03.05.2025) had about
+    # 2.5 million people. The figure is real, so it is kept and only exempt from the next rule.
+    free = (played["tour"] == "The Art of Personal Chaos") & (played["date"] == "2025-05-03")
+
+    # Diagnostic: show the records that break the next rule before it fails
+    bad = played.loc[
+        (per_show > 200_000) & ~free,
+        ["tour", "date", "city", "venue", "attendance", "shows_in_figure"]
+    ].copy()
+    if len(bad):
+        bad["attendance_per_show"] = per_show[bad.index]
+        print("More than 200,000 people per show:")
+        print(bad.to_string(index=False))
+
+    assert (per_show[~free].dropna() <= 200_000).all(), "at most 200,000 people per show (free concerts excepted)"
     assert shows.loc[shows["status"] == "cancelled", "attendance"].isna().all(), "cancelled shows have no attendance"
     assert (shows["engagement_id"].groupby(shows["engagement_id"]).size() <= 10).all(), "a venue run has at most 10 nights"
     # the sum of a tour's figures must not exceed the 'Total' row on its page
@@ -229,8 +279,11 @@ def check(shows, totals):
         total, _ = parse_attendance(t["attendance_text"])
         if pd.isna(total):
             continue
-        s = played.loc[played["tour"] == t["_page"], "attendance"].sum()
-        assert s <= total * 1.001, f"{t['_page']}: sum of attendance {s:,} exceeds the page total {total:,}"
+        in_total = played["tour"] == t["_page"]
+        if t["_page"] in TOTAL_FROM:  # shows before the tour proper are not in the page total
+            in_total &= played["date"] >= TOTAL_FROM[t["_page"]]
+        s = played.loc[in_total, "attendance"].sum()
+        assert s <= total * (1 + TOTAL_TOLERANCE.get(t["_page"], 0.001)), f"{t['_page']}: sum of attendance {s:,} exceeds the page total {total:,}"
         print(f"check {t['_page']}: sum {s:,} of page total {total:,} ({s / total:.1%})")
     counts = shows.groupby(["tour", "status"]).size()
     for key, n in EXPECTED_SHOWS.items():

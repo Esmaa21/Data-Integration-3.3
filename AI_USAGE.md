@@ -163,9 +163,7 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 - **Übernommen, geändert, verworfen:** Übernommen: Aufbau der Einträge nach dem Muster und kleinere Korrekturen (Listenstrich, einheitliche Gedankenstriche. Geändert: Quelle habe ich auf den Tabellenlink gekürzt. Verworfen: die Erklärung der value_q-Flags unter Einheiten; der Hinweis, dass Indexwerte nicht summiert werden dürfen (methodischer Hinweis, keine Falle in den Daten).
 - **Wie geprüft:** Alle Zahlen mit meinen Profilen abgeglichen und die CSV geöffnet
 
-#
 ### 28.11.2026 · Task 8 · Projektkonfiguration und Dokumentation · Muhammed Salih
-
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Unterstützung bei der Ergänzung der gemeinsamen `AGENTS.md`. Die vorhandenen Platzhalter sollten durch Informationen zum Setup der Python-Umgebung und zu den benötigten Befehlen ersetzt werden. Zusätzlich sollte eine optionale Datenquelle zum harmonisierten Verbraucherpreisindex (HICP) von Eurostat mit den entsprechenden Informationen zur Quelle, Lizenz und Verwendung dokumentiert werden.
 * **Output:**
@@ -177,10 +175,7 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Übernommen, geändert, verworfen:** Die vorgeschlagenen Formulierungen zum Python-Setup und zur HICP-Datenquelle wurden als Grundlage übernommen und in die Projektdatei eingearbeitet. Die inhaltlichen Ergänzungen wurden an die vorhandene Struktur der `AGENTS.md` angepasst.
 * **Wie geprüft:** Die Änderungen wurden mit der tatsächlichen Projektdatei im GitHub-Repository abgeglichen. Die ergänzten Angaben zur Python-Umgebung und die Dokumentation der Datenquelle wurden auf Übereinstimmung mit der Projektstruktur überprüft.
 
-
-
 ### 09.12.2026 · Lab 5, Task 7 · Vorbereitung des Source Checks · Muhammed
-
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Unterstützung bei der Bearbeitung von Task 7 aus Lab 5. Die Aufgabenstellung erklären und gemeinsam eine geeignete Datenquelle für die Untersuchung von Konzerttourneen auswählen.
 * **Output:** Zusammenfassung der Anforderungen des Source Checks; Vorschlag zur Dokumentation der Wikipedia-Tourseiten von Taylor Swift, Ed Sheeran, Lady Gaga, Elton John und Bruce Springsteen. Identifikation der benötigten Datenfelder (Konzertdatum, Stadt und Land) und des Untersuchungsziels (Anzahl deutscher Konzerte pro Monat).
@@ -189,7 +184,6 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Wie geprüft:** Die verlinkten Wikipedia-Seiten wurden auf das Vorhandensein von Tourdaten überprüft. Die Eignung der Tabellen für die spätere Extraktion muss im weiteren Projektverlauf technisch getestet werden.
 
 ### 10.12.2026 · Lab 5, Task 7 · Dokumentation des Source Checks · Muhammed
-
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Die Punkte 1 und 2 des Source Checks als fertige Markdown-Abschnitte formulieren und bei der Erstellung der Datei im GitHub-Gruppenrepository unterstützen.
 * **Output:** Formulierung der Abschnitte „Source“ und „Data ladder“. Unterstützung bei der Einordnung der Wikipedia-Seiten, der MediaWiki-API und der möglichen Extraktion der HTML-Tabellen mit Python (`pandas.read_html()`).
@@ -197,6 +191,30 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Übernommen, geändert, verworfen:** Die vorgeschlagenen Formulierungen für die Punkte 1 und 2 wurden als Grundlage übernommen. Die Dateistruktur und der Speicherort wurden anhand der Aufgabenstellung ausgerichtet.
 * **Wie geprüft:** Die neun Wikipedia-Quellen und die benötigten Datenfelder wurden mit dem Projektvorhaben abgeglichen. Die technische Extraktion der Tabellen wurde noch nicht durchgeführt. Die API-Einordnung muss vor der endgültigen Abgabe gegebenenfalls praktisch überprüft werden.
 
+## 12.12.2026-13.12.2026 · Fix für scrape_tours.py (Ed Sheeran) · Tanja
+- **Tool und model:** Claude (Opus 5.5)
+- **Prompt (sinngemäß):** Passe meinen Teil (Ed Sheeran) im gemeinsamen Scraper an
+- **Output:** korrigierter Tourtitel, neue Funktion slug()
+- **Accepted:** slug()-Fix (beide Touren bekamen denselben Dateinamen `Tour.html`, deshalb wurde für +−=÷× Tour die Seite von ÷ Tour aus dem Cache gelesen)
+- **Changed:** Titel im Code als `−` geschrieben (Minus statt Halbgeviertstrich)
+- **Rejected:** Änderung in expand(): die Spalten in 2024 sind nicht verschoben
+- **Checked:** 7 Konzerttabellen, 35 Shows in Deutschland, gleich wie meine Prüfung mit pd.read_html
+
+## 13.12.2026 · clean_tours.py mit Ed Sheeran geprüft · Tanja
+- **Tool und model:** Claude (Opus 5.5)
+- **Prompt:** "Prüfe, ob clean_tours.py für meine Ed-Sheeran-Tabellen funktioniert und für die anderen weiter läuft."
+- **Output:** `EXPECTED_SHOWS` für Ed Sheeran, Prüfungen mit pandas
+- **Accepted:** `EXPECTED_SHOWS` (÷ Tour 260/7, +−=÷× Tour 182/2), neuer Snapshot in `data/processed/`
+- **Checked:** alle Regeln in check() bestanden; 442 Shows, 35 in Deutschland; Taylor Swift und Bruce Springsteen unverändert
+
+### 12.12.2026 · Lab 7, Task 8 · Bereinigung von Quelle C (GDELT) · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Anforderungen von Lab 7 Task 8 für meine Quelle GDELT prüfen, die Ausgangsdatei untersuchen und ein Bereinigungsskript mit Log und mindestens sechs Regeln als `assert` sowie den README-Abschnitt erstellen.
+* **Output:** `src/clean_gdelt.py` (6 Schritte mit Zeilenzahlen, 8 Regeln, Test, dass Regel 1 scheitern kann), README-Abschnitt „Quelle C · GDELT“, Umstellung von `notebooks/pipeline.ipynb` auf `data/processed/gdelt_articles.csv`.
+* **Betroffene Dateien:** `src/clean_gdelt.py`, `data/processed/gdelt_articles.csv`, `data/processed/gdelt_cleaning_log.csv`, `README.md`, `notebooks/pipeline.ipynb`.
+* **Übernommen, geändert, verworfen:** Skript und README-Abschnitt übernommen. Die Wahl zwischen einem neuen BigQuery-Abruf (282 GB) und der vorhandenen Datei habe ich getroffen: Wir nutzen die vorhandene Datei und dokumentieren, dass der Original-Export mit 527 Zeilen nicht mehr vorliegt.
+* **Wie geprüft:** Skript auf meinem Mac ausgeführt: alle 8 Regeln bestanden, Regel 1 schlägt beim Test an, die Ausgangsdatei bleibt unverändert. Werte in der bereinigten Tabelle stimmen mit der Ausgangsdatei überein; die Pipeline läuft durch und `dataset.csv` bleibt gleich.
 
 ### 12.12.2026 · Lab 8, Task 8 · Forschungsfrage Medienberichte und Wikipedia-Aufrufe · Melissa
 
