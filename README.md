@@ -50,9 +50,9 @@ Ziel ist es, gemeinsame Entwicklungen und zeitliche Abfolgen dieser Größen sic
 |---|---|
 | Taylor Swift | 2024 (Gelsenkirchen, Hamburg, München) |
 | Ed Sheeran | 2022 (Gelsenkirchen, München, Frankfurt), 2025 (Stuttgart, Hamburg, Düsseldorf) |
-| Elton John | 2019 (München), 2022 (Frankfurt, Leipzig), 2023 (Hamburg, München) |
+| Elton John | 2019 (Bremen, Stuttgart, Oberhausen, Hannover, München, Wiesbaden), 2022 (Frankfurt, Leipzig), 2023 (München, Hamburg, Berlin, Köln; Mannheim abgesagt) |
 | Bruce Springsteen | 2023 (Düsseldorf, Hamburg, Hockenheim, München) |
-| Lady Gaga | 2022 (Düsseldorf), 2025 (Berlin) |
+| Lady Gaga | 2018 (Hamburg), 2022 (Düsseldorf), 2025 (Berlin) |
 
 Oasis fällt weg: Die Band hatte im Zeitraum keine Konzerte in Deutschland.
 
@@ -187,6 +187,52 @@ python src/clean_pageviews.py    # schreibt data/processed/wikimedia_pageviews.c
 | `missing` | bool | `True`, wenn die API für diesen Monat nichts geliefert hat |
 | `spike` | bool | `True`, wenn der Monat über dem 3-Fachen des Medians des Künstlers liegt |
 
+#### Quelle C · GDELT (Melissa)
+
+**Herkunft:** [GDELT 2.0 Global Knowledge Graph](https://www.gdeltproject.org/data.html), Tabelle `gdelt-bq.gdeltv2.gkg_partitioned` in Google BigQuery, abgefragt am 09.11.2026 mit [`data/gdelt_articles.sql`](data/gdelt_articles.sql) (282,47 GB). Gezählt werden deutschsprachige Artikel deutscher Medien, deren URL den Namen des Künstlers enthält (z. B. `taylor-swift`), pro Monat und Künstler, dazu der mittlere Ton (`V2Tone`). Nutzung gemäß den [GDELT Terms of Use](https://www.gdeltproject.org/about.html#termsofuse): Zitat des GDELT Project mit Link.
+
+**Ausgangsdatei:** [`data/gdelt_articles.csv`](data/gdelt_articles.csv), 545 Zeilen. BigQuery lieferte 527 Zeilen; die 18 Monate ohne Treffer fehlten und wurden damals per Python als 0 ergänzt. Der unbearbeitete Export liegt nicht mehr vor, ein neuer Abruf kostet 282 GB des Kontingents. Die Datei bleibt deshalb als einzige Kopie in Git und wird vom Skript nur gelesen, nie verändert.
+
+**Neu erzeugen:**
+
+```bash
+python src/clean_gdelt.py    # schreibt data/processed/gdelt_articles.csv und gdelt_cleaning_log.csv
+```
+
+Die Abfrage selbst läuft in der BigQuery-Konsole: Inhalt von `data/gdelt_articles.sql` einfügen, vorher die Schätzung der Datenmenge prüfen (Dry Run).
+
+**Bereinigungslog** (`data/processed/gdelt_cleaning_log.csv`):
+
+| Schritt | Zeilen |
+|---|---|
+| Ausgangsdatei gelesen | 545 |
+| Leerzeichen entfernt, Typen gesetzt (`article_count` Int64, `avg_tone` Float64) | 545 |
+| Zeitraum 2017-01 bis 2025-12 (5 entfernt: Januar 2026) | 540 |
+| Duplikate auf `month` + `artist` entfernt (0) | 540 |
+| Raster 5 Künstler × 108 Monate, fehlende Monate bleiben leer (0 ergänzt) | 540 |
+| markiert: 18 Monate ohne Artikel (`no_articles`), 5 Zeilen im Ausfallmonat (`gdelt_outage`) | 540 |
+
+**Regeln (am Ende von `clean_gdelt.py` als `assert`):** Schlüssel `month` + `artist` eindeutig · `month` im Format `JJJJ-MM` und im Zeitraum · genau unsere fünf Künstler, jeder mit allen Monaten · `article_count` ganze Zahl ≥ 0, nie leer · `avg_tone` zwischen −100 und +100 · `avg_tone` fehlt genau dann, wenn `article_count` = 0 (vergleicht zwei Spalten) · Zeilen mit Treffern = Zeilen aus BigQuery im Zeitraum (Abgleich mit der Quelle; 527 in der ganzen Datei) · nur Juni 2025 als Ausfall markiert. Das Skript zeigt bei jedem Lauf, dass Regel 1 bei einem doppelten Schlüssel anschlägt.
+
+**Fehlende Werte:** `avg_tone` fehlt in 18 Zeilen (3,3 % von 540), immer in Monaten mit 0 Artikeln: Ohne Artikel gibt es keinen Ton. Die Werte bleiben leer und werden nicht mit 0 gefüllt; `no_articles` kennzeichnet sie.
+
+**Bekannte Probleme:**
+- GDELT-Ausfall vom 14.06. bis 01.07.2025: Juni 2025 ist für alle Künstler zu niedrig (`gdelt_outage`), z. B. Elton John 1 Artikel.
+- Artikel, die den Namen nur im Text oder in der Überschrift nennen, fehlen; Themen- oder Übersichtsseiten mit dem Namen in der URL können mitzählen.
+- Die Spitze bei Taylor Swift im Juli 2024 (3.117 Artikel) fällt mit ihren Konzerten in Gelsenkirchen, Hamburg und München zusammen und ist echt.
+- Zeitraum 01/2017–12/2025 (Gruppenentscheidung vom 14.12.2026). Die Ausgangsdatei reicht bis 01/2026; das Skript schneidet über `START, END` ab.
+
+**Data Dictionary – `data/processed/gdelt_articles.csv`** (eine Zeile = ein Monat eines Künstlers)
+
+| Spalte | Typ | Beschreibung |
+|---|---|---|
+| `month` | Text `JJJJ-MM` | Kalendermonat (Schlüssel) |
+| `artist` | Text | Künstler, wie in Tabelle E (Schlüssel) |
+| `article_count` | Ganzzahl | Anzahl verschiedener Artikel-URLs deutscher Medien mit dem Namen in der URL |
+| `avg_tone` | Kommazahl | mittlerer GDELT-Ton der Artikel, −100 (negativ) bis +100 (positiv); leer, wenn es keinen Artikel gibt |
+| `no_articles` | bool | `True`, wenn der Monat 0 Artikel hat |
+| `gdelt_outage` | bool | `True` im Monat des GDELT-Ausfalls (Juni 2025) |
+
 #### Quelle F · Wikipedia-Tourtabellen (Web Scraping)
 
 **Herkunft:** englischsprachige Wikipedia-Artikel der Tourneen unserer fünf Künstler (9 Seiten, Liste in `src/scrape_tours.py`), Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -204,18 +250,20 @@ python src/clean_tours.py         # schreibt data/processed/shows.csv, engagemen
 ```
 `clean_tours.py` liest **alle** CSV in `data/raw/tables/`, nicht nur die des letzten Scraper-Laufs, und überschreibt `data/processed/` komplett. Vor dem Bereinigen also prüfen, welche Künstler dort liegen.
 
-**Bereinigungslog** (`data/processed/cleaning_log.csv`, Taylor Swift + Springsteen, Stand 11.12.2026):
+**Bereinigungslog** (`data/processed/cleaning_log.csv`, alle fünf Künstler, Stand 15.12.2026):
 
 | Schritt | Zeilen |
 |---|---|
-| Rohtabellen gelesen (8 Tabellen, 3 Seiten) | 371 |
-| „Total“-Zeilen entfernt (für die Prüfung aufbewahrt) | 368 |
-| Datum, Besucher, Umsatz geparst (0 Daten nicht erkannt) | 368 |
-| Besucherzahl nur am ersten Abend eines Ortes (147 kopierte Werte geleert) | 368 |
-| gleiche Zahl zweimal am selben Ort (Wembley 2024) nur einmal gezählt | 368 |
-| Zeitraum 01/2017–01/2026, Duplikate (0) | 368 |
+| Rohtabellen gelesen (29 Tabellen, 9 Seiten) | 1346 |
+| „Total“-Zeilen entfernt (für die Prüfung aufbewahrt) | 1337 |
+| Datum, Besucher, Umsatz geparst (0 Daten nicht erkannt) | 1337 |
+| gleiche Zahl zweimal am selben Ort (Wembley 2024) nur einmal gezählt | 1337 |
+| Besucherzahl nur am ersten Abend eines Ortes (474 kopierte Werte geleert) | 1337 |
+| Zeitraum 01/2017–01/2026, Duplikate (0) | 1312 |
 
-Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33 abgesagte; in Deutschland 7 bzw. 8 Konzerte.
+Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Sheeran 442 + 9, Lady Gaga 140 + 11, Elton John 330 + 12; in Deutschland 7, 8, 35, 4 bzw. 19 Konzerte (Elton John: dazu 1 abgesagtes, Mannheim 13.05.2023).
+
+**Elton John (Farewell Yellow Brick Road):** Die Tabelle der abgesagten Konzerte heißt dort „Cause“ statt „Reason“; der Scraper erkennt beides. Die Tabelle 2020 hat nur „Date“ als Überschrift, das Jahr steht in der Tabellenüberschrift („List of 2020 concerts“) und wird von dort übernommen. Die Summe der Besucherzahlen (6.014.058) liegt 0,3 % über der „Total“-Zeile der Seite (5.994.810); kein Konzert ist doppelt gezählt, auch der Umsatz liegt 0,1 % über der Seite. Wir werten die „Total“-Zeile als nicht ganz aktuell und erlauben für diese Seite 0,5 % statt 0,1 % (`TOTAL_TOLERANCE` in `src/clean_tours.py`).
 
 **Regeln (als `assert`):** jedes Konzert hat ein Datum · Schlüssel `artist` + `date` + `venue` eindeutig · alle Daten im Zeitraum · jedes gespielte Konzert hat Land und Ort · Besucherzahl nie 0 (fehlend bleibt NaN) · Besucher ≤ Kapazität (vergleicht zwei Spalten) · höchstens 200.000 Besucher pro Konzert · abgesagte Konzerte ohne Besucherzahl · Summe der Besucher pro Tour ≤ „Total“-Zeile der Seite (vergleicht Zeilen mit der Seite) · Anzahl Konzerte pro Tour wie auf der Seite gezählt.
 
@@ -224,7 +272,8 @@ Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33 abgesagt
 - Wikipedia nennt **eine Besucherzahl für mehrere Abende** am selben Ort (verbundene Zellen). Wir behalten sie nur am ersten Abend; `shows_in_figure` sagt, für wie viele Abende sie gilt. Wer pro Abend summiert, zählt sonst doppelt.
 - Einige Seiten haben keine Umsatzspalte (z. B. Eras Tour); Umsätze stehen in verschiedenen Währungen (`currency`), nicht umgerechnet.
 - Seiten ändern sich: die erwarteten Konzertzahlen in `clean_tours.py` gelten für den Stand vom 11.12.2026 (Revisions-IDs in `data/raw/provenance.csv`).
-- Die Mayhem Ball-Seite leitet auf „The Art of Personal Chaos“ weiter.
+- Die Mayhem Ball-Seite leitet auf „The Art of Personal Chaos“ weiter. Ihre „Total“-Zeile zählt erst ab dem Tourstart am 16.07.2025; die Werbekonzerte davor (Coachella, Mexiko-Stadt, Copacabana) stehen in einer eigenen Tabelle und werden für diese Prüfung ausgelassen (`TOTAL_FROM` in `clean_tours.py`). 24 Konzerte ab Februar 2026 liegen außerhalb des Zeitraums.
+- Das Gratiskonzert von Lady Gaga an der Copacabana (03.05.2025) hatte rund 2,5 Millionen Besucher. Die Zahl ist echt; sie bleibt erhalten und ist als einzige Ausnahme von der Regel „höchstens 200.000 Besucher pro Konzert“ ausgenommen.
 
 **Data Dictionary – `shows.csv`** (eine Zeile = ein Konzerttermin)
 
