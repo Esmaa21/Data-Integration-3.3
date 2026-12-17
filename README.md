@@ -75,7 +75,7 @@ Jeder Datensatz deckt eine Seite der Forschungsfrage ab. Die ausführlichen Prof
 
 ### Tabellenstrukturen
 
-Die Tabellenstrukturen für die drei Datensätze haben wir gemeinsam festgelegt. Gemeinsamer Schlüssel ist der Monat (`month`, Format `JJJJ-MM`), bei B und C zusätzlich der Künstler (`artist`).
+Die Tabellenstrukturen für unsere Datensätze haben wir gemeinsam festgelegt. Gemeinsamer Schlüssel ist der Monat (`month`, Format `JJJJ-MM`), bei B und C zusätzlich der Künstler (`artist`).
 
 | Tabelle | Spalten | Inhalt |
 |---|---|---|
@@ -280,6 +280,19 @@ Abgerufen werden die Artikelseiten unter `/wiki/`; robots.txt wird vor jedem Dow
 
 Quellencheck: [SOURCE_CHECK (Lab 5)](https://github.com/idmanhadafo1-cell/data-integration-labs/blob/main/labs/05/SOURCE_CHECK.md).
 
+**Seitenversionen** (aus `data/raw/provenance.csv`, abgerufen am 13.12.2026):
+| Künstler | Artikel | Revisions-ID |
+|---|---|---|
+| Taylor Swift | Reputation Stadium Tour | [1385921451](https://en.wikipedia.org/w/index.php?oldid=1385921451) |
+| Taylor Swift | The Eras Tour | [1391125436](https://en.wikipedia.org/w/index.php?oldid=1391125436) |
+| Bruce Springsteen | Springsteen and E Street Band 2023–2025 Tour | [1383849736](https://en.wikipedia.org/w/index.php?oldid=1383849736) |
+| Ed Sheeran | ÷ Tour | [1374153697](https://en.wikipedia.org/w/index.php?oldid=1374153697) |
+| Ed Sheeran | +−=÷× Tour | [1379762783](https://en.wikipedia.org/w/index.php?oldid=1379762783) |
+| Elton John | Farewell Yellow Brick Road | [1386971280](https://en.wikipedia.org/w/index.php?oldid=1386971280) |
+| Lady Gaga | Joanne World Tour | [1387705750](https://en.wikipedia.org/w/index.php?oldid=1387705750) |
+| Lady Gaga | The Chromatica Ball | [1387175701](https://en.wikipedia.org/w/index.php?oldid=1387175701) |
+| Lady Gaga | The Art of Personal Chaos (früher „The Mayhem Ball“) | [1390432356](https://en.wikipedia.org/w/index.php?oldid=1390432356) |
+
 **Neu erzeugen:**
 
 ```bash
@@ -310,7 +323,7 @@ Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Shee
 - Eine Regel hat angeschlagen („höchstens 200.000 Besucher pro Konzert“): Die Eras-Tour-Seite nennt für Wembley im Juni **und** im August 2024 dieselbe Zahl (753.112), die für alle 8 Abende gilt. Wir zählen sie einmal. Die Summe der Eras Tour erreicht damit 91,3 % der „Total“-Zeile, weil für einige Orte keine Zahl angegeben ist.
 - Wikipedia nennt **eine Besucherzahl für mehrere Abende** am selben Ort (verbundene Zellen). Wir behalten sie nur am ersten Abend; `shows_in_figure` sagt, für wie viele Abende sie gilt. Wer pro Abend summiert, zählt sonst doppelt.
 - Einige Seiten haben keine Umsatzspalte (z. B. Eras Tour); Umsätze stehen in verschiedenen Währungen (`currency`), nicht umgerechnet.
-- Seiten ändern sich: die erwarteten Konzertzahlen in `clean_tours.py` gelten für den Stand vom 11.12.2026 (Revisions-IDs in `data/raw/provenance.csv`).
+- Seiten ändern sich: die erwarteten Konzertzahlen in `clean_tours.py` gelten für die oben genannten Seitenversionen (Tabelle „Seitenversionen“).
 - Die Mayhem Ball-Seite leitet auf „The Art of Personal Chaos“ weiter. Ihre „Total“-Zeile zählt erst ab dem Tourstart am 16.07.2025; die Werbekonzerte davor (Coachella, Mexiko-Stadt, Copacabana) stehen in einer eigenen Tabelle und werden für diese Prüfung ausgelassen (`TOTAL_FROM` in `clean_tours.py`). 30 Konzerte ab Januar 2026 liegen außerhalb des Zeitraums.
 - Das Gratiskonzert von Lady Gaga an der Copacabana (03.05.2025) hatte rund 2,5 Millionen Besucher. Die Zahl ist echt; sie bleibt erhalten und ist als einzige Ausnahme von der Regel „höchstens 200.000 Besucher pro Konzert“ ausgenommen.
 
@@ -381,7 +394,7 @@ Zahlen sind auf 3 Nachkommastellen gerundet. Die Umrechnung auf 2017 = 100 macht
 1. **Künstler festlegen:** Die fünf Künstler bestimmen.
 2. **Daten aufbereiten:** Jede verantwortliche Person bereitet ihren Datensatz für 2017–2025 nach den gemeinsam festgelegten [Tabellenstrukturen](#tabellenstrukturen) auf.
 3. **Relativen Preisindex bilden:** Destatis CC13-09421 geteilt durch den VPI-Gesamtindex.
-4. **Zusammenführen:** Die drei Datensätze über die gemeinsamen Tabellenstrukturen verbinden.
+4. **Zusammenführen:** Alle Quellen (Destatis, Pageviews, GDELT, Tourdaten, HICP) über `month` und `artist` zu einem gemeinsamen Datensatz verbinden (`data/processed/dataset.csv`, eine Zeile = ein Monat eines Künstlers).
 5. **Auswerten:** F1 und F2 beantworten, also gemeinsame Entwicklungen und zeitliche Abfolgen untersuchen.
 
 **Offen:** Die genauen Analysemethoden sind noch nicht festgelegt.
@@ -444,5 +457,5 @@ Die Lizenz deckt nur unsere eigenen Beiträge ab (Auswahl, Bereinigung, Zusammen
   * „Verbraucherpreisindex: Deutschland, Monate (Tabelle 61111-0002)“ von Statistisches Bundesamt (Destatis), GENESIS-Online, https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0002, [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0). **Daten geändert:** ausgewählt, bereinigt und mit weiteren Datensätzen zusammengeführt.
 * **Wikimedia Pageviews:** „Pageviews (per-article, monatlich)“ von der Wikimedia Foundation, [Analytics API](https://doc.wikimedia.org/analytics-api), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de).
 * **GDELT:** „GDELT 2.0 Global Knowledge Graph“ von [The GDELT Project](https://www.gdeltproject.org/), abgefragt über Google BigQuery, genutzt gemäß den [GDELT Terms of Use](https://www.gdeltproject.org/about.html#termsofuse) (freie Nutzung mit Zitat und Link).
-* **Wikipedia-Tourtabellen:** Artikel „Reputation Stadium Tour“, „The Eras Tour“, „Springsteen and E Street Band 2023–2025 Tour“, „÷ Tour“, „+−=÷× Tour“, „Farewell Yellow Brick Road“, „Joanne World Tour“, „The Chromatica Ball“ und „The Mayhem Ball“ von den Autorinnen und Autoren der englischsprachigen Wikipedia, https://en.wikipedia.org (Versionen in `data/raw/provenance.csv`), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). **Daten geändert:** Konzerttabellen ausgelesen, bereinigt und pro Monat gezählt.
+* **Wikipedia-Tourtabellen:** Artikel „Reputation Stadium Tour“, „The Eras Tour“, „Springsteen and E Street Band 2023–2025 Tour“, „÷ Tour“, „+−=÷× Tour“, „Farewell Yellow Brick Road“, „Joanne World Tour“, „The Chromatica Ball“ und „The Art of Personal Chaos“ (früher „The Mayhem Ball“) von den Autorinnen und Autoren der englischsprachigen Wikipedia, https://en.wikipedia.org (Versionen in `data/raw/provenance.csv`), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). **Daten geändert:** Konzerttabellen ausgelesen, bereinigt und pro Monat gezählt.
 * **Eurostat HICP:** „HICP – monatliche Daten (Index, 2015 = 100)“ (Datensatz `prc_hicp_midx`) von Eurostat, https://doi.org/10.2908/prc_hicp_midx, abgerufen am 11.12.2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). **Daten geändert:** ausgewählt, mit weiteren Datensätzen zusammengeführt und umgerechnet. Eurostat ist für die geänderten Daten nicht verantwortlich.
