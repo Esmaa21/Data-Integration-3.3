@@ -64,9 +64,9 @@ Jeder Datensatz deckt eine Seite der Forschungsfrage ab. Die ausführlichen Prof
 |---|---|---|---|---|---|
 | **GDELT 2.0 Global Knowledge Graph** | The GDELT Project | [GDELT Terms of Use](https://www.gdeltproject.org/about.html#termsofuse) (freie Nutzung mit Quellenangabe) | CSV (Rohdateien), BigQuery-Tabellen, JSON (API) | Melissa – [Profil](https://github.com/Melissakasterin/data-integration-labs/blob/main/labs/01/dataset.md) | Medienberichterstattung: Artikel pro Monat und Künstler |
 | **Wikimedia Pageviews** | Wikimedia Foundation | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | JSON (API), CSV, komprimierte Textdateien (Dumps) | Idman – [Profil](https://github.com/idmanhadafo1-cell/data-integration-labs/blob/main/labs/01/dataset.md) | Online-Aufmerksamkeit: Aufrufe der deutschsprachigen Wikipedia-Artikel |
-| **Destatis Verbraucherpreisindex** (61111-0004: CC13-09421 Kino, Theater, Konzert, Zirkus; 61111-0002: VPI gesamt) | Statistisches Bundesamt (Destatis) | [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) | CSV, XLSX, JSON (GENESIS-API) | Tanja – [Profil - VPI Kulturveranstaltungen](https://github.com/dreilingt/data-integration-labs/blob/main/labs/01/dataset.md) und [Profil - VPI Gesamt](https://github.com/dreilingt/data-integration-labs/blob/main/labs/01/dataset_2.md) | Preisentwicklung: Kulturpreisindex und VPI |
-| **HICP – Kino, Theater, Konzerte (CP09421), Deutschland** | Eurostat | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) (freie Nutzung mit Quellenangabe, [Eurostat-Weiterverwendung](https://ec.europa.eu/eurostat/about-us/policies/copyright)) | JSON-stat (API), CSV, TSV | Muhammed Salih – [Eurostat prc_hicp_midx](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_midx/default/table?lang=de) | Gegenprobe zum Destatis-Kulturindex (`src/get_hicp.py`) |
-| **List of highest-grossing concert tours** |Wikipedia (Wikimedia Foundation, Community-Beiträge) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) (ShareAlike: Weitergabe nur unter gleicher Lizenz) | HTML-Tabelle (Scraping), JSON (MediaWiki-API) | Esma - [Wikipedia: List of highest-grossing concert tours](https://en.wikipedia.org/wiki/List_of_highest-grossing_concert_tours) | nur bei Bedarf |
+| **Destatis Verbraucherpreisindex** (61111-0004: CC13-09421 Kino, Theater, Konzert, Zirkus; 61111-0002: VPI gesamt) | Statistisches Bundesamt (Destatis) | [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) | CSV, Flat-CSV, XLSX (GENESIS-Online); wir nutzen Flat-CSV über die GENESIS-REST-API | Tanja – [Profil - VPI Kulturveranstaltungen](https://github.com/dreilingt/data-integration-labs/blob/main/labs/01/dataset.md) und [Profil - VPI Gesamt](https://github.com/dreilingt/data-integration-labs/blob/main/labs/01/dataset_2.md) | Preisindizes: Kulturveranstaltungen (`kultur_index`) und insgesamt (`vpi_gesamt`) |
+| **HICP – Kino, Theater, Konzerte (CP09421), Deutschland** | Eurostat | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) (freie Nutzung mit Quellenangabe und Hinweis auf Änderungen) | JSON-stat (API), CSV, TSV | Muhammed Salih – [Eurostat prc_hicp_midx](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_midx/default/table?lang=de) | Gegenprobe zum Destatis-Kulturindex (`src/get_hicp.py`) |
+| **Wikipedia-Tourtabellen** (9 englischsprachige Tour-Artikel, Liste in `src/scrape_tours.py`) | Wikipedia (Autorinnen und Autoren der englischsprachigen Wikipedia) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) (ShareAlike: Weitergabe nur unter gleicher Lizenz) | HTML-Tabellen (Scraping) | Esma – Auswahl der Tour-Artikel über [List of highest-grossing concert tours](https://en.wikipedia.org/wiki/List_of_highest-grossing_concert_tours) | Konzerte pro Monat und Künstler, auch in Deutschland |
 
 
 **Warum der VPI?** Der Kulturpreisindex steigt auch dann, wenn alles teurer wird. Erst geteilt durch den VPI-Gesamtindex zeigt er, ob Kulturangebote **relativ** zu den übrigen Preisen teurer oder günstiger werden.
@@ -75,7 +75,7 @@ Jeder Datensatz deckt eine Seite der Forschungsfrage ab. Die ausführlichen Prof
 
 ### Tabellenstrukturen
 
-Die Tabellenstrukturen für die drei Datensätze haben wir gemeinsam festgelegt. Gemeinsamer Schlüssel ist der Monat (`month`, Format `JJJJ-MM`), bei B und C zusätzlich der Künstler (`artist`).
+Die Tabellenstrukturen für unsere Datensätze haben wir gemeinsam festgelegt. Gemeinsamer Schlüssel ist der Monat (`month`, Format `JJJJ-MM`), bei B und C zusätzlich der Künstler (`artist`).
 
 | Tabelle | Spalten | Inhalt |
 |---|---|---|
@@ -280,6 +280,19 @@ Abgerufen werden die Artikelseiten unter `/wiki/`; robots.txt wird vor jedem Dow
 
 Quellencheck: [SOURCE_CHECK (Lab 5)](https://github.com/idmanhadafo1-cell/data-integration-labs/blob/main/labs/05/SOURCE_CHECK.md).
 
+**Seitenversionen** (aus `data/raw/provenance.csv`, abgerufen am 13.12.2026):
+| Künstler | Artikel | Revisions-ID |
+|---|---|---|
+| Taylor Swift | Reputation Stadium Tour | [1385921451](https://en.wikipedia.org/w/index.php?oldid=1385921451) |
+| Taylor Swift | The Eras Tour | [1391125436](https://en.wikipedia.org/w/index.php?oldid=1391125436) |
+| Bruce Springsteen | Springsteen and E Street Band 2023–2025 Tour | [1383849736](https://en.wikipedia.org/w/index.php?oldid=1383849736) |
+| Ed Sheeran | ÷ Tour | [1374153697](https://en.wikipedia.org/w/index.php?oldid=1374153697) |
+| Ed Sheeran | +−=÷× Tour | [1379762783](https://en.wikipedia.org/w/index.php?oldid=1379762783) |
+| Elton John | Farewell Yellow Brick Road | [1386971280](https://en.wikipedia.org/w/index.php?oldid=1386971280) |
+| Lady Gaga | Joanne World Tour | [1387705750](https://en.wikipedia.org/w/index.php?oldid=1387705750) |
+| Lady Gaga | The Chromatica Ball | [1387175701](https://en.wikipedia.org/w/index.php?oldid=1387175701) |
+| Lady Gaga | The Art of Personal Chaos (früher „The Mayhem Ball“) | [1390432356](https://en.wikipedia.org/w/index.php?oldid=1390432356) |
+
 **Neu erzeugen:**
 
 ```bash
@@ -310,7 +323,7 @@ Ergebnis: Taylor Swift 202 Konzerte + 3 abgesagte, Springsteen 130 + 33, Ed Shee
 - Eine Regel hat angeschlagen („höchstens 200.000 Besucher pro Konzert“): Die Eras-Tour-Seite nennt für Wembley im Juni **und** im August 2024 dieselbe Zahl (753.112), die für alle 8 Abende gilt. Wir zählen sie einmal. Die Summe der Eras Tour erreicht damit 91,3 % der „Total“-Zeile, weil für einige Orte keine Zahl angegeben ist.
 - Wikipedia nennt **eine Besucherzahl für mehrere Abende** am selben Ort (verbundene Zellen). Wir behalten sie nur am ersten Abend; `shows_in_figure` sagt, für wie viele Abende sie gilt. Wer pro Abend summiert, zählt sonst doppelt.
 - Einige Seiten haben keine Umsatzspalte (z. B. Eras Tour); Umsätze stehen in verschiedenen Währungen (`currency`), nicht umgerechnet.
-- Seiten ändern sich: die erwarteten Konzertzahlen in `clean_tours.py` gelten für den Stand vom 11.12.2026 (Revisions-IDs in `data/raw/provenance.csv`).
+- Seiten ändern sich: die erwarteten Konzertzahlen in `clean_tours.py` gelten für die oben genannten Seitenversionen (Tabelle „Seitenversionen“).
 - Die Mayhem Ball-Seite leitet auf „The Art of Personal Chaos“ weiter. Ihre „Total“-Zeile zählt erst ab dem Tourstart am 16.07.2025; die Werbekonzerte davor (Coachella, Mexiko-Stadt, Copacabana) stehen in einer eigenen Tabelle und werden für diese Prüfung ausgelassen (`TOTAL_FROM` in `clean_tours.py`). 30 Konzerte ab Januar 2026 liegen außerhalb des Zeitraums.
 - Das Gratiskonzert von Lady Gaga an der Copacabana (03.05.2025) hatte rund 2,5 Millionen Besucher. Die Zahl ist echt; sie bleibt erhalten und ist als einzige Ausnahme von der Regel „höchstens 200.000 Besucher pro Konzert“ ausgenommen.
 
@@ -381,7 +394,7 @@ Zahlen sind auf 3 Nachkommastellen gerundet. Die Umrechnung auf 2017 = 100 macht
 1. **Künstler festlegen:** Die fünf Künstler bestimmen.
 2. **Daten aufbereiten:** Jede verantwortliche Person bereitet ihren Datensatz für 2017–2025 nach den gemeinsam festgelegten [Tabellenstrukturen](#tabellenstrukturen) auf.
 3. **Relativen Preisindex bilden:** Destatis CC13-09421 geteilt durch den VPI-Gesamtindex.
-4. **Zusammenführen:** Die drei Datensätze über die gemeinsamen Tabellenstrukturen verbinden.
+4. **Zusammenführen:** Alle Quellen (Destatis, Pageviews, GDELT, Tourdaten, HICP) über `month` und `artist` zu einem gemeinsamen Datensatz verbinden (`data/processed/dataset.csv`, eine Zeile = ein Monat eines Künstlers).
 5. **Auswerten:** F1 und F2 beantworten, also gemeinsame Entwicklungen und zeitliche Abfolgen untersuchen.
 
 **Offen:** Die genauen Analysemethoden sind noch nicht festgelegt.
@@ -430,14 +443,19 @@ Zahlen sind auf 3 Nachkommastellen gerundet. Die Umrechnung auf 2017 = 100 macht
 
 
 ## Lizenzen
-Der Code in diesem Repository steht unter der MIT-Lizenz (siehe [LICENSE](https://github.com/Esmaa21/Data-Integration-3.3/blob/main/LICENSE)). Die MIT-Lizenz gilt nicht für die verwendeten Datensätze. Diese stammen von Dritten und unterliegen weiterhin den Lizenzen bzw. Nutzungsbedingungen ihrer jeweiligen Quellen. Sie sind in den verlinkten Datensatzprofilen dokumentiert.
 
-Quellenangaben für die Dateien in `data/`:
+Der Code in diesem Repository steht unter der MIT-Lizenz (siehe [LICENSE](https://github.com/Esmaa21/Data-Integration-3.3/blob/main/LICENSE)). Die MIT-Lizenz gilt nicht für die Daten. Sie stammen von Dritten und unterliegen weiterhin den Lizenzen bzw. Nutzungsbedingungen ihrer Quellen.
 
-* Destatis:
-  * "Verbraucherpreisindex: Deutschland, Monate (Table 61111-0004, series CC13-09421)" by Statistisches Bundesamt (Destatis), Genesis-Online, https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0004, [Data licence by-2-0](https://www.govdata.de/dl-de/by-2-0). **Daten geändert:** ausgewählt, aufbereitet, mit weiteren Datensätzen zusammengeführt.
-  * "Verbraucherpreisindex: Deutschland, Monate (Table 61111-0002)" by Statistisches Bundesamt (Destatis), Genesis-Online, https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0002, [Data licence by-2-0](https://www.govdata.de/dl-de/by-2-0). **Daten geändert:** ausgewählt, aufbereitet und mit weiteren Datensätzen zusammengeführt.
-* Wikimedia Pageviews: Wikimedia Foundation, [Analytics API](https://doc.wikimedia.org/analytics-api), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-* GDELT: GDELT 2.0 Global Knowledge Graph von [The GDELT Project](https://www.gdeltproject.org/), genutzt gemäß den [GDELT Terms of Use](https://www.gdeltproject.org/about.html#termsofuse)
+**Unser Datensatz** (`data/processed/dataset.csv` und die übrigen Dateien in `data/processed/`) steht unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Grund: Die Konzertdaten stammen aus Wikipedia-Artikeln unter CC BY-SA 4.0. Die Bedingung "Share Alike" verlangt, dass ein daraus abgeleiteter Datensatz unter derselben oder einer kompatiblen Lizenz weitergegeben wird. Die übrigen Quellen erlauben das: Sie verlangen nur die Nennung der Quelle (Destatis und Eurostat zusätzlich einen Hinweis auf Änderungen) oder stellen keine Bedingungen (Wikimedia Pageviews, CC0). Non-Commercial- oder No-Derivatives-Bedingungen gibt es bei keiner Quelle.
 
-Alle drei Datensätze dürfen genutzt, verändert, zusammengeführt und weitergegeben werden, sofern die Quelle genannt wird (Destatis: Namensnennung nach dl-de/by-2-0 mit Änderungshinweis; Wikimedia: CC0 1.0, keine Bedingungen; GDELT: Zitat des GDELT Project mit Link). Share-Alike-, Non-Commercial- oder No-Derivatives-Bedingungen gibt es nicht. Die Veröffentlichung der zusammengeführten Daten ist daher zulässig. Wir veröffentlichen sie unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Diese Lizenz deckt ausschließlich unsere eigenen Rechte am zusammengeführten Datensatz (Auswahl, Aufbereitung, Zusammenführung) ab und überträgt keine Rechte Dritter oder Rechte an den zugrunde liegenden Nachrichtenartikeln. Die Originaldaten behalten die Bedingungen ihrer Quellen, und die Quellenangaben oben müssen bei jeder Weitergabe erhalten bleiben.
+Die Lizenz deckt nur unsere eigenen Beiträge ab (Auswahl, Bereinigung, Zusammenführung). Sie überträgt keine Rechte Dritter, auch nicht an den Nachrichtenartikeln hinter den GDELT-Zahlen. Die Quellenangaben unten müssen bei jeder Weitergabe erhalten bleiben.
+
+### Quellenangaben
+
+* **Destatis**
+  * „Verbraucherpreisindex: Deutschland, Monate (Tabelle 61111-0004, Reihe CC13-09421)“ von Statistisches Bundesamt (Destatis), GENESIS-Online, https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0004, [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0). **Daten geändert:** ausgewählt, bereinigt und mit weiteren Datensätzen zusammengeführt.
+  * „Verbraucherpreisindex: Deutschland, Monate (Tabelle 61111-0002)“ von Statistisches Bundesamt (Destatis), GENESIS-Online, https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0002, [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0). **Daten geändert:** ausgewählt, bereinigt und mit weiteren Datensätzen zusammengeführt.
+* **Wikimedia Pageviews:** „Pageviews (per-article, monatlich)“ von der Wikimedia Foundation, [Analytics API](https://doc.wikimedia.org/analytics-api), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de).
+* **GDELT:** „GDELT 2.0 Global Knowledge Graph“ von [The GDELT Project](https://www.gdeltproject.org/), abgefragt über Google BigQuery, genutzt gemäß den [GDELT Terms of Use](https://www.gdeltproject.org/about.html#termsofuse) (freie Nutzung mit Zitat und Link).
+* **Wikipedia-Tourtabellen:** Artikel „Reputation Stadium Tour“, „The Eras Tour“, „Springsteen and E Street Band 2023–2025 Tour“, „÷ Tour“, „+−=÷× Tour“, „Farewell Yellow Brick Road“, „Joanne World Tour“, „The Chromatica Ball“ und „The Art of Personal Chaos“ (früher „The Mayhem Ball“) von den Autorinnen und Autoren der englischsprachigen Wikipedia, https://en.wikipedia.org (Versionen in `data/raw/provenance.csv`), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). **Daten geändert:** Konzerttabellen ausgelesen, bereinigt und pro Monat gezählt.
+* **Eurostat HICP:** „HICP – monatliche Daten (Index, 2015 = 100)“ (Datensatz `prc_hicp_midx`) von Eurostat, https://doi.org/10.2908/prc_hicp_midx, abgerufen am 11.12.2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). **Daten geändert:** ausgewählt, mit weiteren Datensätzen zusammengeführt und umgerechnet. Eurostat ist für die geänderten Daten nicht verantwortlich.
