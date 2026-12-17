@@ -1,5 +1,7 @@
 # Data-Integration-3.3
 
+**Datensatz:** [Zenodo](https://zenodo.org/records/25328176), DOI: [10.5281/zenodo.25328176](https://doi.org/10.5281/zenodo.25328176) (Version 1.0, CC BY-SA 4.0)
+
 **Projektfrage in einem Satz:** Hängen Online-Aufmerksamkeit (Wikipedia-Aufrufe) und Medienberichterstattung (GDELT) zu fünf großen Künstlern mit der relativen Preisentwicklung von Kino, Theater, Konzert und Zirkus in Deutschland von 2017 bis 2025 zusammen?
 
 Gruppenrepository für das Semesterprojekt im Modul **DIS 3.3 Data Integration** an der TH Köln. Diese README ist die zentrale Projektübersicht. Die ausführlichen Beschreibungen der Datensätze liegen in den GitHub-Bereichen der jeweils verantwortlichen Gruppenmitglieder.
