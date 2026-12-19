@@ -1,6 +1,6 @@
 # World Café · Team Konzertpreise · 18.12.26
 
-Virtuell, 9:00–10:30 Uhr. Datensatz: [Zenodo](https://zenodo.org/records/25328176), DOI 10.5281/zenodo.25328176.
+Vor Ort an der TH Köln, ab 13:00 Uhr. Datensatz: [Zenodo](https://zenodo.org/records/25328176), DOI 10.5281/zenodo.25328176. 
 
 ## Wer saß wo
 
@@ -100,7 +100,31 @@ Ergebnis: Aus 29 Tabellen mit 1.346 Zeilen wurden 1.306 Konzerttermine (1.238 ge
 
 ## Tisch E · Datensatz (Tanja, Runde 1 · Melissa, Runde 3)
 
-_Tanja und Melissa ergänzen._
+**Was wir gezeigt haben:** Melissa zeigte in Runde 3 die Zenodo-Seite, das Data Dictionary und den Abschnitt Lizenzen im README. Am Tisch wurde auf Englisch gesprochen.
+- Eine Zeile ist ein Monat eines Künstlers: 540 Zeilen, 24 Spalten, 01/2017 bis 12/2025, 5 Künstler.
+- Drin sind Wikipedia-Aufrufe, Medienberichte (GDELT), Konzerte und Preisindizes (Destatis, Eurostat).
+- Ein Notebook baut alles von den Rohdaten bis zur fertigen CSV.
+
+**Zahl:** 540 Zeilen × 24 Spalten.
+
+**Problem:** Die Lizenz. Die Tourdaten stehen unter CC BY-SA, deshalb steht der ganze Datensatz unter CC BY-SA 4.0.
+
+**Fragen des Hosts:** Was kann man mit dem Datensatz machen, und lässt er sich auch außerhalb des Zeitraums nutzen? Antwort: Man kann Aufmerksamkeit, Medienberichte und Preise über die Zeit und zwischen den Künstlern vergleichen. Die Datei selbst deckt nur 2017–2025 ab, aber mit den Download-Skripten in `src/` und dem Notebook lässt sie sich für einen anderen Zeitraum neu bauen (Destatis braucht einen kostenlosen Token, die GDELT-Abfrage in BigQuery ist groß).
+
+**Unsere Antworten im geteilten Dokument:**
+- *Eine Zeile?* Ein Monat eines Künstlers, 540 × 24, 01/2017–12/2025.
+- *Nur mit README und Data Dictionary nutzbar?* Ja, das README nennt alle Quellen mit Anbieter, Datum und Lizenz, und das Data Dictionary erklärt alle 24 Spalten. Zenodo verlinkt auf das Repository.
+- *Lizenz?* CC BY-SA 4.0 wegen ShareAlike der Wikipedia-Tourdaten. Die übrigen Quellen (CC0, CC BY 4.0, Datenlizenz Deutschland 2.0) erlauben das.
+- *Forschungsfragen und Grenzen?* Der Datensatz zeigt Zusammenhänge, keine Ursachen. Grenzen: GDELT-Ausfall im Juni 2025, `attendance = 0` statt leer in einigen Monaten, nur 5 Künstler in Deutschland.
+
+**Feedback des Hosts (Notizen im geteilten Dokument):** Mehrere deutsche Quellen, Frage nach dem Zusammenhang zwischen Veranstaltungspreisen und Medienaufmerksamkeit, ausführliches README zum Scraping und zu den Daten, Veröffentlichung auf Zenodo und dadurch zitierbar.
+
+**Ideen anderer Teams:**
+- Allgemeiner Hinweis des Hosts: Obwohl der Kurs auf Deutsch ist, wird ein README auf Englisch empfohlen, damit der Datensatz für mehr Menschen zugänglich ist.
+- Klar dokumentieren, wie man den Datensatz erweitert und neu erzeugt, inklusive Code und Lizenzgrenzen.
+- Ein Team mit Filmdaten nutzt private Quellen und gibt sie nur über einen Zugang („gateway“) weiter.
+- Ein Team zu Mietpreisen hatte eine Quelle mit unklarer Lizenz.
+- Typische Anwendungen solcher Datensätze laut Tisch: Prognosen, explorative Analyse (EDA) und Entwicklung über die Zeit.
 
 ## Harvest
 
@@ -114,3 +138,5 @@ _Gemeinsam ergänzen: Muster, Lösungen, offene Fragen._
 - [ ] #__ Retry im Scraper mit wachsenden Pausen (Backoff, z. B. 3 Versuche), Idee aus Tisch B
 - [ ] #__ Scraper bricht ab, wenn sich die Zahl der Tabellen pro Seite ändert (Idee aus Tisch B)
 - [ ] #__ Bereinigungsregeln aller Quellen gesammelt in einer Markdown-Datei (Idee aus Tisch C)
+- [ ] - [ ] #__ README auf Englisch übersetzen oder eine englische Kurzfassung ergänzen (Hinweis aus Tisch E)
+- [ ] #__ Im README beschreiben, wie man den Datensatz neu erzeugt und erweitert, inklusive Lizenzgrenzen (Idee aus Tisch E)
