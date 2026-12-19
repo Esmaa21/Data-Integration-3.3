@@ -57,6 +57,8 @@ Ergebnis: Aus 29 Tabellen mit 1.346 Zeilen wurden 1.306 Konzerttermine (1.238 ge
 
 **Problem:** Lady Gaga an der Copacabana mit 2,5 Mio. Besuchern verletzt die Regel „höchstens 200.000“. Der Wert ist echt und als einzige Ausnahme dokumentiert.
 
+**Frage des Hosts:** Was war die größte Überraschung in den Rohdaten? Antwort (Melissa): Ein GDELT-Ausfall im Juni 2025. Bei Taylor Swift fielen die Artikel von 197 im Mai auf 30 im Juni. Der Monat wird nicht gelöscht, sondern als Ausfall markiert (`gdelt_outage`) und in der Analyse weggelassen.
+
 **Fehlende Werte (Frage im geteilten Dokument):** Eine leere Zelle kann Verschiedenes bedeuten, und wir behandeln die Fälle getrennt:
 - `avg_tone` fehlt in 18 Monaten, weil es keine Artikel gab (`no_articles`).
 - `attendance` fehlt in 387 Monaten, weil es kein Konzert gab.
