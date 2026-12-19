@@ -80,7 +80,7 @@ Ergebnis: Aus 29 Tabellen mit 1.346 Zeilen wurden 1.306 Konzerttermine (1.238 ge
 - Pageviews, GDELT und Touren laufen mit `one_to_one`, die Preisindizes mit `many_to_one`.
 - Die Basisjahre sind auf 2017 = 100 umgerechnet (Destatis 2020 = 100, Eurostat 2015 = 100).
 
-**Zahl:** Pageviews und GDELT passen zu 540/540 Zeilen, Touren zu 153/540 (28 %).
+**Zahl:** Pageviews, GDELT, Destatis und HICP passen zu 540/540 Zeilen, Touren zu 153/540 (28 %).
 
 **Problem:** Verschiedene Granularität: Konzerte haben eine Zeile pro Abend, alles andere eine pro Monat. Wir zählen pro Monat zusammen. Monate ohne Konzert bekommen `shows = 0`, die Besucherzahl bleibt leer.
 
@@ -140,5 +140,5 @@ _Gemeinsam ergänzen: Muster, Lösungen, offene Fragen._
 - [ ] #__ Retry im Scraper mit wachsenden Pausen (Backoff, z. B. 3 Versuche), Idee aus Tisch B
 - [ ] #__ Scraper bricht ab, wenn sich die Zahl der Tabellen pro Seite ändert (Idee aus Tisch B)
 - [ ] #__ Bereinigungsregeln aller Quellen gesammelt in einer Markdown-Datei (Idee aus Tisch C)
-- [ ] - [ ] #__ README auf Englisch übersetzen oder eine englische Kurzfassung ergänzen (Hinweis aus Tisch E)
+- [ ] #__ README auf Englisch übersetzen oder eine englische Kurzfassung ergänzen (Hinweis aus Tisch E)
 - [ ] #__ Im README beschreiben, wie man den Datensatz neu erzeugt und erweitert, inklusive Lizenzgrenzen (Idee aus Tisch E)
