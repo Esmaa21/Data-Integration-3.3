@@ -15,7 +15,18 @@ Esma war nicht dabei. Pro Runde blieb ein Tisch frei, das ist bei Teams mit vier
 
 ## Tisch A · Quellen und Lizenzen (Muhammed, Runde 1 · Tanja, Runde 2)
 
-_Muhammed und Tanja ergänzen._
+**Was wir gezeigt haben:** Fünf Quellen, jede mit eigener Aufgabe für unsere Forschungsfrage. Anbieter, Abrufdatum und Lizenz jeder Quelle stehen im README (Abschnitt Lizenzen), für Destatis zusätzlich in `data/raw/SOURCES.txt`. Diese Datei schreiben die Download-Skripte (`src/get_destatis_*.sh`) automatisch.
+
+**Problem / Besonderheit:** ShareAlike. Wegen der Wikipedia-Tourdaten muss der ganze Datensatz unter CC BY-SA 4.0 stehen. Im README stand zuerst CC BY 4.0, das haben wir vor der Veröffentlichung korrigiert.
+
+**Frage des Hosts:** Ist der Eurostat-Datensatz von Eurostat selbst, oder verweist er auf eine andere Quelle? Gibt es besondere Nutzungsbedingungen? Antwort (Tanja): Den Datensatz veröffentlicht Eurostat selbst, wir beziehen ihn direkt von Eurostat, nicht über Dritte. Laut Nutzungsbedingungen müssen wir angeben, dass wir die Daten verändert haben, und dass Eurostat für die geänderten Daten nicht verantwortlich ist. Deshalb im README steht: „Daten geändert: ausgewählt, mit weiteren Datensätzen zusammengeführt und umgerechnet. Eurostat ist für die geänderten Daten nicht verantwortlich.“
+
+**Erkenntnisse aus der Diskussion:** Die meisten Teams am Tisch nutzen offene Daten (Datenlizenz Deutschland 2.0, CC BY 4.0, PDDL) und dürfen sie mit Quellenangabe veröffentlichen. Schwierig wird es bei Quellen mit eigenen Nutzungsbedingungen.
+
+**Ideen anderer Teams:**
+- Projekt Fahrradsicherheit Köln: Unfallatlas unter Datenlizenz Deutschland 2.0. Die Pressemitteilungen der Stadt dürfen nur ausgewertet, nicht kommerziell genutzt werden.
+- Projekt Erneuerbare Energien: Quellen unter PDDL 1.0 und CC BY 4.0, also mit Quellenangabe frei nutzbar.
+- Projekt Filmdaten: TMDB, IMDb und Box Office Mojo haben eigene Lizenzen. Offene Frage: Funktioniert die API in ein paar Jahren noch, oder kommen Filter und Einschränkungen?
 
 ## Tisch B · Web Scraping (Idman, Runde 1 · Muhammed, Runde 2 · Tanja, Runde 3)
 
@@ -130,15 +141,30 @@ Ergebnis: Aus 29 Tabellen mit 1.346 Zeilen wurden 1.306 Konzerttermine (1.238 ge
 
 ## Harvest
 
-_Gemeinsam ergänzen: Muster, Lösungen, offene Fragen._
+*Muster*
+- Tisch E: Die meisten Datensätze kombinieren mehrere öffentliche Quellen und zeigen eine Entwicklung über die Zeit.
+- Tisch A: Die strengste Quelle bestimmt, was man veröffentlichen darf, z. B. "nicht kommerziell" oder gar keine offene Lizenz.
+- Tisch B: Scraper sollen laut scheitern. Einige Teams brechen mit einer eigenen, verständlichen Fehlermeldung ab, wenn kein Artikel, keine passende Tabelle oder keine Datensätze gefunden werden.
+
+*Lösungen*
+- Tisch E: Auch wenn der Kurs auf Deutsch ist, sollten README und Repository auf Englisch sein, damit mehr Menschen den Datensatz nutzen können.
+- Tisch A: Für jede Quelle Lizenz und Bedingungen einzeln notieren und den Datensatz unter die strengste Lizenz stellen. Bei uns stehen alle fünf Lizenzen im README, der Datensatz steht wegen ShareAlike unter CC BY-SA 4.0.
+- Tisch B: Idee: Scraper stoppen, wenn sich die Zahl der Tabellen auf einer Seite ändert.
+
+*Offene Fragen*
+- Tisch E: Wie veröffentlicht man einen Datensatz, wenn Quellen privat sind (ein Team gibt Filmdaten nur über einen Zugang weiter) oder die Lizenz unklar ist?
+- Tisch A: Bleibt der Datensatz reproduzierbar, wenn Quellen Zugänge brauchen (Destatis-Token, Google-Konto für GDELT) oder sich APIs ändern?
+- Tisch B: Wie halten wir gescrapte Daten aktuell? Kommen auf Wikipedia neue Konzerte dazu, schlägt unsere Prüfung an, und die erwarteten Zahlen müssen bisher von Hand angepasst werden (EXPECTED_SHOWS).
+
 
 ## Nächste Schritte (Vorschläge aus B, C, D)
 
 - [ ] #__ `attendance` bei Monaten ohne bekannte Besucherzahl leer statt 0 (`sum(min_count=1)`), `dataset.csv` neu erzeugen, Zenodo-Version 1.1
-- [ ] #__ `data/raw/provenance.csv` (Revisions-IDs) sichtbar machen: committen oder IDs ins README
-- [ ] #__ Quellenangabe „The Mayhem Ball“ → „The Art of Personal Chaos“ (Weiterleitung auf Wikipedia)
-- [ ] #__ Retry im Scraper mit wachsenden Pausen (Backoff, z. B. 3 Versuche), Idee aus Tisch B
+- [x] `data/raw/provenance.csv` (Revisions-IDs) sichtbar machen: erledigt, Tabelle "Seitenversionen" im README (#35)
+- [x] Quellenangabe „The Mayhem Ball“ → „The Art of Personal Chaos“: erledigt im README (#35)
+- [x] Retry im Scraper mit wachsenden Pausen: schon in `fetch()` (3 Versuche, 30/60/90 s)
 - [ ] #__ Scraper bricht ab, wenn sich die Zahl der Tabellen pro Seite ändert (Idee aus Tisch B)
 - [ ] #__ Bereinigungsregeln aller Quellen gesammelt in einer Markdown-Datei (Idee aus Tisch C)
 - [ ] #__ README auf Englisch übersetzen oder eine englische Kurzfassung ergänzen (Hinweis aus Tisch E)
 - [ ] #__ Im README beschreiben, wie man den Datensatz neu erzeugt und erweitert, inklusive Lizenzgrenzen (Idee aus Tisch E)
+- [ ] #__ Im README beschreiben, wie man die erwarteten Konzertzahlen (`EXPECTED_SHOWS` in `clean_tours.py`) anpasst, wenn Wikipedia neue Konzerte ergänzt (Tisch B)
