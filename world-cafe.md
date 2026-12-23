@@ -19,7 +19,7 @@ Esma war nicht dabei. Pro Runde blieb ein Tisch frei, das ist bei Teams mit vier
 
 **Problem / Besonderheit:** ShareAlike. Wegen der Wikipedia-Tourdaten muss der ganze Datensatz unter CC BY-SA 4.0 stehen. Im README stand zuerst CC BY 4.0, das haben wir vor der Veröffentlichung korrigiert.
 
-**Frage des Hosts:** Ist der Eurostat-Datensatz von Eurostat selbst, oder verweist er auf eine andere Quelle? Gibt es besondere Nutzungsbedingungen? Antwort (Tanja): Den Datensatz veröffentlicht Eurostat selbst, wir beziehen ihn direkt von Eurostat, nicht über Dritte. Laut Nutzungsbedingungen müssen wir angeben, dass wir die Daten verändert haben, und dass Eurostat für die geänderten Daten nicht verantwortlich ist. Deshalb im README steht: „Daten geändert: ausgewählt, mit weiteren Datensätzen zusammengeführt und umgerechnet. Eurostat ist für die geänderten Daten nicht verantwortlich.“
+**Frage des Hosts:** Ist der Eurostat-Datensatz von Eurostat selbst, oder verweist er auf eine andere Quelle? Gibt es besondere Nutzungsbedingungen? Antwort (Tanja): Den Datensatz veröffentlicht Eurostat selbst, wir beziehen ihn direkt von Eurostat, nicht über Dritte. Laut Nutzungsbedingungen müssen wir angeben, dass wir die Daten verändert haben, und dass Eurostat für die geänderten Daten nicht verantwortlich ist. Deshalb steht im README: „Daten geändert: ausgewählt, mit weiteren Datensätzen zusammengeführt und umgerechnet. Eurostat ist für die geänderten Daten nicht verantwortlich.“
 
 **Erkenntnisse aus der Diskussion:** Die meisten Teams am Tisch nutzen offene Daten (Datenlizenz Deutschland 2.0, CC BY 4.0, PDDL) und dürfen sie mit Quellenangabe veröffentlichen. Schwierig wird es bei Quellen mit eigenen Nutzungsbedingungen.
 
