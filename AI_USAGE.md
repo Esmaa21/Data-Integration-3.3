@@ -16,7 +16,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 | [Idman](#idman) | Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, mit der Browser-Erweiterung Claude in Chrome | Wikimedia Pageviews; Künstlerliste; GDELT-Monatswerte und Excel-Arbeitstabelle; README (gemeinsam mit Melissa) |
 | [Tanja](#tanja)| Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-5`; ChatGPT (OpenAI), Modell GPT-6, als unterstützendes Werkzeug zur Recherche, Informationssuche und zum Brainstorming | Destatis |
 | [Esma] | Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-` | Repository; Wikipedia-Tourtabellen (optional, noch nicht als Datengrundlage beschlossen) |
-| [Muhammed](#muhammed) | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Source Check
+| [Muhammed Salih](#muhammed-salih) | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Source Check
 
 **Arbeitsweise Melissa:** Claude hat Abfragen, Prüfungen und Texte vorgeschlagen. Ich habe Claudes Vorschläge und Ergebnisse teilweise mit ChatGPT auf Plausibilität und mögliche Fehler gegengeprüft. Alle BigQuery-Abfragen habe ich selbst ausgeführt und die Ergebnisse exportiert.
 
@@ -243,9 +243,9 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 
 [↑ Zur Übersicht](#übersicht)
 
-## Muhammed
+## Muhammed Salih
 
-### 28.11.2026 · Task 8 · Projektkonfiguration und Dokumentation · Muhammed
+### 28.11.2026 · Task 8 · Projektkonfiguration und Dokumentation · Muhammed Salih
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Unterstützung bei der Ergänzung der gemeinsamen `AGENTS.md`. Die vorhandenen Platzhalter sollten durch Informationen zum Setup der Python-Umgebung und zu den benötigten Befehlen ersetzt werden. Zusätzlich sollte eine optionale Datenquelle zum harmonisierten Verbraucherpreisindex (HICP) von Eurostat mit den entsprechenden Informationen zur Quelle, Lizenz und Verwendung dokumentiert werden.
 * **Output:**
@@ -257,7 +257,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 * **Übernommen, geändert, verworfen:** Die vorgeschlagenen Formulierungen zum Python-Setup und zur HICP-Datenquelle wurden als Grundlage übernommen und in die Projektdatei eingearbeitet. Die inhaltlichen Ergänzungen wurden an die vorhandene Struktur der `AGENTS.md` angepasst.
 * **Wie geprüft:** Die Änderungen wurden mit der tatsächlichen Projektdatei im GitHub-Repository abgeglichen. Die ergänzten Angaben zur Python-Umgebung und die Dokumentation der Datenquelle wurden auf Übereinstimmung mit der Projektstruktur überprüft.
 
-### 09.12.2026 · Lab 5, Task 7 · Vorbereitung des Source Checks · Muhammed
+### 09.12.2026 · Lab 5, Task 7 · Vorbereitung des Source Checks · Muhammed Salih
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Unterstützung bei der Bearbeitung von Task 7 aus Lab 5. Die Aufgabenstellung erklären und gemeinsam eine geeignete Datenquelle für die Untersuchung von Konzerttourneen auswählen.
 * **Output:** Zusammenfassung der Anforderungen des Source Checks; Vorschlag zur Dokumentation der Wikipedia-Tourseiten von Taylor Swift, Ed Sheeran, Lady Gaga, Elton John und Bruce Springsteen. Identifikation der benötigten Datenfelder (Konzertdatum, Stadt und Land) und des Untersuchungsziels (Anzahl deutscher Konzerte pro Monat).
@@ -265,7 +265,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 * **Übernommen, geändert, verworfen:** Die ausgewählten Wikipedia-Seiten und die vorgeschlagenen Datenfelder wurden für den Source Check übernommen. Die Entscheidung über die verwendeten Tourneen und die Fragestellung wurde im Projektkontext getroffen.
 * **Wie geprüft:** Die verlinkten Wikipedia-Seiten wurden auf das Vorhandensein von Tourdaten überprüft. Die Eignung der Tabellen für die spätere Extraktion muss im weiteren Projektverlauf technisch getestet werden.
 
-### 10.12.2026 · Lab 5, Task 7 · Dokumentation des Source Checks · Muhammed
+### 10.12.2026 · Lab 5, Task 7 · Dokumentation des Source Checks · Muhammed Salih
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Die Punkte 1 und 2 des Source Checks als fertige Markdown-Abschnitte formulieren und bei der Erstellung der Datei im GitHub-Gruppenrepository unterstützen.
 * **Output:** Formulierung der Abschnitte „Source“ und „Data ladder“. Unterstützung bei der Einordnung der Wikipedia-Seiten, der MediaWiki-API und der möglichen Extraktion der HTML-Tabellen mit Python (`pandas.read_html()`).
