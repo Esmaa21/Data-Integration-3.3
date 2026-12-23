@@ -22,7 +22,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 
 **Arbeitsweise Idman:** Claude hat Daten abgerufen, Abfragen und Skripte geschrieben und Texte vorgeschlagen. Mit meiner Zustimmung hat Claude dafür über die Chrome-Erweiterung in meinem Browser gearbeitet (Wikimedia-API, BigQuery-Sandbox in meinem Projekt, GitHub). Passwörter hat Claude nicht eingegeben. Die Entscheidungen (Künstler, Methode, was ins Repository kommt) habe ich getroffen. Vor dem Hochladen habe ich mir die Änderungen zeigen lassen.
 
-**Arbeitsweise:** Claude hat Code, Prüfungen und Texte vorgeschlagen und mir die Schritte erklärt. Die Skripte habe ich selbst lokal ausgeführt und die Ergebnisse kontrolliert, die Destatis-Werte zusätzlich in Excel nachgerechnet. Was übernommen, geändert oder verworfen wurde, habe ich entschieden.
+**Arbeitsweise Tanja:** Claude hat Code, Prüfungen und Texte vorgeschlagen und mir die Schritte erklärt. Die Skripte habe ich selbst lokal ausgeführt und die Ergebnisse kontrolliert, die Destatis-Werte zusätzlich in Excel nachgerechnet. Was übernommen, geändert oder verworfen wurde, habe ich entschieden.
 
 ## Einträge
 
@@ -198,7 +198,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 - **Rejected:** Claudes unbelegte Aussage, Destatis berechne die Veränderungsraten aus ungerundeten Werten
 - **Checked:** Ergebnis gelöscht und mit einem Befehl neu erzeugt (324 und 108 Zeilen); Regel 6 schlug bei 2022-04 an (6,2 statt 6,3%), Ursache ist eine Rundungsdifferenz; keine Rohdaten in Git
 
-## 12.12.2026-13.12.2026 · Fix für scrape_tours.py (Ed Sheeran) · Tanja
+### 12.12.2026-13.12.2026 · Fix für scrape_tours.py (Ed Sheeran) · Tanja
 - **Tool und model:** Claude (Opus 5.5)
 - **Prompt (sinngemäß):** Passe meinen Teil (Ed Sheeran) im gemeinsamen Scraper an
 - **Output:** korrigierter Tourtitel, neue Funktion slug()
@@ -207,14 +207,14 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 - **Rejected:** Änderung in expand(): die Spalten in 2024 sind nicht verschoben
 - **Checked:** 7 Konzerttabellen, 35 Shows in Deutschland, gleich wie meine Prüfung mit pd.read_html
 
-## 13.12.2026 · clean_tours.py mit Ed Sheeran geprüft · Tanja
+### 13.12.2026 · clean_tours.py mit Ed Sheeran geprüft · Tanja
 - **Tool und model:** Claude (Opus 5.5)
 - **Prompt:** "Prüfe, ob clean_tours.py für meine Ed-Sheeran-Tabellen funktioniert und für die anderen weiter läuft."
 - **Output:** `EXPECTED_SHOWS` für Ed Sheeran, Prüfungen mit pandas
 - **Accepted:** `EXPECTED_SHOWS` (÷ Tour 260/7, +−=÷× Tour 182/2), neuer Snapshot in `data/processed/`
 - **Checked:** alle Regeln in check() bestanden; 442 Shows, 35 in Deutschland; Taylor Swift und Bruce Springsteen unverändert
 
-## 13.12.2026-15.12.2026 · Lab 8, Task 8 · Forschungsfrage Preise für Kulturveranstaltungen · Tanja
+### 13.12.2026-15.12.2026 · Lab 8, Task 8 · Forschungsfrage Preise für Kulturveranstaltungen · Tanja
 - **Tool und model:** Claude (Opus 5.5)
 - **Prompt:** (sinngemäß) Hilf mir, eine Forschungsfrage zu den Destatis-Preisindizes mit pivot_table() zu beantworten und ein Diagramm zu erstellen.
 - **Output:** Code und Textentwürfe für `notebooks/frage_kulturpreise.ipynb`, Diagramm `figures/kulturpreisindex_vpi.png` und .svg (PR #29)
@@ -223,7 +223,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 - **Rejected:** zusätzliche Tabelle mit Vorjahresveränderungen; verlängerte x-Achse ohne Daten
 - **Checked:** assert: 12 Monate pro Jahr; Berechnungen von Claude gegenprüfen lassen; selbst bemerkt, dass Text (20,9%, Jahresmittel) und Diagramm (24,2%, 01.2017 bis 12.2025) verschiedene Vergleiche zeigten, Text danach angepasst
 
-## 15.12.2026-16.12.2026 · scrape_tours.py überarbeitet · Tanja
+### 15.12.2026-16.12.2026 · scrape_tours.py überarbeitet · Tanja
 - **Tool und model:** Claude (Opus 5.5)
 - **Prompt:** (sinngemäß) Was sollten wir an unserem gemeinsamen Scraper verbessern? Überprüfe meine Ideen, die auf unseren Vorlesungsfolien basieren.
 - **Output:** neue Fassung von `src/scrape_tours.py`, README-Texte
@@ -232,7 +232,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 - **Rejected:** requests.Session und eine globale robots-Variable (Code unnötig lang); automatisches Löschen alter Tabellen-CSV
 - **Checked:** alle 9 Seiten aus dem Cache neu verarbeitet und mit den alten Tabellen verglichen (diff): die Umstellung des Grundgerüsts änderte nichts an den Daten
 
-## 17.12.2026 · Pipeline: Tabelle A aus CSV statt Excel · Tanja
+### 17.12.2026 · Pipeline: Tabelle A aus CSV statt Excel · Tanja
 - **Tool und model:** Claude (Opus 5.5)
 - **Prompt:** (sinngemäß) Wie ersetze ich in der Pipeline die Excel-Datei durch unsere bereinigten Destatis-CSV? Und: Überarbeite den Abschnitt „Lizenzen“ auf Deutsch.
 - **Output:** neue Zelle für Tabelle A in `notebooks/pipeline.ipynb` (PR #34), Entwurf für den Abschnitt „Lizenzen“ (PR #35)
