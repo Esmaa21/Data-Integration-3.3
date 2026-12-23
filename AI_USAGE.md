@@ -15,7 +15,7 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 | [Melissa](#melissa) | Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, als Hauptwerkzeug; ChatGPT (OpenAI), Modellversion nicht bekannt, zur Gegenprüfung | GDELT; README (gemeinsam mit Idman) |
 | [Idman](#idman) | Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, mit der Browser-Erweiterung Claude in Chrome | Wikimedia Pageviews; Künstlerliste; GDELT-Monatswerte und Excel-Arbeitstabelle; README (gemeinsam mit Melissa) |
 | [Tanja](#tanja)| Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-5`; ChatGPT (OpenAI), Modell GPT-6, als unterstützendes Werkzeug zur Recherche, Informationssuche und zum Brainstorming | Destatis |
-| [Esma](#esma) | Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-` | Repository; Wikipedia-Tourtabellen (optional, noch nicht als Datengrundlage beschlossen) |
+| [Esma] | Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-` | Repository; Wikipedia-Tourtabellen (optional, noch nicht als Datengrundlage beschlossen) |
 | [Muhammed](#muhammed) | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Source Check
 
 **Arbeitsweise Melissa:** Claude hat Abfragen, Prüfungen und Texte vorgeschlagen. Ich habe Claudes Vorschläge und Ergebnisse teilweise mit ChatGPT auf Plausibilität und mögliche Fehler gegengeprüft. Alle BigQuery-Abfragen habe ich selbst ausgeführt und die Ergebnisse exportiert.
