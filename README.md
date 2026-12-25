@@ -22,18 +22,20 @@ Gruppenrepository für das Semesterprojekt im Modul **DIS 3.3 Data Integration**
 | Melissa | Datensatz GDELT (Medienberichterstattung) |
 | Idman | Datensatz Wikimedia Pageviews (Online-Aufmerksamkeit) |
 | Tanja | Destatis VPI Datensätze: Gesamtindex und Teilindex Kulturveranstaltungen |
-| Esma | Einrichtung des Gruppenrepositorys. Datensatz Wikipedia-Tourtabellen, nur bei Bedarf |
-| Muhammed | Datensatz HICP – Cinemas, theatres and concerts, nur bei Bedarf |
+| Esma | Einrichtung des Gruppenrepositorys, Auswahl der Tour-Artikel (Wikipedia-Tourtabellen) |
+| Muhammed | Datensatz HICP – Cinemas, theatres and concerts (Gegenprobe), Bereinigung Destatis Kulturveranstaltungen |
 
 ## Thema
 
 **Thema:** Zusammenhangsanalyse zwischen Online-Aufmerksamkeit, Medienberichterstattung und der relativen Preisentwicklung von Kulturangeboten in Deutschland (2017–2025).
 
-Wir verbinden drei offene Datenquellen:
+Wir verbinden fünf Datenquellen:
 
-- **Medienberichterstattung:** Wie oft wird über ausgewählte Künstler berichtet?
-- **Online-Aufmerksamkeit:** Wie oft werden ihre deutschsprachigen Wikipedia-Artikel aufgerufen?
-- **Preisentwicklung:** Wie entwickeln sich die Preise für Kino, Theater, Konzert und Zirkus im Vergleich zu den allgemeinen Verbraucherpreisen?
+- **Medienberichterstattung (GDELT):** Wie oft wird über ausgewählte Künstler berichtet?
+- **Online-Aufmerksamkeit (Wikimedia Pageviews):** Wie oft werden ihre deutschsprachigen Wikipedia-Artikel aufgerufen?
+- **Preisentwicklung (Destatis):** Wie entwickeln sich die Preise für Kino, Theater, Konzert und Zirkus im Vergleich zu den allgemeinen Verbraucherpreisen?
+- **Konzerte (Wikipedia-Tourtabellen):** In welchen Monaten hatten die Künstler Konzerte, und wie viele davon in Deutschland?
+- **Gegenprobe zu den Preisen (Eurostat HICP):** Zeigt der europäische Preisindex für Deutschland dieselbe Entwicklung wie Destatis?
 
 Ziel ist es, gemeinsame Entwicklungen und zeitliche Abfolgen dieser Größen sichtbar zu machen. Wir untersuchen Zusammenhänge, keine Ursachen.
 
@@ -44,7 +46,7 @@ Ziel ist es, gemeinsame Entwicklungen und zeitliche Abfolgen dieser Größen sic
 | Region | Nur Deutschland. Nachbarländer höchstens kurz als Kontext, nicht als Teil der Untersuchung |
 | Zeitraum | Januar 2017 bis Dezember 2025, monatlich |
 | Künstler | Taylor Swift, Ed Sheeran, Elton John, Bruce Springsteen, Lady Gaga (siehe unten) |
-| Datensätze | Zunächst nur die drei Kerndatensätze unten. Weitere Datensätze aus der Gruppe nur bei tatsächlichem Bedarf |
+| Datensätze | Drei Kerndatensätze (Destatis, Wikimedia Pageviews, GDELT), dazu Wikipedia-Tourtabellen und Eurostat HICP |
 
 **Auswahl der Künstler:** lebende, aktiv tourende Künstler mit Konzerten in Deutschland im Zeitraum, einem deutschsprachigen Wikipedia-Artikel und Treffern in deutschen Medien bei GDELT. Grundlage war eine GDELT-Stichprobe mit 22 Kandidaten (Melissa).
 
@@ -415,22 +417,24 @@ Zahlen sind auf 3 Nachkommastellen gerundet. Die Umrechnung auf 2017 = 100 macht
 - [x] Datensatzprofil Destatis verlinken
 - [x] Lizenzen aller drei Datensätze (GDELT, Wikimedia Pageviews, Destatis) prüfen und klären, ob und unter welcher Lizenz wir die kombinierten Daten veröffentlichen dürfen
 
-**Offen**
-- [ ] Abgabe Meilenstein 1 am 13.11.2026
-- [ ] Danach: Daten zusammenführen und auswerten (siehe [Geplantes Vorgehen](#geplantes-vorgehen))
+- [x] Meilenstein 1 (Roadmap) am 13.11.2026
 
-**Geplant bis Meilenstein 2 (Abgabe und World Café am 18.12.2026): gemeinsamer Datensatz**
+**Erledigt bis Meilenstein 2 (World Café am 18.12.2026): gemeinsamer Datensatz**
 
-- [ ] Daten per Web Scraping bzw. API beschaffen (Kurstermin Web Scraping, 27.11.) – jede Person für ihren Datensatz: Melissa (GDELT), Idman (Wikimedia Pageviews), Tanja (Destatis); Muhammed (HICP) und Esma (Konzerttouren) bei Bedarf
-- [ ] Geeignete Dateiformate für den gemeinsamen Datensatz festlegen (Kurstermin Datenstrukturen und Formate, 04.12.) – Muhammed
-- [ ] Daten bereinigen (Kurstermin Data Cleaning, 11.12.) – jede Person für ihren Datensatz
-- [ ] Geeignete Schlüssel zum Verknüpfen der Datensätze finden (z. B. Künstler und Monat) – Melissa, Tanja
-- [ ] Alle Daten zu einem gemeinsamen Datensatz zusammenführen – alle gemeinsam
-- [ ] Pipeline als Jupyter Notebook erstellen, die den gemeinsamen Datensatz aus den Rohdaten baut – Idman, Muhammed (alle liefern den Code für ihren Datensatz)
-- [ ] Data Dictionary erstellen (Beschreibung aller Spalten) – Esma (alle liefern die Spaltenbeschreibungen für ihre Tabelle)
-- [ ] Datensatz dokumentieren und auf Zenodo veröffentlichen (inklusive DOI) – Esma, Melissa
-- [ ] World Café am 18.12.2026 vorbereiten – Tanja, Idman
-- [ ] Abgabe Meilenstein 2 und World Café am 18.12.2026 – alle
+- [x] Daten per API, BigQuery und Web Scraping beschafft (Destatis, Wikimedia Pageviews, GDELT, HICP, Wikipedia-Tourtabellen)
+- [x] Dateiformat festgelegt (CSV)
+- [x] Daten bereinigt, mit Bereinigungslog und Prüfregeln als `assert`
+- [x] Schlüssel zum Verknüpfen festgelegt (`month` und `artist`)
+- [x] Alle Quellen zu einem gemeinsamen Datensatz zusammengeführt (`data/processed/dataset.csv`)
+- [x] Pipeline als Jupyter Notebook erstellt (`notebooks/pipeline.ipynb`)
+- [x] Data Dictionary erstellt
+- [x] Datensatz auf Zenodo veröffentlicht (DOI, Version 1.0 am 17.12.2026)
+- [x] World Café am 18.12.2026
+
+**Noch offen zum Datensatz**
+
+- [ ] `attendance` korrigieren und Zenodo-Version 1.1 veröffentlichen (#39)
+- [ ] Anleitung zum Neuerzeugen und Destatis im Neuaufbau (#40)
 
 **Geplant bis Meilenstein 3 (Präsentation und Prüfung am 25.01.2027)**
 
