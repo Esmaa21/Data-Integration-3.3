@@ -2,8 +2,7 @@
 
 Dieses Dokument protokolliert, wo wir im Gruppenprojekt KI-Tools (Chatbots, Coding-Agents) genutzt haben.
 Grundlage sind die Regeln des Kurses ([Folien Lab 1, „Generative AI in this course“](https://github.com/breuert/data-integration)):
-selbst versuchen, Tool/Modell/Prompt/Output dokumentieren, festhalten was übernommen, geändert oder verworfen
-wurde und wie es geprüft wurde. Jedes Teammitglied muss jede übernommene Zeile erklären können.
+selbst versuchen, Tool/Modell/Prompt/Output dokumentieren, festhalten was übernommen, geändert oder verworfen wurde und wie es geprüft wurde. Jedes Teammitglied muss jede übernommene Zeile erklären können.
 
 KI-Nutzung in den einzelnen Labs steht in den `AI_USAGE.md` der persönlichen Lab-Repositories.
 
@@ -13,17 +12,17 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 
 | Person | Verwendete Tools (Modell) | Bereiche im Projekt |
 | --- | --- | --- |
-| Melissa | Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, als Hauptwerkzeug; ChatGPT (OpenAI), Modellversion nicht bekannt, zur Gegenprüfung | GDELT; README (gemeinsam mit Idman) |
-| Idman | Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, mit der Browser-Erweiterung Claude in Chrome | Wikimedia Pageviews; Künstlerliste; GDELT-Monatswerte und Excel-Arbeitstabelle; README (gemeinsam mit Melissa) |
-| Tanja | Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-5`; ChatGPT (OpenAI), Modell GPT-6, als unterstützendes Werkzeug zur Recherche, Informationssuche und zum Brainstorming | Destatis |
+| [Melissa](#melissa) | Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, als Hauptwerkzeug; ChatGPT (OpenAI), Modellversion nicht bekannt, zur Gegenprüfung | GDELT; README (gemeinsam mit Idman) |
+| [Idman](#idman) | Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, mit der Browser-Erweiterung Claude in Chrome | Wikimedia Pageviews; Künstlerliste; GDELT-Monatswerte und Excel-Arbeitstabelle; README (gemeinsam mit Melissa) |
+| [Tanja](#tanja)| Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-5`; ChatGPT (OpenAI), Modell GPT-6, als unterstützendes Werkzeug zur Recherche, Informationssuche und zum Brainstorming | Destatis |
 | Esma | Claude (Anthropic), eingestelltes Modell `claude-sonnet-5-` | Repository; Wikipedia-Tourtabellen (optional, noch nicht als Datengrundlage beschlossen) |
-Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Source Check
+| [Muhammed Salih](#muhammed-salih) | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Source Check
 
 **Arbeitsweise Melissa:** Claude hat Abfragen, Prüfungen und Texte vorgeschlagen. Ich habe Claudes Vorschläge und Ergebnisse teilweise mit ChatGPT auf Plausibilität und mögliche Fehler gegengeprüft. Alle BigQuery-Abfragen habe ich selbst ausgeführt und die Ergebnisse exportiert.
 
 **Arbeitsweise Idman:** Claude hat Daten abgerufen, Abfragen und Skripte geschrieben und Texte vorgeschlagen. Mit meiner Zustimmung hat Claude dafür über die Chrome-Erweiterung in meinem Browser gearbeitet (Wikimedia-API, BigQuery-Sandbox in meinem Projekt, GitHub). Passwörter hat Claude nicht eingegeben. Die Entscheidungen (Künstler, Methode, was ins Repository kommt) habe ich getroffen. Vor dem Hochladen habe ich mir die Änderungen zeigen lassen.
 
-**Arbeitsweise Tanja**: Claude hat mir Vorschläge für das Datensatzprofil und die Formulierungen gemacht. Die hochgeladenen Destatis-Dateien hat Claude mit Python ausgewertet, also zum Beispiel Zeilen, Platzhalter und Wertebereiche geprüft. Diese Ergebnisse habe ich anschließend selbst kontrolliert und mit eigenen Berechnungen in Excel nachgerechnet.
+**Arbeitsweise Tanja:** Claude hat Code, Prüfungen und Texte vorgeschlagen und mir die Schritte erklärt. Die Skripte habe ich selbst lokal ausgeführt und die Ergebnisse kontrolliert, die Destatis-Werte zusätzlich in Excel nachgerechnet. Was übernommen, geändert oder verworfen wurde, habe ich entschieden.
 
 ## Einträge
 
@@ -36,6 +35,7 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 - **Übernommen, geändert, verworfen:**
 - **Wie geprüft:**
 -->
+## Melissa
 
 ### 09.11.2026 · GDELT: Kandidatensuche weltweit · Melissa
 - **Tool und Modell:** Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`
@@ -88,6 +88,28 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 - **Übernommen, geändert, verworfen:** Die To-do-Liste arbeite ich Schritt für Schritt ab
 - **Wie geprüft:** Ich prüfe jeden Schritt einzeln, bevor ich ihn übernehme
 
+### 12.12.2026 · Lab 7, Task 8 · Bereinigung von Quelle C (GDELT) · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Anforderungen von Lab 7 Task 8 für meine Quelle GDELT prüfen, die Ausgangsdatei untersuchen und ein Bereinigungsskript mit Log und mindestens sechs Regeln als `assert` sowie den README-Abschnitt erstellen.
+* **Output:** `src/clean_gdelt.py` (6 Schritte mit Zeilenzahlen, 8 Regeln, Test, dass Regel 1 scheitern kann), README-Abschnitt „Quelle C · GDELT“, Umstellung von `notebooks/pipeline.ipynb` auf `data/processed/gdelt_articles.csv`.
+* **Betroffene Dateien:** `src/clean_gdelt.py`, `data/processed/gdelt_articles.csv`, `data/processed/gdelt_cleaning_log.csv`, `README.md`, `notebooks/pipeline.ipynb`.
+* **Übernommen, geändert, verworfen:** Skript und README-Abschnitt übernommen. Die Wahl zwischen einem neuen BigQuery-Abruf (282 GB) und der vorhandenen Datei habe ich getroffen: Wir nutzen die vorhandene Datei und dokumentieren, dass der Original-Export mit 527 Zeilen nicht mehr vorliegt.
+* **Wie geprüft:** Skript auf meinem Mac ausgeführt: alle 8 Regeln bestanden, Regel 1 schlägt beim Test an, die Ausgangsdatei bleibt unverändert. Werte in der bereinigten Tabelle stimmen mit der Ausgangsdatei überein; die Pipeline läuft durch und `dataset.csv` bleibt gleich.
+
+### 12.12.2026 · Lab 8, Task 8 · Forschungsfrage Medienberichte und Wikipedia-Aufrufe · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Eine eigene Forschungsfrage zu meiner Quelle GDELT vorschlagen, die nicht mit Idmans Frage überlappt, mit `groupby()` beantworten und ein erklärendes Diagramm nach der Checkliste aus Task 7 erstellen.
+* **Output:** `notebooks/frage_medien_aufrufe.ipynb` (Spearman-Korrelation pro Künstler im selben Monat und mit einem Monat Verzögerung, Antwortsatz mit Zahl, `assert`), Diagramm `figures/medien_aufrufe_korrelation.png` (300 dpi) und `.svg`.
+* **Betroffene Dateien:** `notebooks/frage_medien_aufrufe.ipynb`, `figures/medien_aufrufe_korrelation.png`, `figures/medien_aufrufe_korrelation.svg`.
+* **Übernommen, geändert, verworfen:** Frage, Auswertung und Diagramm übernommen. Die Frage ist ein Teil von F2 aus unserer Roadmap.
+* **Wie geprüft:** Notebook auf meinem Mac mit frischem Kernel ausgeführt, Werte in Tabelle und Antwortsatz verglichen (Median 0,41 bzw. 0,26, n = 108 Monate pro Künstler), Diagramm in der Vorschau geprüft.
+
+[↑ Zur Übersicht](#übersicht)
+
+## Idman
+
 ### 09.11.2026 · gdelt_articles.sql/.csv und Konzertpreise_Aufmerksamkeit.xlsx erstellt · Idman
 - **Tool und Modell:** Claude (Anthropic), eingestelltes Modell `claude-opus-5-5`, mit Claude in Chrome
 - **Prompt (sinngemäß):** Eine Excel-Tabelle aufbauen, die Tanjas, Melissas und meine Daten zusammenführt (Tabellen A–E). GDELT-Daten direkt in die Tabelle einfügen. Melissas Dateien mit meiner Version vergleichen und die bessere Methode übernehmen.
@@ -123,6 +145,10 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
   - Je Künstler 109 Monate, keine Lücken. Summen nach dem Umwandeln mit den API-Werten abgeglichen.
   - Konzertdaten mit verlinkten Quellen belegt (Spalte „Quelle“ in `E_Künstlerliste`).
   - Offen: der Ausreißer Elton John 04/2021 (Prüfung der Tageswerte).
+
+[↑ Zur Übersicht](#übersicht)
+
+## Tanja
 
 ### 08.11.2026-09.11.2026 · Datensatzprofil Verbraucherpreisindex (Tabelle 61111-0004 -> CC13-09421, Flat-CSV) · Tanja
 - **Tool und Modell:** Claude (Anthropic), Claude Sonnet 5.5
@@ -163,6 +189,62 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 - **Übernommen, geändert, verworfen:** Übernommen: Aufbau der Einträge nach dem Muster und kleinere Korrekturen (Listenstrich, einheitliche Gedankenstriche. Geändert: Quelle habe ich auf den Tabellenlink gekürzt. Verworfen: die Erklärung der value_q-Flags unter Einheiten; der Hinweis, dass Indexwerte nicht summiert werden dürfen (methodischer Hinweis, keine Falle in den Daten).
 - **Wie geprüft:** Alle Zahlen mit meinen Profilen abgeglichen und die CSV geöffnet
 
+### 12.12.2026 · Lab 7, Task 8 · Download und Bereinigung Destatis VPI gesamt (61111-0002) · Tanja
+- **Tool und Modell**: Claude (Opus 5.5)
+- **Prompt:** (sinngemäß) Hilf mir Schritt für Schritt, die Destatis-Tabelle 61111-0002 herunterzuladen und zu bereinigen, im Stil der Vorlesungsfolien.
+- **Output:** `src/get_destatis_vpi_gesamt.sh`, `src/get_destatis_kultur.sh`, `src/clean_vpi_gesamt.py`
+- **Accepted:** Abruf über die GENESIS-API mit eigenem Token; Filter CC13-09421 für 61111-0004 (ohne Filter lehnt die API die Tabelle als „zu groß“ ab)
+- **Changed:** zwei Download-Skripte statt einem; Code näher an den Vorlesungsfolien; Regel 6 mit Toleranz 0,1
+- **Rejected:** Claudes unbelegte Aussage, Destatis berechne die Veränderungsraten aus ungerundeten Werten
+- **Checked:** Ergebnis gelöscht und mit einem Befehl neu erzeugt (324 und 108 Zeilen); Regel 6 schlug bei 2022-04 an (6,2 statt 6,3%), Ursache ist eine Rundungsdifferenz; keine Rohdaten in Git
+
+### 12.12.2026-13.12.2026 · Fix für scrape_tours.py (Ed Sheeran) · Tanja
+- **Tool und model:** Claude (Opus 5.5)
+- **Prompt (sinngemäß):** Passe meinen Teil (Ed Sheeran) im gemeinsamen Scraper an
+- **Output:** korrigierter Tourtitel, neue Funktion slug()
+- **Accepted:** slug()-Fix (beide Touren bekamen denselben Dateinamen `Tour.html`, deshalb wurde für +−=÷× Tour die Seite von ÷ Tour aus dem Cache gelesen)
+- **Changed:** Titel im Code als `−` geschrieben (Minus statt Halbgeviertstrich)
+- **Rejected:** Änderung in expand(): die Spalten in 2024 sind nicht verschoben
+- **Checked:** 7 Konzerttabellen, 35 Shows in Deutschland, gleich wie meine Prüfung mit pd.read_html
+
+### 13.12.2026 · clean_tours.py mit Ed Sheeran geprüft · Tanja
+- **Tool und model:** Claude (Opus 5.5)
+- **Prompt:** "Prüfe, ob clean_tours.py für meine Ed-Sheeran-Tabellen funktioniert und für die anderen weiter läuft."
+- **Output:** `EXPECTED_SHOWS` für Ed Sheeran, Prüfungen mit pandas
+- **Accepted:** `EXPECTED_SHOWS` (÷ Tour 260/7, +−=÷× Tour 182/2), neuer Snapshot in `data/processed/`
+- **Checked:** alle Regeln in check() bestanden; 442 Shows, 35 in Deutschland; Taylor Swift und Bruce Springsteen unverändert
+
+### 13.12.2026-15.12.2026 · Lab 8, Task 8 · Forschungsfrage Preise für Kulturveranstaltungen · Tanja
+- **Tool und model:** Claude (Opus 5.5)
+- **Prompt:** (sinngemäß) Hilf mir, eine Forschungsfrage zu den Destatis-Preisindizes mit pivot_table() zu beantworten und ein Diagramm zu erstellen.
+- **Output:** Code und Textentwürfe für `notebooks/frage_kulturpreise.ipynb`, Diagramm `figures/kulturpreisindex_vpi.png` und .svg (PR #29)
+- **Accepted:** Jahresmittel mit `pivot_table()`, Vergleich über `realer_index`, Quellenzeile nach Vorgabe von Destatis
+- **Changed:** Titel des Diagramms selbst festgelegt, nachdem frühere Entwürfe von anderen falsch oder negativ verstanden wurden; Beschriftungen vereinfacht
+- **Rejected:** zusätzliche Tabelle mit Vorjahresveränderungen; verlängerte x-Achse ohne Daten
+- **Checked:** assert: 12 Monate pro Jahr; Berechnungen von Claude gegenprüfen lassen; selbst bemerkt, dass Text (20,9%, Jahresmittel) und Diagramm (24,2%, 01.2017 bis 12.2025) verschiedene Vergleiche zeigten, Text danach angepasst
+
+### 15.12.2026-16.12.2026 · scrape_tours.py überarbeitet · Tanja
+- **Tool und model:** Claude (Opus 5.5)
+- **Prompt:** (sinngemäß) Was sollten wir an unserem gemeinsamen Scraper verbessern? Überprüfe meine Ideen, die auf unseren Vorlesungsfolien basieren.
+- **Output:** neue Fassung von `src/scrape_tours.py`, README-Texte
+- **Accepted:** Prüfung der robots.txt im Code, neuer Versuch bei 429/503, Abbruch statt Überspringen bei Fehlern
+- **Changed:** Kontakt-E-Mail kommt aus `SCRAPER_CONTACT`, ohne Bezug zur TH Köln, damit jede Person den Scraper nutzen kann
+- **Rejected:** requests.Session und eine globale robots-Variable (Code unnötig lang); automatisches Löschen alter Tabellen-CSV
+- **Checked:** alle 9 Seiten aus dem Cache neu verarbeitet und mit den alten Tabellen verglichen (diff): die Umstellung des Grundgerüsts änderte nichts an den Daten
+
+### 17.12.2026 · Pipeline: Tabelle A aus CSV statt Excel · Tanja
+- **Tool und model:** Claude (Opus 5.5)
+- **Prompt:** (sinngemäß) Wie ersetze ich in der Pipeline die Excel-Datei durch unsere bereinigten Destatis-CSV? Und: Überarbeite den Abschnitt „Lizenzen“ auf Deutsch.
+- **Output:** neue Zelle für Tabelle A in `notebooks/pipeline.ipynb` (PR #34), Entwurf für den Abschnitt „Lizenzen“ (PR #35)
+- **Accepted:** Merge mit `validate="one_to_one"` und `indicator=True`; Tabelle mit den Seitenversionen
+- **Changed:** Quellen- und Lizenzangaben umformuliert; Eurostat wird mit DOI und Abrufdatum zitiert
+- **Rejected:** Claudes erste Angaben zu Eurostat (veralteter Link, CC BY 4.0 fehlte), die richtige Seite habe ich selbst gefunden
+- **Checked:** Notebook neu ausgeführt: dataset.csv unverändert, Match-Rate für Destatis 100%
+
+[↑ Zur Übersicht](#übersicht)
+
+## Muhammed Salih
+
 ### 28.11.2026 · Task 8 · Projektkonfiguration und Dokumentation · Muhammed Salih
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Unterstützung bei der Ergänzung der gemeinsamen `AGENTS.md`. Die vorhandenen Platzhalter sollten durch Informationen zum Setup der Python-Umgebung und zu den benötigten Befehlen ersetzt werden. Zusätzlich sollte eine optionale Datenquelle zum harmonisierten Verbraucherpreisindex (HICP) von Eurostat mit den entsprechenden Informationen zur Quelle, Lizenz und Verwendung dokumentiert werden.
@@ -175,7 +257,7 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Übernommen, geändert, verworfen:** Die vorgeschlagenen Formulierungen zum Python-Setup und zur HICP-Datenquelle wurden als Grundlage übernommen und in die Projektdatei eingearbeitet. Die inhaltlichen Ergänzungen wurden an die vorhandene Struktur der `AGENTS.md` angepasst.
 * **Wie geprüft:** Die Änderungen wurden mit der tatsächlichen Projektdatei im GitHub-Repository abgeglichen. Die ergänzten Angaben zur Python-Umgebung und die Dokumentation der Datenquelle wurden auf Übereinstimmung mit der Projektstruktur überprüft.
 
-### 09.12.2026 · Lab 5, Task 7 · Vorbereitung des Source Checks · Muhammed
+### 09.12.2026 · Lab 5, Task 7 · Vorbereitung des Source Checks · Muhammed Salih
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Unterstützung bei der Bearbeitung von Task 7 aus Lab 5. Die Aufgabenstellung erklären und gemeinsam eine geeignete Datenquelle für die Untersuchung von Konzerttourneen auswählen.
 * **Output:** Zusammenfassung der Anforderungen des Source Checks; Vorschlag zur Dokumentation der Wikipedia-Tourseiten von Taylor Swift, Ed Sheeran, Lady Gaga, Elton John und Bruce Springsteen. Identifikation der benötigten Datenfelder (Konzertdatum, Stadt und Land) und des Untersuchungsziels (Anzahl deutscher Konzerte pro Monat).
@@ -183,7 +265,7 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Übernommen, geändert, verworfen:** Die ausgewählten Wikipedia-Seiten und die vorgeschlagenen Datenfelder wurden für den Source Check übernommen. Die Entscheidung über die verwendeten Tourneen und die Fragestellung wurde im Projektkontext getroffen.
 * **Wie geprüft:** Die verlinkten Wikipedia-Seiten wurden auf das Vorhandensein von Tourdaten überprüft. Die Eignung der Tabellen für die spätere Extraktion muss im weiteren Projektverlauf technisch getestet werden.
 
-### 10.12.2026 · Lab 5, Task 7 · Dokumentation des Source Checks · Muhammed
+### 10.12.2026 · Lab 5, Task 7 · Dokumentation des Source Checks · Muhammed Salih
 * **Tool und Modell:** ChatGPT (OpenAI), GPT-6
 * **Prompt (sinngemäß):** Die Punkte 1 und 2 des Source Checks als fertige Markdown-Abschnitte formulieren und bei der Erstellung der Datei im GitHub-Gruppenrepository unterstützen.
 * **Output:** Formulierung der Abschnitte „Source“ und „Data ladder“. Unterstützung bei der Einordnung der Wikipedia-Seiten, der MediaWiki-API und der möglichen Extraktion der HTML-Tabellen mit Python (`pandas.read_html()`).
@@ -191,36 +273,4 @@ Muhammed | ChatGPT (OpenAI), Modell GPT-6 | Task 7: Wikipedia-Tourseiten und Sou
 * **Übernommen, geändert, verworfen:** Die vorgeschlagenen Formulierungen für die Punkte 1 und 2 wurden als Grundlage übernommen. Die Dateistruktur und der Speicherort wurden anhand der Aufgabenstellung ausgerichtet.
 * **Wie geprüft:** Die neun Wikipedia-Quellen und die benötigten Datenfelder wurden mit dem Projektvorhaben abgeglichen. Die technische Extraktion der Tabellen wurde noch nicht durchgeführt. Die API-Einordnung muss vor der endgültigen Abgabe gegebenenfalls praktisch überprüft werden.
 
-## 12.12.2026-13.12.2026 · Fix für scrape_tours.py (Ed Sheeran) · Tanja
-- **Tool und model:** Claude (Opus 5.5)
-- **Prompt (sinngemäß):** Passe meinen Teil (Ed Sheeran) im gemeinsamen Scraper an
-- **Output:** korrigierter Tourtitel, neue Funktion slug()
-- **Accepted:** slug()-Fix (beide Touren bekamen denselben Dateinamen `Tour.html`, deshalb wurde für +−=÷× Tour die Seite von ÷ Tour aus dem Cache gelesen)
-- **Changed:** Titel im Code als `−` geschrieben (Minus statt Halbgeviertstrich)
-- **Rejected:** Änderung in expand(): die Spalten in 2024 sind nicht verschoben
-- **Checked:** 7 Konzerttabellen, 35 Shows in Deutschland, gleich wie meine Prüfung mit pd.read_html
-
-## 13.12.2026 · clean_tours.py mit Ed Sheeran geprüft · Tanja
-- **Tool und model:** Claude (Opus 5.5)
-- **Prompt:** "Prüfe, ob clean_tours.py für meine Ed-Sheeran-Tabellen funktioniert und für die anderen weiter läuft."
-- **Output:** `EXPECTED_SHOWS` für Ed Sheeran, Prüfungen mit pandas
-- **Accepted:** `EXPECTED_SHOWS` (÷ Tour 260/7, +−=÷× Tour 182/2), neuer Snapshot in `data/processed/`
-- **Checked:** alle Regeln in check() bestanden; 442 Shows, 35 in Deutschland; Taylor Swift und Bruce Springsteen unverändert
-
-### 12.12.2026 · Lab 7, Task 8 · Bereinigung von Quelle C (GDELT) · Melissa
-
-* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
-* **Prompt (sinngemäß):** Anforderungen von Lab 7 Task 8 für meine Quelle GDELT prüfen, die Ausgangsdatei untersuchen und ein Bereinigungsskript mit Log und mindestens sechs Regeln als `assert` sowie den README-Abschnitt erstellen.
-* **Output:** `src/clean_gdelt.py` (6 Schritte mit Zeilenzahlen, 8 Regeln, Test, dass Regel 1 scheitern kann), README-Abschnitt „Quelle C · GDELT“, Umstellung von `notebooks/pipeline.ipynb` auf `data/processed/gdelt_articles.csv`.
-* **Betroffene Dateien:** `src/clean_gdelt.py`, `data/processed/gdelt_articles.csv`, `data/processed/gdelt_cleaning_log.csv`, `README.md`, `notebooks/pipeline.ipynb`.
-* **Übernommen, geändert, verworfen:** Skript und README-Abschnitt übernommen. Die Wahl zwischen einem neuen BigQuery-Abruf (282 GB) und der vorhandenen Datei habe ich getroffen: Wir nutzen die vorhandene Datei und dokumentieren, dass der Original-Export mit 527 Zeilen nicht mehr vorliegt.
-* **Wie geprüft:** Skript auf meinem Mac ausgeführt: alle 8 Regeln bestanden, Regel 1 schlägt beim Test an, die Ausgangsdatei bleibt unverändert. Werte in der bereinigten Tabelle stimmen mit der Ausgangsdatei überein; die Pipeline läuft durch und `dataset.csv` bleibt gleich.
-
-### 12.12.2026 · Lab 8, Task 8 · Forschungsfrage Medienberichte und Wikipedia-Aufrufe · Melissa
-
-* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
-* **Prompt (sinngemäß):** Eine eigene Forschungsfrage zu meiner Quelle GDELT vorschlagen, die nicht mit Idmans Frage überlappt, mit `groupby()` beantworten und ein erklärendes Diagramm nach der Checkliste aus Task 7 erstellen.
-* **Output:** `notebooks/frage_medien_aufrufe.ipynb` (Spearman-Korrelation pro Künstler im selben Monat und mit einem Monat Verzögerung, Antwortsatz mit Zahl, `assert`), Diagramm `figures/medien_aufrufe_korrelation.png` (300 dpi) und `.svg`.
-* **Betroffene Dateien:** `notebooks/frage_medien_aufrufe.ipynb`, `figures/medien_aufrufe_korrelation.png`, `figures/medien_aufrufe_korrelation.svg`.
-* **Übernommen, geändert, verworfen:** Frage, Auswertung und Diagramm übernommen. Die Frage ist ein Teil von F2 aus unserer Roadmap.
-* **Wie geprüft:** Notebook auf meinem Mac mit frischem Kernel ausgeführt, Werte in Tabelle und Antwortsatz verglichen (Median 0,41 bzw. 0,26, n = 108 Monate pro Künstler), Diagramm in der Vorschau geprüft.
+[↑ Zur Übersicht](#übersicht)
