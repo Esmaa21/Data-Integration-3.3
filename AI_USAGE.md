@@ -137,8 +137,8 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 
 * **Tool und Modell:** Claude (Anthropic), Claude Opus 5.6
 * **Prompt (sinngemäß):** Meinen Arbeitsstand in DIS 3.3 mit allen Anforderungen vergleichen und die offenen Punkte Schritt für Schritt abarbeiten.
-* **Output:** Liste offener Punkte, Texte für die Issues #39 bis #41, Formulierung der Hypothesen und diese Einträge.
-* **Betroffene Dateien:** `AI_USAGE.md`, Issues #39, #40, #41
+* **Output:** Liste offener Punkte, Texte für die Issues #39 bis #41, Formulierung der Hypothesen, Texte für das README (PR #43) und diese Einträge.
+* **Betroffene Dateien:** `AI_USAGE.md`, `README.md`, Issues #39, #40, #41
 * **Übernommen, geändert, verworfen:** Texte übernommen. Die Vermutungen hinter den Hypothesen stammen von mir, Claude hat sie als H0 und H1 formuliert.
 * **Wie geprüft:** Texte vor dem Einfügen gelesen. Die Hypothesen sind ein Vorschlag, die Gruppe entscheidet noch.
 
