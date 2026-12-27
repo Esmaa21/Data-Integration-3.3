@@ -106,6 +106,42 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 * **Übernommen, geändert, verworfen:** Frage, Auswertung und Diagramm übernommen. Die Frage ist ein Teil von F2 aus unserer Roadmap.
 * **Wie geprüft:** Notebook auf meinem Mac mit frischem Kernel ausgeführt, Werte in Tabelle und Antwortsatz verglichen (Median 0,41 bzw. 0,26, n = 108 Monate pro Künstler), Diagramm in der Vorschau geprüft.
 
+### 14.12.2026-15.12.2026 · Match-Rate für jeden Join in der Pipeline (PR #26) · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Für jeden Join in der Pipeline `indicator=True` und die Match-Rate ergänzen (Lab 8, Task 8).
+* **Output:** Funktion `join()`, Tabelle mit der Match-Rate, Textzelle mit Erklärung. Claude hat mir den Code erklärt.
+* **Betroffene Dateien:** `notebooks/pipeline.ipynb`
+* **Übernommen, geändert, verworfen:** Den Code hat Claude geschrieben, ich habe ihn übernommen.
+* **Wie geprüft:** Pipeline selbst auf meinem Mac ausgeführt. Idman hat den PR geprüft und freigegeben.
+
+### 17.12.2026 · Zenodo-Upload und DOI im README (PR #36) · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Beim Ausfüllen der Zenodo-Felder und beim Formulieren der Beschreibung helfen.
+* **Output:** Vorschläge für Titel, Beschreibung und Keywords.
+* **Betroffene Dateien:** Zenodo-Eintrag, `README.md`
+* **Übernommen, geändert, verworfen:** Formulierungen übernommen und angepasst.
+* **Wie geprüft:** Texte gelesen und geprüft. Den Datensatz habe ich selbst hochgeladen.
+
+### 14.12.2026-19.12.2026 · World Café: Pitches und Protokoll (PR #37) · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.5
+* **Prompt (sinngemäß):** Pitches für die Tische vorbereiten und meine Notizen vom World Café für das Protokoll formulieren.
+* **Output:** Entwürfe für die Pitches und Formulierungen für das Protokoll.
+* **Betroffene Dateien:** `world-cafe.md`
+* **Übernommen, geändert, verworfen:** Formulierungen angepasst und darauf geachtet, dass sich nichts mit den Teilen der anderen doppelt.
+* **Wie geprüft:** Die Notizen vom World Café stammen von mir. Texte gelesen und geprüft.
+
+### 25.12.2026 · Repo-Prüfung, Issues #39 bis #41 und Hypothesen zu F1 und F2 · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.6
+* **Prompt (sinngemäß):** Meinen Arbeitsstand in DIS 3.3 mit allen Anforderungen vergleichen und die offenen Punkte Schritt für Schritt abarbeiten.
+* **Output:** Liste offener Punkte, Texte für die Issues #39 bis #41, Formulierung der Hypothesen, Texte für das README (PR #43) und diese Einträge.
+* **Betroffene Dateien:** `AI_USAGE.md`, `README.md`, Issues #39, #40, #41
+* **Übernommen, geändert, verworfen:** Texte übernommen. Die Vermutungen hinter den Hypothesen stammen von mir, Claude hat sie als H0 und H1 formuliert.
+* **Wie geprüft:** Texte vor dem Einfügen gelesen. Die Hypothesen sind ein Vorschlag, die Gruppe entscheidet noch.
+
 [↑ Zur Übersicht](#übersicht)
 
 ## Idman
