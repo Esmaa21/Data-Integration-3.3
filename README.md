@@ -363,7 +363,7 @@ Eine Zeile = ein Monat eines Künstlers. Schlüssel: `month` + `artist`. Erzeugt
 | `avg_tone` | Kommazahl | −100 bis +100 | C · GDELT | Mittlerer Ton dieser Artikel (GDELT `V2Tone`, erster Wert); unter 0 = eher negativ. Leer, wenn es im Monat keine Artikel gab |
 | `shows` | Zahl | Konzerte | Wikipedia-Tourtabellen | Gespielte Konzerte des Künstlers im Monat, weltweit. 0 = kein Konzert. Leer, wenn für den Künstler keine Tourseiten gescrapt sind (`tour_data = False`) |
 | `shows_germany` | Zahl | Konzerte | Wikipedia-Tourtabellen | Davon Konzerte in Deutschland; sonst wie `shows` |
-| `attendance` | Zahl | Besucher | Wikipedia-Tourtabellen | Summe der Besucherzahlen der gespielten Konzerte im Monat. Gilt eine Zahl für mehrere Abende an einem Ort, zählt sie im Monat des ersten Abends. Leer in Monaten ohne Konzert |
+| `attendance` | Zahl | Besucher | Wikipedia-Tourtabellen | Summe der Besucherzahlen der gespielten Konzerte im Monat. Gilt eine Zahl für mehrere Abende an einem Ort, zählt sie im Monat des ersten Abends. Leer in Monaten ohne Konzert und wenn für den Monat keine Besucherzahl vorliegt |
 | `kultur_index` | Kommazahl | Index, 2020 = 100 | A · Destatis | Verbraucherpreisindex für Kino, Theater, Konzert, Zirkus u. Ä. (Tabelle 61111-0004, CC13-09421) |
 | `vpi_gesamt` | Kommazahl | Index, 2020 = 100 | A · Destatis | Verbraucherpreisindex insgesamt (alle Waren und Dienstleistungen) |
 | `hicp_kultur` | Kommazahl | Index, 2015 = 100 | Eurostat HICP | Harmonisierter Verbraucherpreisindex Deutschland, Kino, Theater, Konzerte (CP09421, `prc_hicp_midx`). Gegenprobe zu `kultur_index` |
