@@ -1,6 +1,6 @@
 # Data-Integration-3.3
 
-**Datensatz:** [Zenodo](https://zenodo.org/records/25328176), DOI: [10.5281/zenodo.25328176](https://doi.org/10.5281/zenodo.25328176) (Version 1.0, CC BY-SA 4.0)
+**Datensatz:** [Zenodo](https://zenodo.org/records/25755435), DOI: [10.5281/zenodo.25755435](https://doi.org/10.5281/zenodo.25755435) (Version 1.1, CC BY-SA 4.0)
 
 **Projektfrage in einem Satz:** Hängen Online-Aufmerksamkeit (Wikipedia-Aufrufe) und Medienberichterstattung (GDELT) zu fünf großen Künstlern mit der relativen Preisentwicklung von Kino, Theater, Konzert und Zirkus in Deutschland von 2017 bis 2025 zusammen?
 
@@ -432,8 +432,7 @@ Zahlen sind auf 3 Nachkommastellen gerundet. Die Umrechnung auf 2017 = 100 macht
 - [x] World Café am 18.12.2026
 
 **Noch offen zum Datensatz**
-
-- [ ] `attendance` korrigieren und Zenodo-Version 1.1 veröffentlichen (#39)
+- [x] `attendance` korrigiert, Zenodo-Version 1.1 am 29.12.2026 veröffentlicht (#39)
 - [ ] Anleitung zum Neuerzeugen und Destatis im Neuaufbau (#40)
 
 **Geplant bis Meilenstein 3 (Präsentation und Prüfung am 25.01.2027)**
