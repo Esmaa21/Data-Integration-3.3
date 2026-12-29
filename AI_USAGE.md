@@ -142,6 +142,15 @@ Jede Person trägt ihre eigene KI-Nutzung selbst ein. Angaben über andere Perso
 * **Übernommen, geändert, verworfen:** Texte übernommen. Die Vermutungen hinter den Hypothesen stammen von mir, Claude hat sie als H0 und H1 formuliert.
 * **Wie geprüft:** Texte vor dem Einfügen gelesen. Die Hypothesen sind ein Vorschlag, die Gruppe entscheidet noch.
 
+### 28.12.2026-29.12.2026 · attendance-Korrektur (PR #45), Zenodo 1.1, Reviews und Diagrammvorschlag · Melissa
+
+* **Tool und Modell:** Claude (Anthropic), Claude Opus 5.6
+* **Prompt (sinngemäß):** Issue #39 beheben, Zenodo-Version 1.1 vorbereiten, die PRs #44 und #46 prüfen und ein einfacheres Diagramm zu Idmans Frage erstellen.
+* **Output:** Codeänderung in `clean_tours.py` (`sum(min_count=1)`), neu erzeugte Tabellen, Texte für PR, Zenodo und README, Entwürfe für Review-Kommentare und Nachrichten an die Gruppe, einfaches Balkendiagramm als Vorschlag für PR #46.
+* **Betroffene Dateien:** `src/clean_tours.py`, `data/processed/shows_monthly.csv`, `data/processed/dataset.csv`, `README.md`, Zenodo-Eintrag 1.1
+* **Übernommen, geändert, verworfen:** Codeänderung und Texte übernommen. Die Idee, das Diagramm einfacher zu machen, kam von mir, den Code dafür hat Claude geschrieben.
+* **Wie geprüft:** Claude hat verglichen, dass sich nur 6 Werte ändern (0 wird leer), und die Notebooks aus #44 und #46 ausgeführt. Idman hat PR #45 mit allen Rohtabellen geprüft und freigegeben. Die Prüfsumme der hochgeladenen Datei habe ich mit der Datei auf meinem Mac verglichen. Version 1.1 habe ich selbst auf Zenodo veröffentlicht.
+  
 [↑ Zur Übersicht](#übersicht)
 
 ## Idman
