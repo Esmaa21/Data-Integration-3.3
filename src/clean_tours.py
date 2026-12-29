@@ -306,7 +306,7 @@ def main():
     monthly = (shows[shows["status"] == "played"]
                .groupby(["artist", "month"])
                .agg(shows=("date", "size"), countries=("country", "nunique"),
-                    attendance=("attendance", "sum"), shows_germany=("country", lambda c: (c == "Germany").sum()))
+                    attendance=("attendance", lambda s: s.sum(min_count=1)), shows_germany=("country", lambda c: (c == "Germany").sum()))
                .reset_index())
     monthly.to_csv(OUT / "shows_monthly.csv", index=False)
     log("write shows.csv", shows)
